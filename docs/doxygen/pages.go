@@ -68,7 +68,7 @@ func page(path string) (string, string, error) {
 func main() {
 	var pages, index strings.Builder
 	index.WriteString("/** @mainpage Кэширующий DNS-сервер\nСлужба принимает вопросы по UDP и TCP. При промахе кэша она обращается к источнику по DNS over TLS.\n\n")
-	for _, dir := range []string{"internal/resolver", "cmd/dnsserver", "cmd/dnsdemo"} {
+	for _, dir := range []string{"internal/resolver", "cmd/dnsserver", "cmd/dnsclient", "cmd/dnsdemo"} {
 		paths, err := filepath.Glob(dir + "/*.go")
 		if err != nil || len(paths) == 0 {
 			log.Fatalf("Нет исходников в %s", dir)
