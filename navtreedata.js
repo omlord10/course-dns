@@ -80,6 +80,12 @@ var NAVTREE =
       [ "handle", "cmd_dnsserver_service_go.html#cmd_dnsserver_service_go_handle", null ],
       [ "Исходный текст", "cmd_dnsserver_service_go.html#cmd_dnsserver_service_go_source", null ]
     ] ],
+    [ "cmd/dnsclient/main.go", "cmd_dnsclient_main_go.html", [
+      [ "exchange", "cmd_dnsclient_main_go.html#cmd_dnsclient_main_go_exchange", null ],
+      [ "run", "cmd_dnsclient_main_go.html#cmd_dnsclient_main_go_run", null ],
+      [ "main", "cmd_dnsclient_main_go.html#cmd_dnsclient_main_go_main", null ],
+      [ "Исходный текст", "cmd_dnsclient_main_go.html#cmd_dnsclient_main_go_source", null ]
+    ] ],
     [ "cmd/dnsdemo/main.go", "cmd_dnsdemo_main_go.html", [
       [ "exchange", "cmd_dnsdemo_main_go.html#cmd_dnsdemo_main_go_exchange", null ],
       [ "listen", "cmd_dnsdemo_main_go.html#cmd_dnsdemo_main_go_listen", null ],
@@ -95,7 +101,7 @@ var NAVTREE =
 
 var NAVTREEINDEX =
 [
-"cmd_dnsdemo_main_go.html"
+"cmd_dnsclient_main_go.html"
 ];
 
 var SYNCONMSG = 'нажмите на выключить для синхронизации панелей';

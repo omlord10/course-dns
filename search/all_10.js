@@ -9,5 +9,5 @@ var searchData=
   ['resolver_20cache_20go_6',['internal/resolver/cache.go',['../internal_resolver_cache_go.html',1,'index']]],
   ['resolver_20resolver_20go_7',['internal/resolver/resolver.go',['../internal_resolver_resolver_go.html',1,'index']]],
   ['response_8',['response',['../internal_resolver_resolver_go.html#internal_resolver_resolver_go_response',1,'']]],
-  ['run_9',['run',['../cmd_dnsserver_main_go.html#cmd_dnsserver_main_go_run',1,'run'],['../cmd_dnsdemo_main_go.html#cmd_dnsdemo_main_go_run',1,'run']]]
+  ['run_9',['run',['../cmd_dnsserver_main_go.html#cmd_dnsserver_main_go_run',1,'run'],['../cmd_dnsclient_main_go.html#cmd_dnsclient_main_go_run',1,'run'],['../cmd_dnsdemo_main_go.html#cmd_dnsdemo_main_go_run',1,'run']]]
 ];
