@@ -1,0 +1,72 @@
+[
+  {
+    "step": "fill",
+    "stats": {
+      "Hits": 0,
+      "Misses": 256,
+      "Errors": 0,
+      "Entries": 256
+    },
+    "source_questions": 256
+  },
+  {
+    "step": "touch_entry_0",
+    "stats": {
+      "Hits": 1,
+      "Misses": 256,
+      "Errors": 0,
+      "Entries": 256
+    },
+    "source_questions": 256
+  },
+  {
+    "step": "insert_entry_256",
+    "stats": {
+      "Hits": 1,
+      "Misses": 257,
+      "Errors": 0,
+      "Entries": 256
+    },
+    "source_questions": 257
+  },
+  {
+    "step": "entry_0_retained",
+    "stats": {
+      "Hits": 2,
+      "Misses": 257,
+      "Errors": 0,
+      "Entries": 256
+    },
+    "source_questions": 257
+  },
+  {
+    "step": "entry_1_reloaded",
+    "stats": {
+      "Hits": 2,
+      "Misses": 258,
+      "Errors": 0,
+      "Entries": 256
+    },
+    "source_questions": 258
+  },
+  {
+    "step": "zero_ttl_UDP",
+    "stats": {
+      "Hits": 2,
+      "Misses": 259,
+      "Errors": 0,
+      "Entries": 256
+    },
+    "source_questions": 259
+  },
+  {
+    "step": "zero_ttl_TCP",
+    "stats": {
+      "Hits": 2,
+      "Misses": 260,
+      "Errors": 0,
+      "Entries": 256
+    },
+    "source_questions": 260
+  }
+]

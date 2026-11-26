@@ -1,0 +1,6742 @@
+[
+  {
+    "binary_sha256": "e37de80a7548782ee0e76a48c7af211c4b659f08a4faf442127a091fd9ed3078",
+    "kernel": "7.0.0-44-generic",
+    "architecture": "x86_64",
+    "python": "3.14.4",
+    "source_tcp_nodelay": false,
+    "rounds": 4,
+    "batch": 16,
+    "parallel_clients": 4,
+    "ttl_s": 120,
+    "memory_unit": "KiB",
+    "memory": [
+      {
+        "stage": "startup",
+        "VmHWM": 6256,
+        "VmRSS": 6256
+      },
+      {
+        "round": 1,
+        "stage": "cold",
+        "upstream_delta": 16,
+        "VmHWM": 9076,
+        "VmRSS": 9076
+      },
+      {
+        "round": 1,
+        "stage": "warm",
+        "upstream_delta": 0,
+        "VmHWM": 9160,
+        "VmRSS": 9160
+      },
+      {
+        "round": 1,
+        "stage": "warm_parallel",
+        "upstream_delta": 0,
+        "VmHWM": 9500,
+        "VmRSS": 9500
+      },
+      {
+        "round": 2,
+        "stage": "cold",
+        "upstream_delta": 16,
+        "VmHWM": 11588,
+        "VmRSS": 11588
+      },
+      {
+        "round": 2,
+        "stage": "warm",
+        "upstream_delta": 0,
+        "VmHWM": 11588,
+        "VmRSS": 11588
+      },
+      {
+        "round": 2,
+        "stage": "warm_parallel",
+        "upstream_delta": 0,
+        "VmHWM": 11612,
+        "VmRSS": 11612
+      },
+      {
+        "round": 3,
+        "stage": "cold",
+        "upstream_delta": 16,
+        "VmHWM": 12280,
+        "VmRSS": 12280
+      },
+      {
+        "round": 3,
+        "stage": "warm",
+        "upstream_delta": 0,
+        "VmHWM": 12284,
+        "VmRSS": 12284
+      },
+      {
+        "round": 3,
+        "stage": "warm_parallel",
+        "upstream_delta": 0,
+        "VmHWM": 12304,
+        "VmRSS": 12304
+      },
+      {
+        "round": 4,
+        "stage": "cold",
+        "upstream_delta": 16,
+        "VmHWM": 12428,
+        "VmRSS": 12428
+      },
+      {
+        "round": 4,
+        "stage": "warm",
+        "upstream_delta": 0,
+        "VmHWM": 12428,
+        "VmRSS": 12428
+      },
+      {
+        "round": 4,
+        "stage": "warm_parallel",
+        "upstream_delta": 0,
+        "VmHWM": 12444,
+        "VmRSS": 12444
+      }
+    ],
+    "summary": [
+      {
+        "phase": "cold",
+        "transport": "UDP",
+        "count": 32,
+        "median_us": 41986.94,
+        "p95_us": 42974.243
+      },
+      {
+        "phase": "cold",
+        "transport": "TCP",
+        "count": 32,
+        "median_us": 42011.71,
+        "p95_us": 43028.874
+      },
+      {
+        "phase": "warm",
+        "transport": "UDP",
+        "count": 32,
+        "median_us": 80.071,
+        "p95_us": 103.22
+      },
+      {
+        "phase": "warm",
+        "transport": "TCP",
+        "count": 32,
+        "median_us": 139.141,
+        "p95_us": 182.7
+      },
+      {
+        "phase": "warm_parallel",
+        "transport": "UDP",
+        "count": 32,
+        "median_us": 215.18,
+        "p95_us": 347.231
+      },
+      {
+        "phase": "warm_parallel",
+        "transport": "TCP",
+        "count": 32,
+        "median_us": 314.926,
+        "p95_us": 380.881
+      }
+    ],
+    "samples": [
+      {
+        "phase": "cold",
+        "id": 1,
+        "transport": "UDP",
+        "name": "sample-0.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 43168.023
+      },
+      {
+        "phase": "cold",
+        "id": 2,
+        "transport": "TCP",
+        "name": "sample-1.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 43060.534
+      },
+      {
+        "phase": "cold",
+        "id": 3,
+        "transport": "UDP",
+        "name": "sample-2.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41871.229
+      },
+      {
+        "phase": "cold",
+        "id": 4,
+        "transport": "TCP",
+        "name": "sample-3.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41986.691
+      },
+      {
+        "phase": "cold",
+        "id": 5,
+        "transport": "UDP",
+        "name": "sample-4.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41986.15
+      },
+      {
+        "phase": "cold",
+        "id": 6,
+        "transport": "TCP",
+        "name": "sample-5.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41979.669
+      },
+      {
+        "phase": "cold",
+        "id": 7,
+        "transport": "UDP",
+        "name": "sample-6.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42140.221
+      },
+      {
+        "phase": "cold",
+        "id": 8,
+        "transport": "TCP",
+        "name": "sample-7.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41853.82
+      },
+      {
+        "phase": "cold",
+        "id": 9,
+        "transport": "UDP",
+        "name": "sample-8.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41972.261
+      },
+      {
+        "phase": "cold",
+        "id": 10,
+        "transport": "TCP",
+        "name": "sample-9.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42024.42
+      },
+      {
+        "phase": "cold",
+        "id": 11,
+        "transport": "UDP",
+        "name": "sample-10.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41970.7
+      },
+      {
+        "phase": "cold",
+        "id": 12,
+        "transport": "TCP",
+        "name": "sample-11.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42031.48
+      },
+      {
+        "phase": "cold",
+        "id": 13,
+        "transport": "UDP",
+        "name": "sample-12.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41964.661
+      },
+      {
+        "phase": "cold",
+        "id": 14,
+        "transport": "TCP",
+        "name": "sample-13.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42010.91
+      },
+      {
+        "phase": "cold",
+        "id": 15,
+        "transport": "UDP",
+        "name": "sample-14.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42024.47
+      },
+      {
+        "phase": "cold",
+        "id": 16,
+        "transport": "TCP",
+        "name": "sample-15.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41989.87
+      },
+      {
+        "phase": "warm",
+        "id": 17,
+        "transport": "UDP",
+        "name": "sample-0.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 108.77
+      },
+      {
+        "phase": "warm",
+        "id": 18,
+        "transport": "TCP",
+        "name": "sample-1.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 195.911
+      },
+      {
+        "phase": "warm",
+        "id": 19,
+        "transport": "UDP",
+        "name": "sample-2.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 80.06
+      },
+      {
+        "phase": "warm",
+        "id": 20,
+        "transport": "TCP",
+        "name": "sample-3.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 143.221
+      },
+      {
+        "phase": "warm",
+        "id": 21,
+        "transport": "UDP",
+        "name": "sample-4.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 97.38
+      },
+      {
+        "phase": "warm",
+        "id": 22,
+        "transport": "TCP",
+        "name": "sample-5.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 179.611
+      },
+      {
+        "phase": "warm",
+        "id": 23,
+        "transport": "UDP",
+        "name": "sample-6.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 91.74
+      },
+      {
+        "phase": "warm",
+        "id": 24,
+        "transport": "TCP",
+        "name": "sample-7.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 149.48
+      },
+      {
+        "phase": "warm",
+        "id": 25,
+        "transport": "UDP",
+        "name": "sample-8.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 87.881
+      },
+      {
+        "phase": "warm",
+        "id": 26,
+        "transport": "TCP",
+        "name": "sample-9.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 145.68
+      },
+      {
+        "phase": "warm",
+        "id": 27,
+        "transport": "UDP",
+        "name": "sample-10.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 88.341
+      },
+      {
+        "phase": "warm",
+        "id": 28,
+        "transport": "TCP",
+        "name": "sample-11.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 149.46
+      },
+      {
+        "phase": "warm",
+        "id": 29,
+        "transport": "UDP",
+        "name": "sample-12.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 92.46
+      },
+      {
+        "phase": "warm",
+        "id": 30,
+        "transport": "TCP",
+        "name": "sample-13.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 179.311
+      },
+      {
+        "phase": "warm",
+        "id": 31,
+        "transport": "UDP",
+        "name": "sample-14.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 89.03
+      },
+      {
+        "phase": "warm",
+        "id": 32,
+        "transport": "TCP",
+        "name": "sample-15.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 141.941
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 33,
+        "transport": "UDP",
+        "name": "sample-0.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 228.851
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 34,
+        "transport": "TCP",
+        "name": "sample-1.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 298.341
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 35,
+        "transport": "UDP",
+        "name": "sample-2.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 319.701
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 36,
+        "transport": "TCP",
+        "name": "sample-3.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 399.671
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 37,
+        "transport": "UDP",
+        "name": "sample-4.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 169.001
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 38,
+        "transport": "TCP",
+        "name": "sample-5.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 228.841
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 39,
+        "transport": "UDP",
+        "name": "sample-6.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 263.251
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 40,
+        "transport": "TCP",
+        "name": "sample-7.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 372.931
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 41,
+        "transport": "UDP",
+        "name": "sample-8.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 239.31
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 42,
+        "transport": "TCP",
+        "name": "sample-9.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 313.672
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 43,
+        "transport": "UDP",
+        "name": "sample-10.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 146.47
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 44,
+        "transport": "TCP",
+        "name": "sample-11.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 250.951
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 45,
+        "transport": "UDP",
+        "name": "sample-12.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 187.251
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 46,
+        "transport": "TCP",
+        "name": "sample-13.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 308.881
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 47,
+        "transport": "UDP",
+        "name": "sample-14.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 215.481
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 48,
+        "transport": "TCP",
+        "name": "sample-15.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 186.811
+      },
+      {
+        "phase": "cold",
+        "id": 49,
+        "transport": "UDP",
+        "name": "sample-16.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42095.421
+      },
+      {
+        "phase": "cold",
+        "id": 50,
+        "transport": "TCP",
+        "name": "sample-17.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41989.5
+      },
+      {
+        "phase": "cold",
+        "id": 51,
+        "transport": "UDP",
+        "name": "sample-18.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42023.11
+      },
+      {
+        "phase": "cold",
+        "id": 52,
+        "transport": "TCP",
+        "name": "sample-19.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41941.049
+      },
+      {
+        "phase": "cold",
+        "id": 53,
+        "transport": "UDP",
+        "name": "sample-20.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42004.62
+      },
+      {
+        "phase": "cold",
+        "id": 54,
+        "transport": "TCP",
+        "name": "sample-21.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42019.61
+      },
+      {
+        "phase": "cold",
+        "id": 55,
+        "transport": "UDP",
+        "name": "sample-22.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41987.52
+      },
+      {
+        "phase": "cold",
+        "id": 56,
+        "transport": "TCP",
+        "name": "sample-23.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41965.29
+      },
+      {
+        "phase": "cold",
+        "id": 57,
+        "transport": "UDP",
+        "name": "sample-24.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41987.889
+      },
+      {
+        "phase": "cold",
+        "id": 58,
+        "transport": "TCP",
+        "name": "sample-25.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 43028.874
+      },
+      {
+        "phase": "cold",
+        "id": 59,
+        "transport": "UDP",
+        "name": "sample-26.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41963.37
+      },
+      {
+        "phase": "cold",
+        "id": 60,
+        "transport": "TCP",
+        "name": "sample-27.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41975.66
+      },
+      {
+        "phase": "cold",
+        "id": 61,
+        "transport": "UDP",
+        "name": "sample-28.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42020.051
+      },
+      {
+        "phase": "cold",
+        "id": 62,
+        "transport": "TCP",
+        "name": "sample-29.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41988.46
+      },
+      {
+        "phase": "cold",
+        "id": 63,
+        "transport": "UDP",
+        "name": "sample-30.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41959.22
+      },
+      {
+        "phase": "cold",
+        "id": 64,
+        "transport": "TCP",
+        "name": "sample-31.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42014.13
+      },
+      {
+        "phase": "warm",
+        "id": 65,
+        "transport": "UDP",
+        "name": "sample-16.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 95.48
+      },
+      {
+        "phase": "warm",
+        "id": 66,
+        "transport": "TCP",
+        "name": "sample-17.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 166.871
+      },
+      {
+        "phase": "warm",
+        "id": 67,
+        "transport": "UDP",
+        "name": "sample-18.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 75.88
+      },
+      {
+        "phase": "warm",
+        "id": 68,
+        "transport": "TCP",
+        "name": "sample-19.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 126.0
+      },
+      {
+        "phase": "warm",
+        "id": 69,
+        "transport": "UDP",
+        "name": "sample-20.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 76.411
+      },
+      {
+        "phase": "warm",
+        "id": 70,
+        "transport": "TCP",
+        "name": "sample-21.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 125.65
+      },
+      {
+        "phase": "warm",
+        "id": 71,
+        "transport": "UDP",
+        "name": "sample-22.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 84.99
+      },
+      {
+        "phase": "warm",
+        "id": 72,
+        "transport": "TCP",
+        "name": "sample-23.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 133.32
+      },
+      {
+        "phase": "warm",
+        "id": 73,
+        "transport": "UDP",
+        "name": "sample-24.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 80.83
+      },
+      {
+        "phase": "warm",
+        "id": 74,
+        "transport": "TCP",
+        "name": "sample-25.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 127.511
+      },
+      {
+        "phase": "warm",
+        "id": 75,
+        "transport": "UDP",
+        "name": "sample-26.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 74.73
+      },
+      {
+        "phase": "warm",
+        "id": 76,
+        "transport": "TCP",
+        "name": "sample-27.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 125.58
+      },
+      {
+        "phase": "warm",
+        "id": 77,
+        "transport": "UDP",
+        "name": "sample-28.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 73.171
+      },
+      {
+        "phase": "warm",
+        "id": 78,
+        "transport": "TCP",
+        "name": "sample-29.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 125.8
+      },
+      {
+        "phase": "warm",
+        "id": 79,
+        "transport": "UDP",
+        "name": "sample-30.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 74.94
+      },
+      {
+        "phase": "warm",
+        "id": 80,
+        "transport": "TCP",
+        "name": "sample-31.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 139.611
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 81,
+        "transport": "UDP",
+        "name": "sample-16.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 247.33
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 82,
+        "transport": "TCP",
+        "name": "sample-17.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 325.821
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 83,
+        "transport": "UDP",
+        "name": "sample-18.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 178.79
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 84,
+        "transport": "TCP",
+        "name": "sample-19.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 351.662
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 85,
+        "transport": "UDP",
+        "name": "sample-20.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 246.081
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 86,
+        "transport": "TCP",
+        "name": "sample-21.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 229.831
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 87,
+        "transport": "UDP",
+        "name": "sample-22.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 133.82
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 88,
+        "transport": "TCP",
+        "name": "sample-23.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 346.451
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 89,
+        "transport": "UDP",
+        "name": "sample-24.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 214.88
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 90,
+        "transport": "TCP",
+        "name": "sample-25.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 284.961
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 91,
+        "transport": "UDP",
+        "name": "sample-26.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 232.361
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 92,
+        "transport": "TCP",
+        "name": "sample-27.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 308.511
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 93,
+        "transport": "UDP",
+        "name": "sample-28.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 161.901
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 94,
+        "transport": "TCP",
+        "name": "sample-29.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 314.451
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 95,
+        "transport": "UDP",
+        "name": "sample-30.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 408.141
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 96,
+        "transport": "TCP",
+        "name": "sample-31.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 287.791
+      },
+      {
+        "phase": "cold",
+        "id": 97,
+        "transport": "UDP",
+        "name": "sample-32.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42874.043
+      },
+      {
+        "phase": "cold",
+        "id": 98,
+        "transport": "TCP",
+        "name": "sample-33.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41937.19
+      },
+      {
+        "phase": "cold",
+        "id": 99,
+        "transport": "UDP",
+        "name": "sample-34.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41933.79
+      },
+      {
+        "phase": "cold",
+        "id": 100,
+        "transport": "TCP",
+        "name": "sample-35.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42110.151
+      },
+      {
+        "phase": "cold",
+        "id": 101,
+        "transport": "UDP",
+        "name": "sample-36.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41920.979
+      },
+      {
+        "phase": "cold",
+        "id": 102,
+        "transport": "TCP",
+        "name": "sample-37.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42085.721
+      },
+      {
+        "phase": "cold",
+        "id": 103,
+        "transport": "UDP",
+        "name": "sample-38.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41968.89
+      },
+      {
+        "phase": "cold",
+        "id": 104,
+        "transport": "TCP",
+        "name": "sample-39.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41953.651
+      },
+      {
+        "phase": "cold",
+        "id": 105,
+        "transport": "UDP",
+        "name": "sample-40.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41918.57
+      },
+      {
+        "phase": "cold",
+        "id": 106,
+        "transport": "TCP",
+        "name": "sample-41.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42009.65
+      },
+      {
+        "phase": "cold",
+        "id": 107,
+        "transport": "UDP",
+        "name": "sample-42.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41988.06
+      },
+      {
+        "phase": "cold",
+        "id": 108,
+        "transport": "TCP",
+        "name": "sample-43.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42110.201
+      },
+      {
+        "phase": "cold",
+        "id": 109,
+        "transport": "UDP",
+        "name": "sample-44.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42865.023
+      },
+      {
+        "phase": "cold",
+        "id": 110,
+        "transport": "TCP",
+        "name": "sample-45.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42040.6
+      },
+      {
+        "phase": "cold",
+        "id": 111,
+        "transport": "UDP",
+        "name": "sample-46.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41934.21
+      },
+      {
+        "phase": "cold",
+        "id": 112,
+        "transport": "TCP",
+        "name": "sample-47.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42026.311
+      },
+      {
+        "phase": "warm",
+        "id": 113,
+        "transport": "UDP",
+        "name": "sample-32.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 93.571
+      },
+      {
+        "phase": "warm",
+        "id": 114,
+        "transport": "TCP",
+        "name": "sample-33.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 138.671
+      },
+      {
+        "phase": "warm",
+        "id": 115,
+        "transport": "UDP",
+        "name": "sample-34.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 73.37
+      },
+      {
+        "phase": "warm",
+        "id": 116,
+        "transport": "TCP",
+        "name": "sample-35.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 136.151
+      },
+      {
+        "phase": "warm",
+        "id": 117,
+        "transport": "UDP",
+        "name": "sample-36.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 79.54
+      },
+      {
+        "phase": "warm",
+        "id": 118,
+        "transport": "TCP",
+        "name": "sample-37.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 147.98
+      },
+      {
+        "phase": "warm",
+        "id": 119,
+        "transport": "UDP",
+        "name": "sample-38.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 103.22
+      },
+      {
+        "phase": "warm",
+        "id": 120,
+        "transport": "TCP",
+        "name": "sample-39.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 171.23
+      },
+      {
+        "phase": "warm",
+        "id": 121,
+        "transport": "UDP",
+        "name": "sample-40.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 77.651
+      },
+      {
+        "phase": "warm",
+        "id": 122,
+        "transport": "TCP",
+        "name": "sample-41.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 128.72
+      },
+      {
+        "phase": "warm",
+        "id": 123,
+        "transport": "UDP",
+        "name": "sample-42.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 71.3
+      },
+      {
+        "phase": "warm",
+        "id": 124,
+        "transport": "TCP",
+        "name": "sample-43.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 125.301
+      },
+      {
+        "phase": "warm",
+        "id": 125,
+        "transport": "UDP",
+        "name": "sample-44.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 66.9
+      },
+      {
+        "phase": "warm",
+        "id": 126,
+        "transport": "TCP",
+        "name": "sample-45.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 138.3
+      },
+      {
+        "phase": "warm",
+        "id": 127,
+        "transport": "UDP",
+        "name": "sample-46.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 68.331
+      },
+      {
+        "phase": "warm",
+        "id": 128,
+        "transport": "TCP",
+        "name": "sample-47.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 142.73
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 129,
+        "transport": "UDP",
+        "name": "sample-32.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 250.841
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 130,
+        "transport": "TCP",
+        "name": "sample-33.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 380.881
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 131,
+        "transport": "UDP",
+        "name": "sample-34.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 145.36
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 132,
+        "transport": "TCP",
+        "name": "sample-35.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 361.351
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 133,
+        "transport": "UDP",
+        "name": "sample-36.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 152.4
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 134,
+        "transport": "TCP",
+        "name": "sample-37.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 376.151
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 135,
+        "transport": "UDP",
+        "name": "sample-38.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 219.61
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 136,
+        "transport": "TCP",
+        "name": "sample-39.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 342.662
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 137,
+        "transport": "UDP",
+        "name": "sample-40.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 161.431
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 138,
+        "transport": "TCP",
+        "name": "sample-41.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 345.691
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 139,
+        "transport": "UDP",
+        "name": "sample-42.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 232.23
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 140,
+        "transport": "TCP",
+        "name": "sample-43.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 293.301
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 141,
+        "transport": "UDP",
+        "name": "sample-44.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 116.94
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 142,
+        "transport": "TCP",
+        "name": "sample-45.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 252.461
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 143,
+        "transport": "UDP",
+        "name": "sample-46.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 165.74
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 144,
+        "transport": "TCP",
+        "name": "sample-47.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 315.401
+      },
+      {
+        "phase": "cold",
+        "id": 145,
+        "transport": "UDP",
+        "name": "sample-48.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41870.51
+      },
+      {
+        "phase": "cold",
+        "id": 146,
+        "transport": "TCP",
+        "name": "sample-49.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41964.2
+      },
+      {
+        "phase": "cold",
+        "id": 147,
+        "transport": "UDP",
+        "name": "sample-50.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41991.02
+      },
+      {
+        "phase": "cold",
+        "id": 148,
+        "transport": "TCP",
+        "name": "sample-51.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42000.56
+      },
+      {
+        "phase": "cold",
+        "id": 149,
+        "transport": "UDP",
+        "name": "sample-52.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41978.31
+      },
+      {
+        "phase": "cold",
+        "id": 150,
+        "transport": "TCP",
+        "name": "sample-53.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42066.061
+      },
+      {
+        "phase": "cold",
+        "id": 151,
+        "transport": "UDP",
+        "name": "sample-54.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41948.1
+      },
+      {
+        "phase": "cold",
+        "id": 152,
+        "transport": "TCP",
+        "name": "sample-55.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42014.74
+      },
+      {
+        "phase": "cold",
+        "id": 153,
+        "transport": "UDP",
+        "name": "sample-56.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42006.18
+      },
+      {
+        "phase": "cold",
+        "id": 154,
+        "transport": "TCP",
+        "name": "sample-57.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42061.521
+      },
+      {
+        "phase": "cold",
+        "id": 155,
+        "transport": "UDP",
+        "name": "sample-58.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42893.723
+      },
+      {
+        "phase": "cold",
+        "id": 156,
+        "transport": "TCP",
+        "name": "sample-59.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41996.741
+      },
+      {
+        "phase": "cold",
+        "id": 157,
+        "transport": "UDP",
+        "name": "sample-60.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42974.243
+      },
+      {
+        "phase": "cold",
+        "id": 158,
+        "transport": "TCP",
+        "name": "sample-61.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42012.51
+      },
+      {
+        "phase": "cold",
+        "id": 159,
+        "transport": "UDP",
+        "name": "sample-62.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41986.361
+      },
+      {
+        "phase": "cold",
+        "id": 160,
+        "transport": "TCP",
+        "name": "sample-63.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42067.01
+      },
+      {
+        "phase": "warm",
+        "id": 161,
+        "transport": "UDP",
+        "name": "sample-48.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 102.64
+      },
+      {
+        "phase": "warm",
+        "id": 162,
+        "transport": "TCP",
+        "name": "sample-49.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 179.341
+      },
+      {
+        "phase": "warm",
+        "id": 163,
+        "transport": "UDP",
+        "name": "sample-50.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 96.77
+      },
+      {
+        "phase": "warm",
+        "id": 164,
+        "transport": "TCP",
+        "name": "sample-51.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 156.54
+      },
+      {
+        "phase": "warm",
+        "id": 165,
+        "transport": "UDP",
+        "name": "sample-52.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 95.42
+      },
+      {
+        "phase": "warm",
+        "id": 166,
+        "transport": "TCP",
+        "name": "sample-53.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 182.7
+      },
+      {
+        "phase": "warm",
+        "id": 167,
+        "transport": "UDP",
+        "name": "sample-54.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 80.081
+      },
+      {
+        "phase": "warm",
+        "id": 168,
+        "transport": "TCP",
+        "name": "sample-55.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 127.92
+      },
+      {
+        "phase": "warm",
+        "id": 169,
+        "transport": "UDP",
+        "name": "sample-56.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 77.05
+      },
+      {
+        "phase": "warm",
+        "id": 170,
+        "transport": "TCP",
+        "name": "sample-57.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 122.59
+      },
+      {
+        "phase": "warm",
+        "id": 171,
+        "transport": "UDP",
+        "name": "sample-58.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 67.34
+      },
+      {
+        "phase": "warm",
+        "id": 172,
+        "transport": "TCP",
+        "name": "sample-59.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 125.18
+      },
+      {
+        "phase": "warm",
+        "id": 173,
+        "transport": "UDP",
+        "name": "sample-60.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 68.531
+      },
+      {
+        "phase": "warm",
+        "id": 174,
+        "transport": "TCP",
+        "name": "sample-61.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 129.16
+      },
+      {
+        "phase": "warm",
+        "id": 175,
+        "transport": "UDP",
+        "name": "sample-62.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 70.53
+      },
+      {
+        "phase": "warm",
+        "id": 176,
+        "transport": "TCP",
+        "name": "sample-63.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 128.591
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 177,
+        "transport": "UDP",
+        "name": "sample-48.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 179.741
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 178,
+        "transport": "TCP",
+        "name": "sample-49.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 361.641
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 179,
+        "transport": "UDP",
+        "name": "sample-50.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 266.021
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 180,
+        "transport": "TCP",
+        "name": "sample-51.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 326.171
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 181,
+        "transport": "UDP",
+        "name": "sample-52.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 347.231
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 182,
+        "transport": "TCP",
+        "name": "sample-53.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 214.9
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 183,
+        "transport": "UDP",
+        "name": "sample-54.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 189.251
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 184,
+        "transport": "TCP",
+        "name": "sample-55.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 332.091
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 185,
+        "transport": "UDP",
+        "name": "sample-56.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 276.131
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 186,
+        "transport": "TCP",
+        "name": "sample-57.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 256.851
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 187,
+        "transport": "UDP",
+        "name": "sample-58.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 212.421
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 188,
+        "transport": "TCP",
+        "name": "sample-59.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 334.591
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 189,
+        "transport": "UDP",
+        "name": "sample-60.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 144.611
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 190,
+        "transport": "TCP",
+        "name": "sample-61.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 255.621
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 191,
+        "transport": "UDP",
+        "name": "sample-62.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 254.42
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 192,
+        "transport": "TCP",
+        "name": "sample-63.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 370.902
+      }
+    ]
+  },
+  {
+    "binary_sha256": "e37de80a7548782ee0e76a48c7af211c4b659f08a4faf442127a091fd9ed3078",
+    "kernel": "7.0.0-44-generic",
+    "architecture": "x86_64",
+    "python": "3.14.4",
+    "source_tcp_nodelay": true,
+    "rounds": 4,
+    "batch": 16,
+    "parallel_clients": 4,
+    "ttl_s": 120,
+    "memory_unit": "KiB",
+    "memory": [
+      {
+        "stage": "startup",
+        "VmHWM": 6268,
+        "VmRSS": 6268
+      },
+      {
+        "round": 1,
+        "stage": "cold",
+        "upstream_delta": 16,
+        "VmHWM": 9040,
+        "VmRSS": 9040
+      },
+      {
+        "round": 1,
+        "stage": "warm",
+        "upstream_delta": 0,
+        "VmHWM": 9140,
+        "VmRSS": 9140
+      },
+      {
+        "round": 1,
+        "stage": "warm_parallel",
+        "upstream_delta": 0,
+        "VmHWM": 9584,
+        "VmRSS": 9584
+      },
+      {
+        "round": 2,
+        "stage": "cold",
+        "upstream_delta": 16,
+        "VmHWM": 11316,
+        "VmRSS": 11316
+      },
+      {
+        "round": 2,
+        "stage": "warm",
+        "upstream_delta": 0,
+        "VmHWM": 11332,
+        "VmRSS": 11332
+      },
+      {
+        "round": 2,
+        "stage": "warm_parallel",
+        "upstream_delta": 0,
+        "VmHWM": 11396,
+        "VmRSS": 11396
+      },
+      {
+        "round": 3,
+        "stage": "cold",
+        "upstream_delta": 16,
+        "VmHWM": 11944,
+        "VmRSS": 11944
+      },
+      {
+        "round": 3,
+        "stage": "warm",
+        "upstream_delta": 0,
+        "VmHWM": 11960,
+        "VmRSS": 11960
+      },
+      {
+        "round": 3,
+        "stage": "warm_parallel",
+        "upstream_delta": 0,
+        "VmHWM": 11992,
+        "VmRSS": 11992
+      },
+      {
+        "round": 4,
+        "stage": "cold",
+        "upstream_delta": 16,
+        "VmHWM": 12552,
+        "VmRSS": 12552
+      },
+      {
+        "round": 4,
+        "stage": "warm",
+        "upstream_delta": 0,
+        "VmHWM": 12556,
+        "VmRSS": 12556
+      },
+      {
+        "round": 4,
+        "stage": "warm_parallel",
+        "upstream_delta": 0,
+        "VmHWM": 12588,
+        "VmRSS": 12588
+      }
+    ],
+    "summary": [
+      {
+        "phase": "cold",
+        "transport": "UDP",
+        "count": 32,
+        "median_us": 1442.875,
+        "p95_us": 2073.487
+      },
+      {
+        "phase": "cold",
+        "transport": "TCP",
+        "count": 32,
+        "median_us": 1537.501,
+        "p95_us": 1628.325
+      },
+      {
+        "phase": "warm",
+        "transport": "UDP",
+        "count": 32,
+        "median_us": 75.815,
+        "p95_us": 96.93
+      },
+      {
+        "phase": "warm",
+        "transport": "TCP",
+        "count": 32,
+        "median_us": 134.246,
+        "p95_us": 166.001
+      },
+      {
+        "phase": "warm_parallel",
+        "transport": "UDP",
+        "count": 32,
+        "median_us": 213.866,
+        "p95_us": 319.841
+      },
+      {
+        "phase": "warm_parallel",
+        "transport": "TCP",
+        "count": 32,
+        "median_us": 312.736,
+        "p95_us": 384.571
+      }
+    ],
+    "samples": [
+      {
+        "phase": "cold",
+        "id": 1,
+        "transport": "UDP",
+        "name": "sample-0.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 2155.817
+      },
+      {
+        "phase": "cold",
+        "id": 2,
+        "transport": "TCP",
+        "name": "sample-1.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1578.585
+      },
+      {
+        "phase": "cold",
+        "id": 3,
+        "transport": "UDP",
+        "name": "sample-2.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1459.375
+      },
+      {
+        "phase": "cold",
+        "id": 4,
+        "transport": "TCP",
+        "name": "sample-3.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1621.125
+      },
+      {
+        "phase": "cold",
+        "id": 5,
+        "transport": "UDP",
+        "name": "sample-4.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1409.715
+      },
+      {
+        "phase": "cold",
+        "id": 6,
+        "transport": "TCP",
+        "name": "sample-5.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1568.215
+      },
+      {
+        "phase": "cold",
+        "id": 7,
+        "transport": "UDP",
+        "name": "sample-6.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1432.575
+      },
+      {
+        "phase": "cold",
+        "id": 8,
+        "transport": "TCP",
+        "name": "sample-7.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1460.795
+      },
+      {
+        "phase": "cold",
+        "id": 9,
+        "transport": "UDP",
+        "name": "sample-8.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1426.235
+      },
+      {
+        "phase": "cold",
+        "id": 10,
+        "transport": "TCP",
+        "name": "sample-9.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1473.135
+      },
+      {
+        "phase": "cold",
+        "id": 11,
+        "transport": "UDP",
+        "name": "sample-10.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1405.755
+      },
+      {
+        "phase": "cold",
+        "id": 12,
+        "transport": "TCP",
+        "name": "sample-11.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1512.016
+      },
+      {
+        "phase": "cold",
+        "id": 13,
+        "transport": "UDP",
+        "name": "sample-12.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1419.324
+      },
+      {
+        "phase": "cold",
+        "id": 14,
+        "transport": "TCP",
+        "name": "sample-13.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1475.045
+      },
+      {
+        "phase": "cold",
+        "id": 15,
+        "transport": "UDP",
+        "name": "sample-14.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1436.845
+      },
+      {
+        "phase": "cold",
+        "id": 16,
+        "transport": "TCP",
+        "name": "sample-15.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1438.925
+      },
+      {
+        "phase": "warm",
+        "id": 17,
+        "transport": "UDP",
+        "name": "sample-0.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 97.351
+      },
+      {
+        "phase": "warm",
+        "id": 18,
+        "transport": "TCP",
+        "name": "sample-1.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 154.271
+      },
+      {
+        "phase": "warm",
+        "id": 19,
+        "transport": "UDP",
+        "name": "sample-2.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 76.17
+      },
+      {
+        "phase": "warm",
+        "id": 20,
+        "transport": "TCP",
+        "name": "sample-3.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 128.451
+      },
+      {
+        "phase": "warm",
+        "id": 21,
+        "transport": "UDP",
+        "name": "sample-4.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 72.08
+      },
+      {
+        "phase": "warm",
+        "id": 22,
+        "transport": "TCP",
+        "name": "sample-5.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 134.811
+      },
+      {
+        "phase": "warm",
+        "id": 23,
+        "transport": "UDP",
+        "name": "sample-6.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 78.001
+      },
+      {
+        "phase": "warm",
+        "id": 24,
+        "transport": "TCP",
+        "name": "sample-7.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 122.14
+      },
+      {
+        "phase": "warm",
+        "id": 25,
+        "transport": "UDP",
+        "name": "sample-8.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 75.46
+      },
+      {
+        "phase": "warm",
+        "id": 26,
+        "transport": "TCP",
+        "name": "sample-9.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 126.19
+      },
+      {
+        "phase": "warm",
+        "id": 27,
+        "transport": "UDP",
+        "name": "sample-10.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 70.18
+      },
+      {
+        "phase": "warm",
+        "id": 28,
+        "transport": "TCP",
+        "name": "sample-11.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 135.571
+      },
+      {
+        "phase": "warm",
+        "id": 29,
+        "transport": "UDP",
+        "name": "sample-12.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 72.42
+      },
+      {
+        "phase": "warm",
+        "id": 30,
+        "transport": "TCP",
+        "name": "sample-13.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 117.34
+      },
+      {
+        "phase": "warm",
+        "id": 31,
+        "transport": "UDP",
+        "name": "sample-14.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 65.43
+      },
+      {
+        "phase": "warm",
+        "id": 32,
+        "transport": "TCP",
+        "name": "sample-15.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 149.03
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 33,
+        "transport": "UDP",
+        "name": "sample-0.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 192.99
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 34,
+        "transport": "TCP",
+        "name": "sample-1.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 358.421
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 35,
+        "transport": "UDP",
+        "name": "sample-2.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 248.571
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 36,
+        "transport": "TCP",
+        "name": "sample-3.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 305.332
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 37,
+        "transport": "UDP",
+        "name": "sample-4.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 196.601
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 38,
+        "transport": "TCP",
+        "name": "sample-5.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 321.232
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 39,
+        "transport": "UDP",
+        "name": "sample-6.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 294.191
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 40,
+        "transport": "TCP",
+        "name": "sample-7.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 287.761
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 41,
+        "transport": "UDP",
+        "name": "sample-8.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 149.271
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 42,
+        "transport": "TCP",
+        "name": "sample-9.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 334.421
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 43,
+        "transport": "UDP",
+        "name": "sample-10.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 188.391
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 44,
+        "transport": "TCP",
+        "name": "sample-11.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 327.591
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 45,
+        "transport": "UDP",
+        "name": "sample-12.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 246.271
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 46,
+        "transport": "TCP",
+        "name": "sample-13.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 253.821
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 47,
+        "transport": "UDP",
+        "name": "sample-14.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 144.361
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 48,
+        "transport": "TCP",
+        "name": "sample-15.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 346.511
+      },
+      {
+        "phase": "cold",
+        "id": 49,
+        "transport": "UDP",
+        "name": "sample-16.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1942.326
+      },
+      {
+        "phase": "cold",
+        "id": 50,
+        "transport": "TCP",
+        "name": "sample-17.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1590.205
+      },
+      {
+        "phase": "cold",
+        "id": 51,
+        "transport": "UDP",
+        "name": "sample-18.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1418.355
+      },
+      {
+        "phase": "cold",
+        "id": 52,
+        "transport": "TCP",
+        "name": "sample-19.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1619.836
+      },
+      {
+        "phase": "cold",
+        "id": 53,
+        "transport": "UDP",
+        "name": "sample-20.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1612.955
+      },
+      {
+        "phase": "cold",
+        "id": 54,
+        "transport": "TCP",
+        "name": "sample-21.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1628.325
+      },
+      {
+        "phase": "cold",
+        "id": 55,
+        "transport": "UDP",
+        "name": "sample-22.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1477.405
+      },
+      {
+        "phase": "cold",
+        "id": 56,
+        "transport": "TCP",
+        "name": "sample-23.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1532.996
+      },
+      {
+        "phase": "cold",
+        "id": 57,
+        "transport": "UDP",
+        "name": "sample-24.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1449.675
+      },
+      {
+        "phase": "cold",
+        "id": 58,
+        "transport": "TCP",
+        "name": "sample-25.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1479.605
+      },
+      {
+        "phase": "cold",
+        "id": 59,
+        "transport": "UDP",
+        "name": "sample-26.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1705.756
+      },
+      {
+        "phase": "cold",
+        "id": 60,
+        "transport": "TCP",
+        "name": "sample-27.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1545.095
+      },
+      {
+        "phase": "cold",
+        "id": 61,
+        "transport": "UDP",
+        "name": "sample-28.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1487.115
+      },
+      {
+        "phase": "cold",
+        "id": 62,
+        "transport": "TCP",
+        "name": "sample-29.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1553.896
+      },
+      {
+        "phase": "cold",
+        "id": 63,
+        "transport": "UDP",
+        "name": "sample-30.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1432.174
+      },
+      {
+        "phase": "cold",
+        "id": 64,
+        "transport": "TCP",
+        "name": "sample-31.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1462.125
+      },
+      {
+        "phase": "warm",
+        "id": 65,
+        "transport": "UDP",
+        "name": "sample-16.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 89.11
+      },
+      {
+        "phase": "warm",
+        "id": 66,
+        "transport": "TCP",
+        "name": "sample-17.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 166.001
+      },
+      {
+        "phase": "warm",
+        "id": 67,
+        "transport": "UDP",
+        "name": "sample-18.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 76.23
+      },
+      {
+        "phase": "warm",
+        "id": 68,
+        "transport": "TCP",
+        "name": "sample-19.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 141.74
+      },
+      {
+        "phase": "warm",
+        "id": 69,
+        "transport": "UDP",
+        "name": "sample-20.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 72.591
+      },
+      {
+        "phase": "warm",
+        "id": 70,
+        "transport": "TCP",
+        "name": "sample-21.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 138.82
+      },
+      {
+        "phase": "warm",
+        "id": 71,
+        "transport": "UDP",
+        "name": "sample-22.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 70.23
+      },
+      {
+        "phase": "warm",
+        "id": 72,
+        "transport": "TCP",
+        "name": "sample-23.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 133.681
+      },
+      {
+        "phase": "warm",
+        "id": 73,
+        "transport": "UDP",
+        "name": "sample-24.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 70.31
+      },
+      {
+        "phase": "warm",
+        "id": 74,
+        "transport": "TCP",
+        "name": "sample-25.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 121.55
+      },
+      {
+        "phase": "warm",
+        "id": 75,
+        "transport": "UDP",
+        "name": "sample-26.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 67.861
+      },
+      {
+        "phase": "warm",
+        "id": 76,
+        "transport": "TCP",
+        "name": "sample-27.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 114.53
+      },
+      {
+        "phase": "warm",
+        "id": 77,
+        "transport": "UDP",
+        "name": "sample-28.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 67.15
+      },
+      {
+        "phase": "warm",
+        "id": 78,
+        "transport": "TCP",
+        "name": "sample-29.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 134.721
+      },
+      {
+        "phase": "warm",
+        "id": 79,
+        "transport": "UDP",
+        "name": "sample-30.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 71.18
+      },
+      {
+        "phase": "warm",
+        "id": 80,
+        "transport": "TCP",
+        "name": "sample-31.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 125.42
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 81,
+        "transport": "UDP",
+        "name": "sample-16.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 269.621
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 82,
+        "transport": "TCP",
+        "name": "sample-17.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 264.281
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 83,
+        "transport": "UDP",
+        "name": "sample-18.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 178.651
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 84,
+        "transport": "TCP",
+        "name": "sample-19.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 384.571
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 85,
+        "transport": "UDP",
+        "name": "sample-20.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 197.051
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 86,
+        "transport": "TCP",
+        "name": "sample-21.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 335.391
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 87,
+        "transport": "UDP",
+        "name": "sample-22.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 211.591
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 88,
+        "transport": "TCP",
+        "name": "sample-23.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 209.68
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 89,
+        "transport": "UDP",
+        "name": "sample-24.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 190.391
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 90,
+        "transport": "TCP",
+        "name": "sample-25.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 325.341
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 91,
+        "transport": "UDP",
+        "name": "sample-26.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 226.801
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 92,
+        "transport": "TCP",
+        "name": "sample-27.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 208.041
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 93,
+        "transport": "UDP",
+        "name": "sample-28.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 205.741
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 94,
+        "transport": "TCP",
+        "name": "sample-29.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 283.041
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 95,
+        "transport": "UDP",
+        "name": "sample-30.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 116.01
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 96,
+        "transport": "TCP",
+        "name": "sample-31.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 349.911
+      },
+      {
+        "phase": "cold",
+        "id": 97,
+        "transport": "UDP",
+        "name": "sample-32.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 2073.487
+      },
+      {
+        "phase": "cold",
+        "id": 98,
+        "transport": "TCP",
+        "name": "sample-33.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1579.416
+      },
+      {
+        "phase": "cold",
+        "id": 99,
+        "transport": "UDP",
+        "name": "sample-34.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1449.064
+      },
+      {
+        "phase": "cold",
+        "id": 100,
+        "transport": "TCP",
+        "name": "sample-35.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1491.575
+      },
+      {
+        "phase": "cold",
+        "id": 101,
+        "transport": "UDP",
+        "name": "sample-36.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1403.855
+      },
+      {
+        "phase": "cold",
+        "id": 102,
+        "transport": "TCP",
+        "name": "sample-37.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1448.625
+      },
+      {
+        "phase": "cold",
+        "id": 103,
+        "transport": "UDP",
+        "name": "sample-38.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1375.425
+      },
+      {
+        "phase": "cold",
+        "id": 104,
+        "transport": "TCP",
+        "name": "sample-39.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1431.704
+      },
+      {
+        "phase": "cold",
+        "id": 105,
+        "transport": "UDP",
+        "name": "sample-40.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1550.366
+      },
+      {
+        "phase": "cold",
+        "id": 106,
+        "transport": "TCP",
+        "name": "sample-41.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1609.255
+      },
+      {
+        "phase": "cold",
+        "id": 107,
+        "transport": "UDP",
+        "name": "sample-42.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1498.035
+      },
+      {
+        "phase": "cold",
+        "id": 108,
+        "transport": "TCP",
+        "name": "sample-43.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1513.455
+      },
+      {
+        "phase": "cold",
+        "id": 109,
+        "transport": "UDP",
+        "name": "sample-44.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1445.855
+      },
+      {
+        "phase": "cold",
+        "id": 110,
+        "transport": "TCP",
+        "name": "sample-45.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1458.615
+      },
+      {
+        "phase": "cold",
+        "id": 111,
+        "transport": "UDP",
+        "name": "sample-46.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1403.305
+      },
+      {
+        "phase": "cold",
+        "id": 112,
+        "transport": "TCP",
+        "name": "sample-47.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1422.465
+      },
+      {
+        "phase": "warm",
+        "id": 113,
+        "transport": "UDP",
+        "name": "sample-32.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 96.93
+      },
+      {
+        "phase": "warm",
+        "id": 114,
+        "transport": "TCP",
+        "name": "sample-33.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 161.861
+      },
+      {
+        "phase": "warm",
+        "id": 115,
+        "transport": "UDP",
+        "name": "sample-34.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 88.65
+      },
+      {
+        "phase": "warm",
+        "id": 116,
+        "transport": "TCP",
+        "name": "sample-35.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 166.99
+      },
+      {
+        "phase": "warm",
+        "id": 117,
+        "transport": "UDP",
+        "name": "sample-36.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 86.43
+      },
+      {
+        "phase": "warm",
+        "id": 118,
+        "transport": "TCP",
+        "name": "sample-37.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 155.76
+      },
+      {
+        "phase": "warm",
+        "id": 119,
+        "transport": "UDP",
+        "name": "sample-38.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 86.401
+      },
+      {
+        "phase": "warm",
+        "id": 120,
+        "transport": "TCP",
+        "name": "sample-39.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 151.56
+      },
+      {
+        "phase": "warm",
+        "id": 121,
+        "transport": "UDP",
+        "name": "sample-40.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 85.38
+      },
+      {
+        "phase": "warm",
+        "id": 122,
+        "transport": "TCP",
+        "name": "sample-41.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 156.221
+      },
+      {
+        "phase": "warm",
+        "id": 123,
+        "transport": "UDP",
+        "name": "sample-42.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 85.87
+      },
+      {
+        "phase": "warm",
+        "id": 124,
+        "transport": "TCP",
+        "name": "sample-43.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 156.941
+      },
+      {
+        "phase": "warm",
+        "id": 125,
+        "transport": "UDP",
+        "name": "sample-44.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 86.64
+      },
+      {
+        "phase": "warm",
+        "id": 126,
+        "transport": "TCP",
+        "name": "sample-45.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 141.231
+      },
+      {
+        "phase": "warm",
+        "id": 127,
+        "transport": "UDP",
+        "name": "sample-46.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 90.49
+      },
+      {
+        "phase": "warm",
+        "id": 128,
+        "transport": "TCP",
+        "name": "sample-47.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 147.22
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 129,
+        "transport": "UDP",
+        "name": "sample-32.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 332.642
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 130,
+        "transport": "TCP",
+        "name": "sample-33.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 284.691
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 131,
+        "transport": "UDP",
+        "name": "sample-34.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 266.2
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 132,
+        "transport": "TCP",
+        "name": "sample-35.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 277.101
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 133,
+        "transport": "UDP",
+        "name": "sample-36.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 273.261
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 134,
+        "transport": "TCP",
+        "name": "sample-37.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 337.111
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 135,
+        "transport": "UDP",
+        "name": "sample-38.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 157.191
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 136,
+        "transport": "TCP",
+        "name": "sample-39.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 269.221
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 137,
+        "transport": "UDP",
+        "name": "sample-40.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 122.56
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 138,
+        "transport": "TCP",
+        "name": "sample-41.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 359.562
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 139,
+        "transport": "UDP",
+        "name": "sample-42.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 210.61
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 140,
+        "transport": "TCP",
+        "name": "sample-43.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 251.651
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 141,
+        "transport": "UDP",
+        "name": "sample-44.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 186.671
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 142,
+        "transport": "TCP",
+        "name": "sample-45.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 327.271
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 143,
+        "transport": "UDP",
+        "name": "sample-46.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 246.471
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 144,
+        "transport": "TCP",
+        "name": "sample-47.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 226.561
+      },
+      {
+        "phase": "cold",
+        "id": 145,
+        "transport": "UDP",
+        "name": "sample-48.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1824.406
+      },
+      {
+        "phase": "cold",
+        "id": 146,
+        "transport": "TCP",
+        "name": "sample-49.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1579.906
+      },
+      {
+        "phase": "cold",
+        "id": 147,
+        "transport": "UDP",
+        "name": "sample-50.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1439.895
+      },
+      {
+        "phase": "cold",
+        "id": 148,
+        "transport": "TCP",
+        "name": "sample-51.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1617.906
+      },
+      {
+        "phase": "cold",
+        "id": 149,
+        "transport": "UDP",
+        "name": "sample-52.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1411.464
+      },
+      {
+        "phase": "cold",
+        "id": 150,
+        "transport": "TCP",
+        "name": "sample-53.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1542.006
+      },
+      {
+        "phase": "cold",
+        "id": 151,
+        "transport": "UDP",
+        "name": "sample-54.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1521.595
+      },
+      {
+        "phase": "cold",
+        "id": 152,
+        "transport": "TCP",
+        "name": "sample-55.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1574.335
+      },
+      {
+        "phase": "cold",
+        "id": 153,
+        "transport": "UDP",
+        "name": "sample-56.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1557.675
+      },
+      {
+        "phase": "cold",
+        "id": 154,
+        "transport": "TCP",
+        "name": "sample-57.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1685.746
+      },
+      {
+        "phase": "cold",
+        "id": 155,
+        "transport": "UDP",
+        "name": "sample-58.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1418.424
+      },
+      {
+        "phase": "cold",
+        "id": 156,
+        "transport": "TCP",
+        "name": "sample-59.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1531.145
+      },
+      {
+        "phase": "cold",
+        "id": 157,
+        "transport": "UDP",
+        "name": "sample-60.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1419.975
+      },
+      {
+        "phase": "cold",
+        "id": 158,
+        "transport": "TCP",
+        "name": "sample-61.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1463.755
+      },
+      {
+        "phase": "cold",
+        "id": 159,
+        "transport": "UDP",
+        "name": "sample-62.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1374.395
+      },
+      {
+        "phase": "cold",
+        "id": 160,
+        "transport": "TCP",
+        "name": "sample-63.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1557.095
+      },
+      {
+        "phase": "warm",
+        "id": 161,
+        "transport": "UDP",
+        "name": "sample-48.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 87.64
+      },
+      {
+        "phase": "warm",
+        "id": 162,
+        "transport": "TCP",
+        "name": "sample-49.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 128.82
+      },
+      {
+        "phase": "warm",
+        "id": 163,
+        "transport": "UDP",
+        "name": "sample-50.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 76.35
+      },
+      {
+        "phase": "warm",
+        "id": 164,
+        "transport": "TCP",
+        "name": "sample-51.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 121.411
+      },
+      {
+        "phase": "warm",
+        "id": 165,
+        "transport": "UDP",
+        "name": "sample-52.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 69.34
+      },
+      {
+        "phase": "warm",
+        "id": 166,
+        "transport": "TCP",
+        "name": "sample-53.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 122.68
+      },
+      {
+        "phase": "warm",
+        "id": 167,
+        "transport": "UDP",
+        "name": "sample-54.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 69.7
+      },
+      {
+        "phase": "warm",
+        "id": 168,
+        "transport": "TCP",
+        "name": "sample-55.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 115.87
+      },
+      {
+        "phase": "warm",
+        "id": 169,
+        "transport": "UDP",
+        "name": "sample-56.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 67.7
+      },
+      {
+        "phase": "warm",
+        "id": 170,
+        "transport": "TCP",
+        "name": "sample-57.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 117.581
+      },
+      {
+        "phase": "warm",
+        "id": 171,
+        "transport": "UDP",
+        "name": "sample-58.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 72.39
+      },
+      {
+        "phase": "warm",
+        "id": 172,
+        "transport": "TCP",
+        "name": "sample-59.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 116.69
+      },
+      {
+        "phase": "warm",
+        "id": 173,
+        "transport": "UDP",
+        "name": "sample-60.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 76.981
+      },
+      {
+        "phase": "warm",
+        "id": 174,
+        "transport": "TCP",
+        "name": "sample-61.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 116.7
+      },
+      {
+        "phase": "warm",
+        "id": 175,
+        "transport": "UDP",
+        "name": "sample-62.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 66.71
+      },
+      {
+        "phase": "warm",
+        "id": 176,
+        "transport": "TCP",
+        "name": "sample-63.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 133.771
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 177,
+        "transport": "UDP",
+        "name": "sample-48.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 257.551
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 178,
+        "transport": "TCP",
+        "name": "sample-49.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 330.501
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 179,
+        "transport": "UDP",
+        "name": "sample-50.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 217.881
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 180,
+        "transport": "TCP",
+        "name": "sample-51.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 400.681
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 181,
+        "transport": "UDP",
+        "name": "sample-52.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 244.901
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 182,
+        "transport": "TCP",
+        "name": "sample-53.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 320.141
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 183,
+        "transport": "UDP",
+        "name": "sample-54.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 319.841
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 184,
+        "transport": "TCP",
+        "name": "sample-55.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 229.571
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 185,
+        "transport": "UDP",
+        "name": "sample-56.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 137.321
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 186,
+        "transport": "TCP",
+        "name": "sample-57.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 285.701
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 187,
+        "transport": "UDP",
+        "name": "sample-58.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 262.581
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 188,
+        "transport": "TCP",
+        "name": "sample-59.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 249.451
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 189,
+        "transport": "UDP",
+        "name": "sample-60.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 216.141
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 190,
+        "transport": "TCP",
+        "name": "sample-61.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 346.702
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 191,
+        "transport": "UDP",
+        "name": "sample-62.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 244.68
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 192,
+        "transport": "TCP",
+        "name": "sample-63.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 225.021
+      }
+    ]
+  },
+  {
+    "binary_sha256": "e37de80a7548782ee0e76a48c7af211c4b659f08a4faf442127a091fd9ed3078",
+    "kernel": "7.0.0-44-generic",
+    "architecture": "x86_64",
+    "python": "3.14.4",
+    "source_tcp_nodelay": true,
+    "rounds": 4,
+    "batch": 16,
+    "parallel_clients": 4,
+    "ttl_s": 120,
+    "memory_unit": "KiB",
+    "memory": [
+      {
+        "stage": "startup",
+        "VmHWM": 6200,
+        "VmRSS": 6200
+      },
+      {
+        "round": 1,
+        "stage": "cold",
+        "upstream_delta": 16,
+        "VmHWM": 9140,
+        "VmRSS": 9140
+      },
+      {
+        "round": 1,
+        "stage": "warm",
+        "upstream_delta": 0,
+        "VmHWM": 9156,
+        "VmRSS": 9156
+      },
+      {
+        "round": 1,
+        "stage": "warm_parallel",
+        "upstream_delta": 0,
+        "VmHWM": 9676,
+        "VmRSS": 9676
+      },
+      {
+        "round": 2,
+        "stage": "cold",
+        "upstream_delta": 16,
+        "VmHWM": 11436,
+        "VmRSS": 11436
+      },
+      {
+        "round": 2,
+        "stage": "warm",
+        "upstream_delta": 0,
+        "VmHWM": 11472,
+        "VmRSS": 11472
+      },
+      {
+        "round": 2,
+        "stage": "warm_parallel",
+        "upstream_delta": 0,
+        "VmHWM": 11496,
+        "VmRSS": 11496
+      },
+      {
+        "round": 3,
+        "stage": "cold",
+        "upstream_delta": 16,
+        "VmHWM": 11864,
+        "VmRSS": 11864
+      },
+      {
+        "round": 3,
+        "stage": "warm",
+        "upstream_delta": 0,
+        "VmHWM": 11872,
+        "VmRSS": 11872
+      },
+      {
+        "round": 3,
+        "stage": "warm_parallel",
+        "upstream_delta": 0,
+        "VmHWM": 11920,
+        "VmRSS": 11920
+      },
+      {
+        "round": 4,
+        "stage": "cold",
+        "upstream_delta": 16,
+        "VmHWM": 12400,
+        "VmRSS": 12400
+      },
+      {
+        "round": 4,
+        "stage": "warm",
+        "upstream_delta": 0,
+        "VmHWM": 12428,
+        "VmRSS": 12428
+      },
+      {
+        "round": 4,
+        "stage": "warm_parallel",
+        "upstream_delta": 0,
+        "VmHWM": 12432,
+        "VmRSS": 12432
+      }
+    ],
+    "summary": [
+      {
+        "phase": "cold",
+        "transport": "UDP",
+        "count": 32,
+        "median_us": 1445.35,
+        "p95_us": 2071.787
+      },
+      {
+        "phase": "cold",
+        "transport": "TCP",
+        "count": 32,
+        "median_us": 1470.154,
+        "p95_us": 1669.476
+      },
+      {
+        "phase": "warm",
+        "transport": "UDP",
+        "count": 32,
+        "median_us": 74.885,
+        "p95_us": 98.76
+      },
+      {
+        "phase": "warm",
+        "transport": "TCP",
+        "count": 32,
+        "median_us": 127.085,
+        "p95_us": 153.031
+      },
+      {
+        "phase": "warm_parallel",
+        "transport": "UDP",
+        "count": 32,
+        "median_us": 197.726,
+        "p95_us": 313.231
+      },
+      {
+        "phase": "warm_parallel",
+        "transport": "TCP",
+        "count": 32,
+        "median_us": 319.296,
+        "p95_us": 382.971
+      }
+    ],
+    "samples": [
+      {
+        "phase": "cold",
+        "id": 1,
+        "transport": "UDP",
+        "name": "sample-0.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 2159.787
+      },
+      {
+        "phase": "cold",
+        "id": 2,
+        "transport": "TCP",
+        "name": "sample-1.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1553.155
+      },
+      {
+        "phase": "cold",
+        "id": 3,
+        "transport": "UDP",
+        "name": "sample-2.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1466.975
+      },
+      {
+        "phase": "cold",
+        "id": 4,
+        "transport": "TCP",
+        "name": "sample-3.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1497.354
+      },
+      {
+        "phase": "cold",
+        "id": 5,
+        "transport": "UDP",
+        "name": "sample-4.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1439.684
+      },
+      {
+        "phase": "cold",
+        "id": 6,
+        "transport": "TCP",
+        "name": "sample-5.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1510.455
+      },
+      {
+        "phase": "cold",
+        "id": 7,
+        "transport": "UDP",
+        "name": "sample-6.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1399.325
+      },
+      {
+        "phase": "cold",
+        "id": 8,
+        "transport": "TCP",
+        "name": "sample-7.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1606.496
+      },
+      {
+        "phase": "cold",
+        "id": 9,
+        "transport": "UDP",
+        "name": "sample-8.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1453.575
+      },
+      {
+        "phase": "cold",
+        "id": 10,
+        "transport": "TCP",
+        "name": "sample-9.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1599.606
+      },
+      {
+        "phase": "cold",
+        "id": 11,
+        "transport": "UDP",
+        "name": "sample-10.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1517.175
+      },
+      {
+        "phase": "cold",
+        "id": 12,
+        "transport": "TCP",
+        "name": "sample-11.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1590.225
+      },
+      {
+        "phase": "cold",
+        "id": 13,
+        "transport": "UDP",
+        "name": "sample-12.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1525.075
+      },
+      {
+        "phase": "cold",
+        "id": 14,
+        "transport": "TCP",
+        "name": "sample-13.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1762.406
+      },
+      {
+        "phase": "cold",
+        "id": 15,
+        "transport": "UDP",
+        "name": "sample-14.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1559.955
+      },
+      {
+        "phase": "cold",
+        "id": 16,
+        "transport": "TCP",
+        "name": "sample-15.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1470.064
+      },
+      {
+        "phase": "warm",
+        "id": 17,
+        "transport": "UDP",
+        "name": "sample-0.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 94.03
+      },
+      {
+        "phase": "warm",
+        "id": 18,
+        "transport": "TCP",
+        "name": "sample-1.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 141.0
+      },
+      {
+        "phase": "warm",
+        "id": 19,
+        "transport": "UDP",
+        "name": "sample-2.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 79.93
+      },
+      {
+        "phase": "warm",
+        "id": 20,
+        "transport": "TCP",
+        "name": "sample-3.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 126.65
+      },
+      {
+        "phase": "warm",
+        "id": 21,
+        "transport": "UDP",
+        "name": "sample-4.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 76.45
+      },
+      {
+        "phase": "warm",
+        "id": 22,
+        "transport": "TCP",
+        "name": "sample-5.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 131.851
+      },
+      {
+        "phase": "warm",
+        "id": 23,
+        "transport": "UDP",
+        "name": "sample-6.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 73.69
+      },
+      {
+        "phase": "warm",
+        "id": 24,
+        "transport": "TCP",
+        "name": "sample-7.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 131.271
+      },
+      {
+        "phase": "warm",
+        "id": 25,
+        "transport": "UDP",
+        "name": "sample-8.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 97.83
+      },
+      {
+        "phase": "warm",
+        "id": 26,
+        "transport": "TCP",
+        "name": "sample-9.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 131.74
+      },
+      {
+        "phase": "warm",
+        "id": 27,
+        "transport": "UDP",
+        "name": "sample-10.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 73.671
+      },
+      {
+        "phase": "warm",
+        "id": 28,
+        "transport": "TCP",
+        "name": "sample-11.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 127.51
+      },
+      {
+        "phase": "warm",
+        "id": 29,
+        "transport": "UDP",
+        "name": "sample-12.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 75.14
+      },
+      {
+        "phase": "warm",
+        "id": 30,
+        "transport": "TCP",
+        "name": "sample-13.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 125.861
+      },
+      {
+        "phase": "warm",
+        "id": 31,
+        "transport": "UDP",
+        "name": "sample-14.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 74.63
+      },
+      {
+        "phase": "warm",
+        "id": 32,
+        "transport": "TCP",
+        "name": "sample-15.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 121.291
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 33,
+        "transport": "UDP",
+        "name": "sample-0.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 115.891
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 34,
+        "transport": "TCP",
+        "name": "sample-1.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 382.971
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 35,
+        "transport": "UDP",
+        "name": "sample-2.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 214.871
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 36,
+        "transport": "TCP",
+        "name": "sample-3.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 327.291
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 37,
+        "transport": "UDP",
+        "name": "sample-4.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 285.581
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 38,
+        "transport": "TCP",
+        "name": "sample-5.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 280.901
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 39,
+        "transport": "UDP",
+        "name": "sample-6.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 311.501
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 40,
+        "transport": "TCP",
+        "name": "sample-7.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 239.71
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 41,
+        "transport": "UDP",
+        "name": "sample-8.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 140.01
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 42,
+        "transport": "TCP",
+        "name": "sample-9.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 283.451
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 43,
+        "transport": "UDP",
+        "name": "sample-10.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 146.57
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 44,
+        "transport": "TCP",
+        "name": "sample-11.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 342.881
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 45,
+        "transport": "UDP",
+        "name": "sample-12.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 142.12
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 46,
+        "transport": "TCP",
+        "name": "sample-13.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 323.691
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 47,
+        "transport": "UDP",
+        "name": "sample-14.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 212.621
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 48,
+        "transport": "TCP",
+        "name": "sample-15.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 252.701
+      },
+      {
+        "phase": "cold",
+        "id": 49,
+        "transport": "UDP",
+        "name": "sample-16.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1818.746
+      },
+      {
+        "phase": "cold",
+        "id": 50,
+        "transport": "TCP",
+        "name": "sample-17.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1559.695
+      },
+      {
+        "phase": "cold",
+        "id": 51,
+        "transport": "UDP",
+        "name": "sample-18.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1455.545
+      },
+      {
+        "phase": "cold",
+        "id": 52,
+        "transport": "TCP",
+        "name": "sample-19.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1459.095
+      },
+      {
+        "phase": "cold",
+        "id": 53,
+        "transport": "UDP",
+        "name": "sample-20.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1392.475
+      },
+      {
+        "phase": "cold",
+        "id": 54,
+        "transport": "TCP",
+        "name": "sample-21.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1445.225
+      },
+      {
+        "phase": "cold",
+        "id": 55,
+        "transport": "UDP",
+        "name": "sample-22.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1405.334
+      },
+      {
+        "phase": "cold",
+        "id": 56,
+        "transport": "TCP",
+        "name": "sample-23.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1437.195
+      },
+      {
+        "phase": "cold",
+        "id": 57,
+        "transport": "UDP",
+        "name": "sample-24.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1450.125
+      },
+      {
+        "phase": "cold",
+        "id": 58,
+        "transport": "TCP",
+        "name": "sample-25.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1445.585
+      },
+      {
+        "phase": "cold",
+        "id": 59,
+        "transport": "UDP",
+        "name": "sample-26.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1970.186
+      },
+      {
+        "phase": "cold",
+        "id": 60,
+        "transport": "TCP",
+        "name": "sample-27.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1462.155
+      },
+      {
+        "phase": "cold",
+        "id": 61,
+        "transport": "UDP",
+        "name": "sample-28.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1626.486
+      },
+      {
+        "phase": "cold",
+        "id": 62,
+        "transport": "TCP",
+        "name": "sample-29.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1470.244
+      },
+      {
+        "phase": "cold",
+        "id": 63,
+        "transport": "UDP",
+        "name": "sample-30.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1428.604
+      },
+      {
+        "phase": "cold",
+        "id": 64,
+        "transport": "TCP",
+        "name": "sample-31.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1476.935
+      },
+      {
+        "phase": "warm",
+        "id": 65,
+        "transport": "UDP",
+        "name": "sample-16.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 98.76
+      },
+      {
+        "phase": "warm",
+        "id": 66,
+        "transport": "TCP",
+        "name": "sample-17.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 140.12
+      },
+      {
+        "phase": "warm",
+        "id": 67,
+        "transport": "UDP",
+        "name": "sample-18.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 80.301
+      },
+      {
+        "phase": "warm",
+        "id": 68,
+        "transport": "TCP",
+        "name": "sample-19.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 124.48
+      },
+      {
+        "phase": "warm",
+        "id": 69,
+        "transport": "UDP",
+        "name": "sample-20.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 73.83
+      },
+      {
+        "phase": "warm",
+        "id": 70,
+        "transport": "TCP",
+        "name": "sample-21.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 118.331
+      },
+      {
+        "phase": "warm",
+        "id": 71,
+        "transport": "UDP",
+        "name": "sample-22.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 69.28
+      },
+      {
+        "phase": "warm",
+        "id": 72,
+        "transport": "TCP",
+        "name": "sample-23.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 116.531
+      },
+      {
+        "phase": "warm",
+        "id": 73,
+        "transport": "UDP",
+        "name": "sample-24.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 66.971
+      },
+      {
+        "phase": "warm",
+        "id": 74,
+        "transport": "TCP",
+        "name": "sample-25.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 118.78
+      },
+      {
+        "phase": "warm",
+        "id": 75,
+        "transport": "UDP",
+        "name": "sample-26.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 438.632
+      },
+      {
+        "phase": "warm",
+        "id": 76,
+        "transport": "TCP",
+        "name": "sample-27.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 157.55
+      },
+      {
+        "phase": "warm",
+        "id": 77,
+        "transport": "UDP",
+        "name": "sample-28.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 71.43
+      },
+      {
+        "phase": "warm",
+        "id": 78,
+        "transport": "TCP",
+        "name": "sample-29.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 121.56
+      },
+      {
+        "phase": "warm",
+        "id": 79,
+        "transport": "UDP",
+        "name": "sample-30.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 67.25
+      },
+      {
+        "phase": "warm",
+        "id": 80,
+        "transport": "TCP",
+        "name": "sample-31.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 115.69
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 81,
+        "transport": "UDP",
+        "name": "sample-16.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 267.831
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 82,
+        "transport": "TCP",
+        "name": "sample-17.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 368.972
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 83,
+        "transport": "UDP",
+        "name": "sample-18.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 202.61
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 84,
+        "transport": "TCP",
+        "name": "sample-19.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 250.641
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 85,
+        "transport": "UDP",
+        "name": "sample-20.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 175.791
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 86,
+        "transport": "TCP",
+        "name": "sample-21.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 331.001
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 87,
+        "transport": "UDP",
+        "name": "sample-22.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 245.721
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 88,
+        "transport": "TCP",
+        "name": "sample-23.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 391.161
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 89,
+        "transport": "UDP",
+        "name": "sample-24.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 223.17
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 90,
+        "transport": "TCP",
+        "name": "sample-25.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 346.841
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 91,
+        "transport": "UDP",
+        "name": "sample-26.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 138.01
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 92,
+        "transport": "TCP",
+        "name": "sample-27.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 335.051
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 93,
+        "transport": "UDP",
+        "name": "sample-28.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 135.561
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 94,
+        "transport": "TCP",
+        "name": "sample-29.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 322.751
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 95,
+        "transport": "UDP",
+        "name": "sample-30.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 165.021
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 96,
+        "transport": "TCP",
+        "name": "sample-31.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 302.161
+      },
+      {
+        "phase": "cold",
+        "id": 97,
+        "transport": "UDP",
+        "name": "sample-32.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 2071.787
+      },
+      {
+        "phase": "cold",
+        "id": 98,
+        "transport": "TCP",
+        "name": "sample-33.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1576.865
+      },
+      {
+        "phase": "cold",
+        "id": 99,
+        "transport": "UDP",
+        "name": "sample-34.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1557.715
+      },
+      {
+        "phase": "cold",
+        "id": 100,
+        "transport": "TCP",
+        "name": "sample-35.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1528.265
+      },
+      {
+        "phase": "cold",
+        "id": 101,
+        "transport": "UDP",
+        "name": "sample-36.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1449.385
+      },
+      {
+        "phase": "cold",
+        "id": 102,
+        "transport": "TCP",
+        "name": "sample-37.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1583.715
+      },
+      {
+        "phase": "cold",
+        "id": 103,
+        "transport": "UDP",
+        "name": "sample-38.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1461.855
+      },
+      {
+        "phase": "cold",
+        "id": 104,
+        "transport": "TCP",
+        "name": "sample-39.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1600.535
+      },
+      {
+        "phase": "cold",
+        "id": 105,
+        "transport": "UDP",
+        "name": "sample-40.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1417.225
+      },
+      {
+        "phase": "cold",
+        "id": 106,
+        "transport": "TCP",
+        "name": "sample-41.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1432.375
+      },
+      {
+        "phase": "cold",
+        "id": 107,
+        "transport": "UDP",
+        "name": "sample-42.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1373.024
+      },
+      {
+        "phase": "cold",
+        "id": 108,
+        "transport": "TCP",
+        "name": "sample-43.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1465.265
+      },
+      {
+        "phase": "cold",
+        "id": 109,
+        "transport": "UDP",
+        "name": "sample-44.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1434.795
+      },
+      {
+        "phase": "cold",
+        "id": 110,
+        "transport": "TCP",
+        "name": "sample-45.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1468.485
+      },
+      {
+        "phase": "cold",
+        "id": 111,
+        "transport": "UDP",
+        "name": "sample-46.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1389.645
+      },
+      {
+        "phase": "cold",
+        "id": 112,
+        "transport": "TCP",
+        "name": "sample-47.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1456.015
+      },
+      {
+        "phase": "warm",
+        "id": 113,
+        "transport": "UDP",
+        "name": "sample-32.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 85.61
+      },
+      {
+        "phase": "warm",
+        "id": 114,
+        "transport": "TCP",
+        "name": "sample-33.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 153.031
+      },
+      {
+        "phase": "warm",
+        "id": 115,
+        "transport": "UDP",
+        "name": "sample-34.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 77.05
+      },
+      {
+        "phase": "warm",
+        "id": 116,
+        "transport": "TCP",
+        "name": "sample-35.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 126.66
+      },
+      {
+        "phase": "warm",
+        "id": 117,
+        "transport": "UDP",
+        "name": "sample-36.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 78.99
+      },
+      {
+        "phase": "warm",
+        "id": 118,
+        "transport": "TCP",
+        "name": "sample-37.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 139.93
+      },
+      {
+        "phase": "warm",
+        "id": 119,
+        "transport": "UDP",
+        "name": "sample-38.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 72.231
+      },
+      {
+        "phase": "warm",
+        "id": 120,
+        "transport": "TCP",
+        "name": "sample-39.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 129.23
+      },
+      {
+        "phase": "warm",
+        "id": 121,
+        "transport": "UDP",
+        "name": "sample-40.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 69.53
+      },
+      {
+        "phase": "warm",
+        "id": 122,
+        "transport": "TCP",
+        "name": "sample-41.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 122.221
+      },
+      {
+        "phase": "warm",
+        "id": 123,
+        "transport": "UDP",
+        "name": "sample-42.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 70.33
+      },
+      {
+        "phase": "warm",
+        "id": 124,
+        "transport": "TCP",
+        "name": "sample-43.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 117.62
+      },
+      {
+        "phase": "warm",
+        "id": 125,
+        "transport": "UDP",
+        "name": "sample-44.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 65.551
+      },
+      {
+        "phase": "warm",
+        "id": 126,
+        "transport": "TCP",
+        "name": "sample-45.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 114.32
+      },
+      {
+        "phase": "warm",
+        "id": 127,
+        "transport": "UDP",
+        "name": "sample-46.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 66.33
+      },
+      {
+        "phase": "warm",
+        "id": 128,
+        "transport": "TCP",
+        "name": "sample-47.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 122.031
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 129,
+        "transport": "UDP",
+        "name": "sample-32.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 162.57
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 130,
+        "transport": "TCP",
+        "name": "sample-33.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 300.782
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 131,
+        "transport": "UDP",
+        "name": "sample-34.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 596.232
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 132,
+        "transport": "TCP",
+        "name": "sample-35.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 268.221
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 133,
+        "transport": "UDP",
+        "name": "sample-36.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 141.891
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 134,
+        "transport": "TCP",
+        "name": "sample-37.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 324.491
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 135,
+        "transport": "UDP",
+        "name": "sample-38.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 182.421
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 136,
+        "transport": "TCP",
+        "name": "sample-39.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 315.841
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 137,
+        "transport": "UDP",
+        "name": "sample-40.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 161.18
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 138,
+        "transport": "TCP",
+        "name": "sample-41.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 337.621
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 139,
+        "transport": "UDP",
+        "name": "sample-42.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 190.93
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 140,
+        "transport": "TCP",
+        "name": "sample-43.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 311.381
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 141,
+        "transport": "UDP",
+        "name": "sample-44.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 191.501
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 142,
+        "transport": "TCP",
+        "name": "sample-45.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 270.491
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 143,
+        "transport": "UDP",
+        "name": "sample-46.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 211.771
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 144,
+        "transport": "TCP",
+        "name": "sample-47.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 287.781
+      },
+      {
+        "phase": "cold",
+        "id": 145,
+        "transport": "UDP",
+        "name": "sample-48.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1858.076
+      },
+      {
+        "phase": "cold",
+        "id": 146,
+        "transport": "TCP",
+        "name": "sample-49.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1493.565
+      },
+      {
+        "phase": "cold",
+        "id": 147,
+        "transport": "UDP",
+        "name": "sample-50.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1414.445
+      },
+      {
+        "phase": "cold",
+        "id": 148,
+        "transport": "TCP",
+        "name": "sample-51.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1466.975
+      },
+      {
+        "phase": "cold",
+        "id": 149,
+        "transport": "UDP",
+        "name": "sample-52.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1395.245
+      },
+      {
+        "phase": "cold",
+        "id": 150,
+        "transport": "TCP",
+        "name": "sample-53.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1442.425
+      },
+      {
+        "phase": "cold",
+        "id": 151,
+        "transport": "UDP",
+        "name": "sample-54.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1402.164
+      },
+      {
+        "phase": "cold",
+        "id": 152,
+        "transport": "TCP",
+        "name": "sample-55.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1669.476
+      },
+      {
+        "phase": "cold",
+        "id": 153,
+        "transport": "UDP",
+        "name": "sample-56.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1441.315
+      },
+      {
+        "phase": "cold",
+        "id": 154,
+        "transport": "TCP",
+        "name": "sample-57.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1431.685
+      },
+      {
+        "phase": "cold",
+        "id": 155,
+        "transport": "UDP",
+        "name": "sample-58.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1434.874
+      },
+      {
+        "phase": "cold",
+        "id": 156,
+        "transport": "TCP",
+        "name": "sample-59.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1449.895
+      },
+      {
+        "phase": "cold",
+        "id": 157,
+        "transport": "UDP",
+        "name": "sample-60.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1347.645
+      },
+      {
+        "phase": "cold",
+        "id": 158,
+        "transport": "TCP",
+        "name": "sample-61.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1449.895
+      },
+      {
+        "phase": "cold",
+        "id": 159,
+        "transport": "UDP",
+        "name": "sample-62.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1406.974
+      },
+      {
+        "phase": "cold",
+        "id": 160,
+        "transport": "TCP",
+        "name": "sample-63.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 1414.775
+      },
+      {
+        "phase": "warm",
+        "id": 161,
+        "transport": "UDP",
+        "name": "sample-48.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 88.551
+      },
+      {
+        "phase": "warm",
+        "id": 162,
+        "transport": "TCP",
+        "name": "sample-49.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 139.58
+      },
+      {
+        "phase": "warm",
+        "id": 163,
+        "transport": "UDP",
+        "name": "sample-50.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 78.79
+      },
+      {
+        "phase": "warm",
+        "id": 164,
+        "transport": "TCP",
+        "name": "sample-51.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 125.821
+      },
+      {
+        "phase": "warm",
+        "id": 165,
+        "transport": "UDP",
+        "name": "sample-52.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 75.48
+      },
+      {
+        "phase": "warm",
+        "id": 166,
+        "transport": "TCP",
+        "name": "sample-53.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 135.431
+      },
+      {
+        "phase": "warm",
+        "id": 167,
+        "transport": "UDP",
+        "name": "sample-54.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 75.34
+      },
+      {
+        "phase": "warm",
+        "id": 168,
+        "transport": "TCP",
+        "name": "sample-55.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 135.06
+      },
+      {
+        "phase": "warm",
+        "id": 169,
+        "transport": "UDP",
+        "name": "sample-56.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 83.08
+      },
+      {
+        "phase": "warm",
+        "id": 170,
+        "transport": "TCP",
+        "name": "sample-57.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 130.15
+      },
+      {
+        "phase": "warm",
+        "id": 171,
+        "transport": "UDP",
+        "name": "sample-58.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 73.68
+      },
+      {
+        "phase": "warm",
+        "id": 172,
+        "transport": "TCP",
+        "name": "sample-59.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 130.141
+      },
+      {
+        "phase": "warm",
+        "id": 173,
+        "transport": "UDP",
+        "name": "sample-60.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 72.52
+      },
+      {
+        "phase": "warm",
+        "id": 174,
+        "transport": "TCP",
+        "name": "sample-61.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 123.71
+      },
+      {
+        "phase": "warm",
+        "id": 175,
+        "transport": "UDP",
+        "name": "sample-62.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 73.71
+      },
+      {
+        "phase": "warm",
+        "id": 176,
+        "transport": "TCP",
+        "name": "sample-63.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 149.35
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 177,
+        "transport": "UDP",
+        "name": "sample-48.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 218.791
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 178,
+        "transport": "TCP",
+        "name": "sample-49.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 362.871
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 179,
+        "transport": "UDP",
+        "name": "sample-50.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 273.301
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 180,
+        "transport": "TCP",
+        "name": "sample-51.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 236.841
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 181,
+        "transport": "UDP",
+        "name": "sample-52.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 192.841
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 182,
+        "transport": "TCP",
+        "name": "sample-53.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 337.361
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 183,
+        "transport": "UDP",
+        "name": "sample-54.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 313.231
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 184,
+        "transport": "TCP",
+        "name": "sample-55.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 229.73
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 185,
+        "transport": "UDP",
+        "name": "sample-56.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 144.441
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 186,
+        "transport": "TCP",
+        "name": "sample-57.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 231.021
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 187,
+        "transport": "UDP",
+        "name": "sample-58.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 258.87
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 188,
+        "transport": "TCP",
+        "name": "sample-59.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 367.352
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 189,
+        "transport": "UDP",
+        "name": "sample-60.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 272.551
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 190,
+        "transport": "TCP",
+        "name": "sample-61.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 336.931
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 191,
+        "transport": "UDP",
+        "name": "sample-62.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 212.221
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 192,
+        "transport": "TCP",
+        "name": "sample-63.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 214.29
+      }
+    ]
+  },
+  {
+    "binary_sha256": "e37de80a7548782ee0e76a48c7af211c4b659f08a4faf442127a091fd9ed3078",
+    "kernel": "7.0.0-44-generic",
+    "architecture": "x86_64",
+    "python": "3.14.4",
+    "source_tcp_nodelay": false,
+    "rounds": 4,
+    "batch": 16,
+    "parallel_clients": 4,
+    "ttl_s": 120,
+    "memory_unit": "KiB",
+    "memory": [
+      {
+        "stage": "startup",
+        "VmHWM": 6296,
+        "VmRSS": 6296
+      },
+      {
+        "round": 1,
+        "stage": "cold",
+        "upstream_delta": 16,
+        "VmHWM": 9248,
+        "VmRSS": 9248
+      },
+      {
+        "round": 1,
+        "stage": "warm",
+        "upstream_delta": 0,
+        "VmHWM": 9292,
+        "VmRSS": 9292
+      },
+      {
+        "round": 1,
+        "stage": "warm_parallel",
+        "upstream_delta": 0,
+        "VmHWM": 9656,
+        "VmRSS": 9656
+      },
+      {
+        "round": 2,
+        "stage": "cold",
+        "upstream_delta": 16,
+        "VmHWM": 11520,
+        "VmRSS": 11520
+      },
+      {
+        "round": 2,
+        "stage": "warm",
+        "upstream_delta": 0,
+        "VmHWM": 11564,
+        "VmRSS": 11564
+      },
+      {
+        "round": 2,
+        "stage": "warm_parallel",
+        "upstream_delta": 0,
+        "VmHWM": 11692,
+        "VmRSS": 11692
+      },
+      {
+        "round": 3,
+        "stage": "cold",
+        "upstream_delta": 16,
+        "VmHWM": 12044,
+        "VmRSS": 12044
+      },
+      {
+        "round": 3,
+        "stage": "warm",
+        "upstream_delta": 0,
+        "VmHWM": 12044,
+        "VmRSS": 12044
+      },
+      {
+        "round": 3,
+        "stage": "warm_parallel",
+        "upstream_delta": 0,
+        "VmHWM": 12068,
+        "VmRSS": 12068
+      },
+      {
+        "round": 4,
+        "stage": "cold",
+        "upstream_delta": 16,
+        "VmHWM": 12984,
+        "VmRSS": 12984
+      },
+      {
+        "round": 4,
+        "stage": "warm",
+        "upstream_delta": 0,
+        "VmHWM": 13000,
+        "VmRSS": 13000
+      },
+      {
+        "round": 4,
+        "stage": "warm_parallel",
+        "upstream_delta": 0,
+        "VmHWM": 13120,
+        "VmRSS": 13120
+      }
+    ],
+    "summary": [
+      {
+        "phase": "cold",
+        "transport": "UDP",
+        "count": 32,
+        "median_us": 41968.08,
+        "p95_us": 42868.464
+      },
+      {
+        "phase": "cold",
+        "transport": "TCP",
+        "count": 32,
+        "median_us": 42023.406,
+        "p95_us": 43041.673
+      },
+      {
+        "phase": "warm",
+        "transport": "UDP",
+        "count": 32,
+        "median_us": 76.32,
+        "p95_us": 106.0
+      },
+      {
+        "phase": "warm",
+        "transport": "TCP",
+        "count": 32,
+        "median_us": 132.815,
+        "p95_us": 164.211
+      },
+      {
+        "phase": "warm_parallel",
+        "transport": "UDP",
+        "count": 32,
+        "median_us": 204.736,
+        "p95_us": 302.671
+      },
+      {
+        "phase": "warm_parallel",
+        "transport": "TCP",
+        "count": 32,
+        "median_us": 317.941,
+        "p95_us": 396.741
+      }
+    ],
+    "samples": [
+      {
+        "phase": "cold",
+        "id": 1,
+        "transport": "UDP",
+        "name": "sample-0.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42197.261
+      },
+      {
+        "phase": "cold",
+        "id": 2,
+        "transport": "TCP",
+        "name": "sample-1.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42057.511
+      },
+      {
+        "phase": "cold",
+        "id": 3,
+        "transport": "UDP",
+        "name": "sample-2.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41936.63
+      },
+      {
+        "phase": "cold",
+        "id": 4,
+        "transport": "TCP",
+        "name": "sample-3.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42100.491
+      },
+      {
+        "phase": "cold",
+        "id": 5,
+        "transport": "UDP",
+        "name": "sample-4.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42868.464
+      },
+      {
+        "phase": "cold",
+        "id": 6,
+        "transport": "TCP",
+        "name": "sample-5.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41981.53
+      },
+      {
+        "phase": "cold",
+        "id": 7,
+        "transport": "UDP",
+        "name": "sample-6.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41959.01
+      },
+      {
+        "phase": "cold",
+        "id": 8,
+        "transport": "TCP",
+        "name": "sample-7.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42030.8
+      },
+      {
+        "phase": "cold",
+        "id": 9,
+        "transport": "UDP",
+        "name": "sample-8.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42012.211
+      },
+      {
+        "phase": "cold",
+        "id": 10,
+        "transport": "TCP",
+        "name": "sample-9.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41966.99
+      },
+      {
+        "phase": "cold",
+        "id": 11,
+        "transport": "UDP",
+        "name": "sample-10.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41991.4
+      },
+      {
+        "phase": "cold",
+        "id": 12,
+        "transport": "TCP",
+        "name": "sample-11.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41998.3
+      },
+      {
+        "phase": "cold",
+        "id": 13,
+        "transport": "UDP",
+        "name": "sample-12.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42040.021
+      },
+      {
+        "phase": "cold",
+        "id": 14,
+        "transport": "TCP",
+        "name": "sample-13.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 43041.673
+      },
+      {
+        "phase": "cold",
+        "id": 15,
+        "transport": "UDP",
+        "name": "sample-14.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41903.87
+      },
+      {
+        "phase": "cold",
+        "id": 16,
+        "transport": "TCP",
+        "name": "sample-15.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41971.45
+      },
+      {
+        "phase": "warm",
+        "id": 17,
+        "transport": "UDP",
+        "name": "sample-0.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 117.67
+      },
+      {
+        "phase": "warm",
+        "id": 18,
+        "transport": "TCP",
+        "name": "sample-1.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 177.121
+      },
+      {
+        "phase": "warm",
+        "id": 19,
+        "transport": "UDP",
+        "name": "sample-2.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 89.75
+      },
+      {
+        "phase": "warm",
+        "id": 20,
+        "transport": "TCP",
+        "name": "sample-3.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 153.931
+      },
+      {
+        "phase": "warm",
+        "id": 21,
+        "transport": "UDP",
+        "name": "sample-4.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 80.97
+      },
+      {
+        "phase": "warm",
+        "id": 22,
+        "transport": "TCP",
+        "name": "sample-5.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 156.511
+      },
+      {
+        "phase": "warm",
+        "id": 23,
+        "transport": "UDP",
+        "name": "sample-6.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 76.99
+      },
+      {
+        "phase": "warm",
+        "id": 24,
+        "transport": "TCP",
+        "name": "sample-7.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 134.1
+      },
+      {
+        "phase": "warm",
+        "id": 25,
+        "transport": "UDP",
+        "name": "sample-8.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 78.62
+      },
+      {
+        "phase": "warm",
+        "id": 26,
+        "transport": "TCP",
+        "name": "sample-9.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 157.671
+      },
+      {
+        "phase": "warm",
+        "id": 27,
+        "transport": "UDP",
+        "name": "sample-10.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 91.28
+      },
+      {
+        "phase": "warm",
+        "id": 28,
+        "transport": "TCP",
+        "name": "sample-11.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 129.651
+      },
+      {
+        "phase": "warm",
+        "id": 29,
+        "transport": "UDP",
+        "name": "sample-12.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 72.65
+      },
+      {
+        "phase": "warm",
+        "id": 30,
+        "transport": "TCP",
+        "name": "sample-13.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 132.341
+      },
+      {
+        "phase": "warm",
+        "id": 31,
+        "transport": "UDP",
+        "name": "sample-14.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 94.97
+      },
+      {
+        "phase": "warm",
+        "id": 32,
+        "transport": "TCP",
+        "name": "sample-15.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 122.1
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 33,
+        "transport": "UDP",
+        "name": "sample-0.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 240.931
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 34,
+        "transport": "TCP",
+        "name": "sample-1.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 357.441
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 35,
+        "transport": "UDP",
+        "name": "sample-2.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 202.921
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 36,
+        "transport": "TCP",
+        "name": "sample-3.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 446.741
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 37,
+        "transport": "UDP",
+        "name": "sample-4.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 174.481
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 38,
+        "transport": "TCP",
+        "name": "sample-5.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 359.271
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 39,
+        "transport": "UDP",
+        "name": "sample-6.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 212.121
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 40,
+        "transport": "TCP",
+        "name": "sample-7.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 336.301
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 41,
+        "transport": "UDP",
+        "name": "sample-8.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 235.99
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 42,
+        "transport": "TCP",
+        "name": "sample-9.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 325.632
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 43,
+        "transport": "UDP",
+        "name": "sample-10.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 119.29
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 44,
+        "transport": "TCP",
+        "name": "sample-11.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 235.921
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 45,
+        "transport": "UDP",
+        "name": "sample-12.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 129.52
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 46,
+        "transport": "TCP",
+        "name": "sample-13.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 268.881
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 47,
+        "transport": "UDP",
+        "name": "sample-14.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 281.151
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 48,
+        "transport": "TCP",
+        "name": "sample-15.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 260.131
+      },
+      {
+        "phase": "cold",
+        "id": 49,
+        "transport": "UDP",
+        "name": "sample-16.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42459.242
+      },
+      {
+        "phase": "cold",
+        "id": 50,
+        "transport": "TCP",
+        "name": "sample-17.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42004.2
+      },
+      {
+        "phase": "cold",
+        "id": 51,
+        "transport": "UDP",
+        "name": "sample-18.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41955.04
+      },
+      {
+        "phase": "cold",
+        "id": 52,
+        "transport": "TCP",
+        "name": "sample-19.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42025.771
+      },
+      {
+        "phase": "cold",
+        "id": 53,
+        "transport": "UDP",
+        "name": "sample-20.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41961.83
+      },
+      {
+        "phase": "cold",
+        "id": 54,
+        "transport": "TCP",
+        "name": "sample-21.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42016.55
+      },
+      {
+        "phase": "cold",
+        "id": 55,
+        "transport": "UDP",
+        "name": "sample-22.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41953.4
+      },
+      {
+        "phase": "cold",
+        "id": 56,
+        "transport": "TCP",
+        "name": "sample-23.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42072.541
+      },
+      {
+        "phase": "cold",
+        "id": 57,
+        "transport": "UDP",
+        "name": "sample-24.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41964.61
+      },
+      {
+        "phase": "cold",
+        "id": 58,
+        "transport": "TCP",
+        "name": "sample-25.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 43091.604
+      },
+      {
+        "phase": "cold",
+        "id": 59,
+        "transport": "UDP",
+        "name": "sample-26.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41931.43
+      },
+      {
+        "phase": "cold",
+        "id": 60,
+        "transport": "TCP",
+        "name": "sample-27.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42972.793
+      },
+      {
+        "phase": "cold",
+        "id": 61,
+        "transport": "UDP",
+        "name": "sample-28.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42022.441
+      },
+      {
+        "phase": "cold",
+        "id": 62,
+        "transport": "TCP",
+        "name": "sample-29.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 43023.263
+      },
+      {
+        "phase": "cold",
+        "id": 63,
+        "transport": "UDP",
+        "name": "sample-30.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41863.7
+      },
+      {
+        "phase": "cold",
+        "id": 64,
+        "transport": "TCP",
+        "name": "sample-31.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42055.341
+      },
+      {
+        "phase": "warm",
+        "id": 65,
+        "transport": "UDP",
+        "name": "sample-16.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 106.0
+      },
+      {
+        "phase": "warm",
+        "id": 66,
+        "transport": "TCP",
+        "name": "sample-17.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 163.831
+      },
+      {
+        "phase": "warm",
+        "id": 67,
+        "transport": "UDP",
+        "name": "sample-18.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 70.53
+      },
+      {
+        "phase": "warm",
+        "id": 68,
+        "transport": "TCP",
+        "name": "sample-19.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 125.961
+      },
+      {
+        "phase": "warm",
+        "id": 69,
+        "transport": "UDP",
+        "name": "sample-20.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 72.7
+      },
+      {
+        "phase": "warm",
+        "id": 70,
+        "transport": "TCP",
+        "name": "sample-21.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 125.48
+      },
+      {
+        "phase": "warm",
+        "id": 71,
+        "transport": "UDP",
+        "name": "sample-22.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 70.641
+      },
+      {
+        "phase": "warm",
+        "id": 72,
+        "transport": "TCP",
+        "name": "sample-23.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 121.44
+      },
+      {
+        "phase": "warm",
+        "id": 73,
+        "transport": "UDP",
+        "name": "sample-24.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 81.79
+      },
+      {
+        "phase": "warm",
+        "id": 74,
+        "transport": "TCP",
+        "name": "sample-25.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 117.341
+      },
+      {
+        "phase": "warm",
+        "id": 75,
+        "transport": "UDP",
+        "name": "sample-26.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 72.43
+      },
+      {
+        "phase": "warm",
+        "id": 76,
+        "transport": "TCP",
+        "name": "sample-27.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 115.41
+      },
+      {
+        "phase": "warm",
+        "id": 77,
+        "transport": "UDP",
+        "name": "sample-28.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 66.49
+      },
+      {
+        "phase": "warm",
+        "id": 78,
+        "transport": "TCP",
+        "name": "sample-29.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 134.23
+      },
+      {
+        "phase": "warm",
+        "id": 79,
+        "transport": "UDP",
+        "name": "sample-30.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 74.77
+      },
+      {
+        "phase": "warm",
+        "id": 80,
+        "transport": "TCP",
+        "name": "sample-31.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 164.211
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 81,
+        "transport": "UDP",
+        "name": "sample-16.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 302.671
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 82,
+        "transport": "TCP",
+        "name": "sample-17.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 242.791
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 83,
+        "transport": "UDP",
+        "name": "sample-18.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 117.13
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 84,
+        "transport": "TCP",
+        "name": "sample-19.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 331.841
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 85,
+        "transport": "UDP",
+        "name": "sample-20.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 132.321
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 86,
+        "transport": "TCP",
+        "name": "sample-21.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 323.901
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 87,
+        "transport": "UDP",
+        "name": "sample-22.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 222.781
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 88,
+        "transport": "TCP",
+        "name": "sample-23.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 248.501
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 89,
+        "transport": "UDP",
+        "name": "sample-24.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 130.02
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 90,
+        "transport": "TCP",
+        "name": "sample-25.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 265.961
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 91,
+        "transport": "UDP",
+        "name": "sample-26.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 164.25
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 92,
+        "transport": "TCP",
+        "name": "sample-27.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 322.931
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 93,
+        "transport": "UDP",
+        "name": "sample-28.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 186.191
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 94,
+        "transport": "TCP",
+        "name": "sample-29.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 349.631
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 95,
+        "transport": "UDP",
+        "name": "sample-30.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 268.981
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 96,
+        "transport": "TCP",
+        "name": "sample-31.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 294.741
+      },
+      {
+        "phase": "cold",
+        "id": 97,
+        "transport": "UDP",
+        "name": "sample-32.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 43011.734
+      },
+      {
+        "phase": "cold",
+        "id": 98,
+        "transport": "TCP",
+        "name": "sample-33.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42015.13
+      },
+      {
+        "phase": "cold",
+        "id": 99,
+        "transport": "UDP",
+        "name": "sample-34.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41913.65
+      },
+      {
+        "phase": "cold",
+        "id": 100,
+        "transport": "TCP",
+        "name": "sample-35.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42009.121
+      },
+      {
+        "phase": "cold",
+        "id": 101,
+        "transport": "UDP",
+        "name": "sample-36.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41973.08
+      },
+      {
+        "phase": "cold",
+        "id": 102,
+        "transport": "TCP",
+        "name": "sample-37.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42007.431
+      },
+      {
+        "phase": "cold",
+        "id": 103,
+        "transport": "UDP",
+        "name": "sample-38.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41961.63
+      },
+      {
+        "phase": "cold",
+        "id": 104,
+        "transport": "TCP",
+        "name": "sample-39.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42021.04
+      },
+      {
+        "phase": "cold",
+        "id": 105,
+        "transport": "UDP",
+        "name": "sample-40.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42068.63
+      },
+      {
+        "phase": "cold",
+        "id": 106,
+        "transport": "TCP",
+        "name": "sample-41.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41924.34
+      },
+      {
+        "phase": "cold",
+        "id": 107,
+        "transport": "UDP",
+        "name": "sample-42.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41992.43
+      },
+      {
+        "phase": "cold",
+        "id": 108,
+        "transport": "TCP",
+        "name": "sample-43.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41989.92
+      },
+      {
+        "phase": "cold",
+        "id": 109,
+        "transport": "UDP",
+        "name": "sample-44.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42003.99
+      },
+      {
+        "phase": "cold",
+        "id": 110,
+        "transport": "TCP",
+        "name": "sample-45.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42003.03
+      },
+      {
+        "phase": "cold",
+        "id": 111,
+        "transport": "UDP",
+        "name": "sample-46.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41966.0
+      },
+      {
+        "phase": "cold",
+        "id": 112,
+        "transport": "TCP",
+        "name": "sample-47.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42027.54
+      },
+      {
+        "phase": "warm",
+        "id": 113,
+        "transport": "UDP",
+        "name": "sample-32.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 92.651
+      },
+      {
+        "phase": "warm",
+        "id": 114,
+        "transport": "TCP",
+        "name": "sample-33.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 145.73
+      },
+      {
+        "phase": "warm",
+        "id": 115,
+        "transport": "UDP",
+        "name": "sample-34.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 79.52
+      },
+      {
+        "phase": "warm",
+        "id": 116,
+        "transport": "TCP",
+        "name": "sample-35.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 124.69
+      },
+      {
+        "phase": "warm",
+        "id": 117,
+        "transport": "UDP",
+        "name": "sample-36.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 74.35
+      },
+      {
+        "phase": "warm",
+        "id": 118,
+        "transport": "TCP",
+        "name": "sample-37.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 136.471
+      },
+      {
+        "phase": "warm",
+        "id": 119,
+        "transport": "UDP",
+        "name": "sample-38.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 84.75
+      },
+      {
+        "phase": "warm",
+        "id": 120,
+        "transport": "TCP",
+        "name": "sample-39.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 133.551
+      },
+      {
+        "phase": "warm",
+        "id": 121,
+        "transport": "UDP",
+        "name": "sample-40.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 75.41
+      },
+      {
+        "phase": "warm",
+        "id": 122,
+        "transport": "TCP",
+        "name": "sample-41.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 126.43
+      },
+      {
+        "phase": "warm",
+        "id": 123,
+        "transport": "UDP",
+        "name": "sample-42.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 70.31
+      },
+      {
+        "phase": "warm",
+        "id": 124,
+        "transport": "TCP",
+        "name": "sample-43.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 119.71
+      },
+      {
+        "phase": "warm",
+        "id": 125,
+        "transport": "UDP",
+        "name": "sample-44.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 67.95
+      },
+      {
+        "phase": "warm",
+        "id": 126,
+        "transport": "TCP",
+        "name": "sample-45.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 126.591
+      },
+      {
+        "phase": "warm",
+        "id": 127,
+        "transport": "UDP",
+        "name": "sample-46.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 71.68
+      },
+      {
+        "phase": "warm",
+        "id": 128,
+        "transport": "TCP",
+        "name": "sample-47.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 132.09
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 129,
+        "transport": "UDP",
+        "name": "sample-32.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 188.971
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 130,
+        "transport": "TCP",
+        "name": "sample-33.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 291.741
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 131,
+        "transport": "UDP",
+        "name": "sample-34.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 230.421
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 132,
+        "transport": "TCP",
+        "name": "sample-35.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 312.951
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 133,
+        "transport": "UDP",
+        "name": "sample-36.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 146.48
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 134,
+        "transport": "TCP",
+        "name": "sample-37.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 333.671
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 135,
+        "transport": "UDP",
+        "name": "sample-38.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 210.441
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 136,
+        "transport": "TCP",
+        "name": "sample-39.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 234.651
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 137,
+        "transport": "UDP",
+        "name": "sample-40.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 205.361
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 138,
+        "transport": "TCP",
+        "name": "sample-41.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 337.192
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 139,
+        "transport": "UDP",
+        "name": "sample-42.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 223.81
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 140,
+        "transport": "TCP",
+        "name": "sample-43.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 222.651
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 141,
+        "transport": "UDP",
+        "name": "sample-44.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 179.94
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 142,
+        "transport": "TCP",
+        "name": "sample-45.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 258.311
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 143,
+        "transport": "UDP",
+        "name": "sample-46.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 231.011
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 144,
+        "transport": "TCP",
+        "name": "sample-47.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 358.831
+      },
+      {
+        "phase": "cold",
+        "id": 145,
+        "transport": "UDP",
+        "name": "sample-48.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41970.16
+      },
+      {
+        "phase": "cold",
+        "id": 146,
+        "transport": "TCP",
+        "name": "sample-49.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41967.731
+      },
+      {
+        "phase": "cold",
+        "id": 147,
+        "transport": "UDP",
+        "name": "sample-50.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41997.371
+      },
+      {
+        "phase": "cold",
+        "id": 148,
+        "transport": "TCP",
+        "name": "sample-51.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42035.86
+      },
+      {
+        "phase": "cold",
+        "id": 149,
+        "transport": "UDP",
+        "name": "sample-52.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41956.94
+      },
+      {
+        "phase": "cold",
+        "id": 150,
+        "transport": "TCP",
+        "name": "sample-53.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42045.801
+      },
+      {
+        "phase": "cold",
+        "id": 151,
+        "transport": "UDP",
+        "name": "sample-54.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42032.22
+      },
+      {
+        "phase": "cold",
+        "id": 152,
+        "transport": "TCP",
+        "name": "sample-55.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41957.71
+      },
+      {
+        "phase": "cold",
+        "id": 153,
+        "transport": "UDP",
+        "name": "sample-56.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41950.57
+      },
+      {
+        "phase": "cold",
+        "id": 154,
+        "transport": "TCP",
+        "name": "sample-57.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42240.601
+      },
+      {
+        "phase": "cold",
+        "id": 155,
+        "transport": "UDP",
+        "name": "sample-58.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41718.309
+      },
+      {
+        "phase": "cold",
+        "id": 156,
+        "transport": "TCP",
+        "name": "sample-59.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42094.991
+      },
+      {
+        "phase": "cold",
+        "id": 157,
+        "transport": "UDP",
+        "name": "sample-60.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 41886.52
+      },
+      {
+        "phase": "cold",
+        "id": 158,
+        "transport": "TCP",
+        "name": "sample-61.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42001.23
+      },
+      {
+        "phase": "cold",
+        "id": 159,
+        "transport": "UDP",
+        "name": "sample-62.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42007.56
+      },
+      {
+        "phase": "cold",
+        "id": 160,
+        "transport": "TCP",
+        "name": "sample-63.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 42074.221
+      },
+      {
+        "phase": "warm",
+        "id": 161,
+        "transport": "UDP",
+        "name": "sample-48.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 93.06
+      },
+      {
+        "phase": "warm",
+        "id": 162,
+        "transport": "TCP",
+        "name": "sample-49.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 148.451
+      },
+      {
+        "phase": "warm",
+        "id": 163,
+        "transport": "UDP",
+        "name": "sample-50.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 81.81
+      },
+      {
+        "phase": "warm",
+        "id": 164,
+        "transport": "TCP",
+        "name": "sample-51.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 125.751
+      },
+      {
+        "phase": "warm",
+        "id": 165,
+        "transport": "UDP",
+        "name": "sample-52.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 75.73
+      },
+      {
+        "phase": "warm",
+        "id": 166,
+        "transport": "TCP",
+        "name": "sample-53.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 144.39
+      },
+      {
+        "phase": "warm",
+        "id": 167,
+        "transport": "UDP",
+        "name": "sample-54.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 84.951
+      },
+      {
+        "phase": "warm",
+        "id": 168,
+        "transport": "TCP",
+        "name": "sample-55.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 124.64
+      },
+      {
+        "phase": "warm",
+        "id": 169,
+        "transport": "UDP",
+        "name": "sample-56.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 76.91
+      },
+      {
+        "phase": "warm",
+        "id": 170,
+        "transport": "TCP",
+        "name": "sample-57.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 138.941
+      },
+      {
+        "phase": "warm",
+        "id": 171,
+        "transport": "UDP",
+        "name": "sample-58.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 75.28
+      },
+      {
+        "phase": "warm",
+        "id": 172,
+        "transport": "TCP",
+        "name": "sample-59.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 136.961
+      },
+      {
+        "phase": "warm",
+        "id": 173,
+        "transport": "UDP",
+        "name": "sample-60.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 69.12
+      },
+      {
+        "phase": "warm",
+        "id": 174,
+        "transport": "TCP",
+        "name": "sample-61.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 125.18
+      },
+      {
+        "phase": "warm",
+        "id": 175,
+        "transport": "UDP",
+        "name": "sample-62.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 74.2
+      },
+      {
+        "phase": "warm",
+        "id": 176,
+        "transport": "TCP",
+        "name": "sample-63.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 133.29
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 177,
+        "transport": "UDP",
+        "name": "sample-48.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 268.401
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 178,
+        "transport": "TCP",
+        "name": "sample-49.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 396.741
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 179,
+        "transport": "UDP",
+        "name": "sample-50.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 204.11
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 180,
+        "transport": "TCP",
+        "name": "sample-51.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 264.361
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 181,
+        "transport": "UDP",
+        "name": "sample-52.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 308.54
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 182,
+        "transport": "TCP",
+        "name": "sample-53.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 379.032
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 183,
+        "transport": "UDP",
+        "name": "sample-54.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 168.43
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 184,
+        "transport": "TCP",
+        "name": "sample-55.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 306.091
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 185,
+        "transport": "UDP",
+        "name": "sample-56.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 197.871
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 186,
+        "transport": "TCP",
+        "name": "sample-57.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 330.371
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 187,
+        "transport": "UDP",
+        "name": "sample-58.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 213.541
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 188,
+        "transport": "TCP",
+        "name": "sample-59.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 212.391
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 189,
+        "transport": "UDP",
+        "name": "sample-60.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 152.47
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 190,
+        "transport": "TCP",
+        "name": "sample-61.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 245.66
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 191,
+        "transport": "UDP",
+        "name": "sample-62.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 295.021
+      },
+      {
+        "phase": "warm_parallel",
+        "id": 192,
+        "transport": "TCP",
+        "name": "sample-63.example.test.",
+        "ttl_s": 120,
+        "elapsed_us": 334.571
+      }
+    ]
+  }
+]

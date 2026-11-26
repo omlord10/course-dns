@@ -1,0 +1,34 @@
+$ tools/check_local.sh
+PASS panel API: CNAME and A, DoT then cache, clear, next upstream lookup
+?   	coursework/dns/cmd/dnsdemo	[no test files]
+ok  	coursework/dns/cmd/dnsserver	1.014s
+ok  	coursework/dns/internal/resolver	1.116s
+PASS UDP/TCP, TTL 4 → 3 → 4, upstream requests 1 → 1 → 2
+PASS неверное имя сертификата → SERVFAIL, DNS-запрос до источника не дошёл
+PASS недоверенный сертификат → SERVFAIL при совпадающем имени
+PASS TTLs [3, 24] → [2, 23], surviving TTL 20; refreshed [3, 24]
+PASS TTLs [24, 3] → [23, 2], surviving TTL 20; refreshed [24, 3]
+PASS NXDOMAIN, source queries [1, 1, 1, 1, 1, 1]; alias CNAME remains positive
+PASS NODATA, source queries [1, 1, 1, 1, 2, 2]; alias CNAME remains positive
+PASS panel API: CNAME and A, DoT then cache, clear, next upstream lookup
+PASS source offline: warm hit 192.0.2.10, TTL 4 → 3; cold and expired → SERVFAIL
+PASS restored 127.0.0.1:39181 (upstream.test): 192.0.2.11 TTL 4; source queries before/after outage: ['www.example.test.'] / ['www.example.test.', 'cold.example.test.']
+PASS silent TLS source: UDP SERVFAIL 3.002 s, TCP SERVFAIL 3.003 s
+PASS warm TCP hit during pending UDP miss, TTL 4 s; recovered TTL 4 s
+PASS resolver restart on 127.0.0.1:45109: TCP refused while stopped, empty cache on startup
+PASS source stayed on 127.0.0.1:43831, questions 1 then 2; after restart {'Hits': 1, 'Misses': 1, 'Errors': 0, 'Entries': 1}
+OK: stable identity, verified DoT, A/AAAA/PTR/MX/NS/SOA, 660-byte TXT with UDP TC and complete TCP reply, NXDOMAIN
+OK: stable identity, verified DoT, A/AAAA/PTR/MX/NS/SOA, 660-byte TXT with UDP TC and complete TCP reply, NXDOMAIN
+PASS 256-entry eviction and zero TTL
+PASS 192 verified DNS replies and process memory readings
+source0: 34 packets captured, 0 dropped
+client0: 37 packets captured, 0 dropped
+PASS private interfaces, UDP/TCP shared cache, ACL denial, uplink outage and recovery
+6 DNS replies, 1 ACL denial, 2 upstream TCP connections, 3 hits, 3 misses, 1 error
+tun0: 47 packets captured, 0 dropped
+source0: 34 packets captured, 0 dropped
+client0: 49 packets captured, 0 dropped
+PASS OpenVPN: DNS over UDP/TCP inside tun0, encrypted UDP/11940 on client0
+PASS private interfaces, UDP/TCP shared cache, ACL denial, uplink outage and recovery
+PASS client link down: no DNS response, unchanged server counters; restored tunnel served a cache hit
+PASS local coursework checks

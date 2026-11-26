@@ -1,0 +1,23 @@
+[Unit]
+Description=Coursework caching DNS forwarder
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+DynamicUser=yes
+EnvironmentFile=/etc/course-dns/service.conf
+ExecStart=/usr/local/libexec/course-dns -listen ${LISTEN} -allow ${ALLOW} -upstream ${UPSTREAM} -tls-name ${TLS_NAME} -ca ${CA_FILE}
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
