@@ -87,6 +87,9 @@ go test -mod=vendor ./...
 `build/doxygen/html/index.html`. Понадобятся Go из `go.mod` и Doxygen
 1.9.8 или новее. Сборка читает сигнатуры и блоки комментариев прямо из Go-файлов.
 
-В GitHub Pages выберите источник **GitHub Actions**. После отправки обеих веток
+В **Settings → Pages → Source** выберите **GitHub Actions**. Если для окружения
+`github-pages` включён список разрешённых веток, добавьте в него `main`
+(**Settings → Environments → github-pages → Deployment branches and tags**).
+Именно из этой ветки запускается workflow. После отправки обеих веток
 при каждом push в `main` workflow собирает HTML, обновляет ветку `gh-pages`
 и публикует те же страницы на сайте.
