@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['enter_0',['enter',['../cmd_dnsserver_service_go.html#cmd_dnsserver_service_go_enter',1,'']]],
-  ['exchange_1',['exchange',['../cmd_dnsdemo_main_go.html#cmd_dnsdemo_main_go_exchange',1,'']]]
+  ['main_20go_0',['main go',['../cmd_dnsdemo_main_go.html',1,'cmd/dnsdemo/main.go'],['../cmd_dnsserver_main_go.html',1,'cmd/dnsserver/main.go']]]
 ];

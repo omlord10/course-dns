@@ -3,22 +3,23 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Кэширующий DNS-сервер: cmd/dnsserver/service.go</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
-<script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
 <script type="text/javascript" src="navtreedata.js"></script>
 <script type="text/javascript" src="navtree.js"></script>
-<script type="text/javascript" src="cookie.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
 <script type="text/javascript">
-  $(function() { init_search(); });
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
 </script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
@@ -36,13 +37,13 @@
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
         <span class="left">
-          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
           <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
                onfocus="searchBox.OnSearchFieldFocus(true)" 
                onblur="searchBox.OnSearchFieldFocus(false)" 
                onkeyup="searchBox.OnSearchFieldChange(event)"/>
           </span><span class="right">
-            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
           </span>
         </div>
 </td>
@@ -51,12 +52,11 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- Создано системой Doxygen 1.15.0 -->
+<!-- Создано системой Doxygen 1.9.8 -->
 <script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
 var searchBox = new SearchBox("searchBox", "search/",'.html');
-</script>
-<script type="text/javascript">
-$(function() { codefold.init(); });
+/* @license-end */
 </script>
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
@@ -70,9 +70,10 @@ $(function() { codefold.init(); });
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('cmd_dnsserver_service_go.html','',''); });
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('cmd_dnsserver_service_go.html',''); initResizable(); });
+/* @license-end */
 </script>
-<div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
@@ -96,11 +97,11 @@ $(function(){initNavTree('cmd_dnsserver_service_go.html','',''); });
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">cmd/dnsserver/service.go </div></div>
+  <div class="headertitle"><div class="title">cmd/dnsserver/service.go</div></div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p>Приём DNS-запросов по UDP и TCP, ограничения и журнал.</p>
-<h1 class="doxsection"><a class="anchor" id="cmd_dnsserver_service_go_parseACL"></a>
+<h1><a class="anchor" id="cmd_dnsserver_service_go_parseACL"></a>
 parseACL</h1>
 <div class="fragment"><div class="line">func parseACL(raw <span class="keywordtype">string</span>) ([]netip.Prefix, error)</div>
 </div><!-- fragment --><p> Разбирает список разрешённых подсетей и проверяет границы каждого префикса.</p>
@@ -108,12 +109,12 @@ parseACL</h1>
 <li><b>raw</b> [in] — CIDR через запятую.</li>
 </ul>
 <p><b>Результат.</b> Подсети клиентов или ошибка конфигурации.</p>
-<h1 class="doxsection"><a class="anchor" id="cmd_dnsserver_service_go_String"></a>
+<h1><a class="anchor" id="cmd_dnsserver_service_go_String"></a>
 String</h1>
 <div class="fragment"><div class="line">func (e historyEntry) String() string</div>
 </div><!-- fragment --><p> Форматирует событие для терминальной истории.</p>
 <p><b>Результат.</b> Строка для вывода.</p>
-<h1 class="doxsection"><a class="anchor" id="cmd_dnsserver_service_go_openServer"></a>
+<h1><a class="anchor" id="cmd_dnsserver_service_go_openServer"></a>
 openServer</h1>
 <div class="fragment"><div class="line">func openServer(addr netip.AddrPort, acl []netip.Prefix, b backend) (*server, error)</div>
 </div><!-- fragment --><p> Открывает TCP и UDP на одном порту, в том числе при автоматическом выборе порта.</p>
@@ -123,7 +124,7 @@ openServer</h1>
 <li><b>b</b> [in] — Обработчик DNS-запросов.</li>
 </ul>
 <p><b>Результат.</b> Готовая служба или ошибка открытия сокета.</p>
-<h1 class="doxsection"><a class="anchor" id="cmd_dnsserver_service_go_allowed"></a>
+<h1><a class="anchor" id="cmd_dnsserver_service_go_allowed"></a>
 allowed</h1>
 <div class="fragment"><div class="line">func (s *server) allowed(ip netip.Addr) <span class="keywordtype">bool</span></div>
 </div><!-- fragment --><p> Проверяет адрес клиента по ACL и учитывает отказы.</p>
@@ -131,7 +132,7 @@ allowed</h1>
 <li><b>ip</b> [in] — Адрес клиента.</li>
 </ul>
 <p><b>Результат.</b> true, если адрес разрешён.</p>
-<h1 class="doxsection"><a class="anchor" id="cmd_dnsserver_service_go_budget"></a>
+<h1><a class="anchor" id="cmd_dnsserver_service_go_budget"></a>
 budget</h1>
 <div class="fragment"><div class="line">func (s *server) budget(ip netip.Addr) <span class="keywordtype">bool</span></div>
 </div><!-- fragment --><p> Учитывает запрос в секундном окне службы и клиента.</p>
@@ -139,7 +140,7 @@ budget</h1>
 <li><b>ip</b> [in] — Адрес клиента.</li>
 </ul>
 <p><b>Результат.</b> true, пока оба лимита допускают запрос.</p>
-<h1 class="doxsection"><a class="anchor" id="cmd_dnsserver_service_go_enter"></a>
+<h1><a class="anchor" id="cmd_dnsserver_service_go_enter"></a>
 enter</h1>
 <div class="fragment"><div class="line">func (s *server) enter(slots chan <span class="keyword">struct</span>{}) bool</div>
 </div><!-- fragment --><p> Пытается занять место для обработчика без ожидания.</p>
@@ -147,7 +148,7 @@ enter</h1>
 <li><b>slots</b> [in] — Канал занятых мест.</li>
 </ul>
 <p><b>Результат.</b> true, если место получено.</p>
-<h1 class="doxsection"><a class="anchor" id="cmd_dnsserver_service_go_serve"></a>
+<h1><a class="anchor" id="cmd_dnsserver_service_go_serve"></a>
 serve</h1>
 <div class="fragment"><div class="line">func (s *server) serve(ctx context.Context) error</div>
 </div><!-- fragment --><p> Запускает UDP и TCP и дожидается обработчиков при остановке.</p>
@@ -155,12 +156,12 @@ serve</h1>
 <li><b>ctx</b> [in] — Контекст службы.</li>
 </ul>
 <p><b>Результат.</b> Ошибка слушателя или nil при отмене контекста.</p>
-<h1 class="doxsection"><a class="anchor" id="cmd_dnsserver_service_go_readUDP"></a>
+<h1><a class="anchor" id="cmd_dnsserver_service_go_readUDP"></a>
 readUDP</h1>
 <div class="fragment"><div class="line">func (s *server) readUDP() error</div>
 </div><!-- fragment --><p> Принимает UDP-пакеты и отправляет ответы разрешённым клиентам.</p>
 <p><b>Результат.</b> Ошибка чтения из сокета.</p>
-<h1 class="doxsection"><a class="anchor" id="cmd_dnsserver_service_go_udpReply"></a>
+<h1><a class="anchor" id="cmd_dnsserver_service_go_udpReply"></a>
 udpReply</h1>
 <div class="fragment"><div class="line">func udpReply(request, reply []<span class="keywordtype">byte</span>) []<span class="keywordtype">byte</span></div>
 </div><!-- fragment --><p> При превышении лимита оставляет вопрос и выставляет флаг TC для повтора по TCP.</p>
@@ -169,7 +170,7 @@ udpReply</h1>
 <li><b>reply</b> [in] — Полный ответ.</li>
 </ul>
 <p><b>Результат.</b> Подходящий по размеру пакет или nil при ошибке.</p>
-<h1 class="doxsection"><a class="anchor" id="cmd_dnsserver_service_go_readTCP"></a>
+<h1><a class="anchor" id="cmd_dnsserver_service_go_readTCP"></a>
 readTCP</h1>
 <div class="fragment"><div class="line">func (s *server) readTCP(ctx context.Context) error</div>
 </div><!-- fragment --><p> Принимает соединения и читает DNS-сообщения с двухбайтовой длиной.</p>
@@ -177,7 +178,7 @@ readTCP</h1>
 <li><b>ctx</b> [in] — Контекст остановки службы.</li>
 </ul>
 <p><b>Результат.</b> Ошибка приёма соединения.</p>
-<h1 class="doxsection"><a class="anchor" id="cmd_dnsserver_service_go_handle"></a>
+<h1><a class="anchor" id="cmd_dnsserver_service_go_handle"></a>
 handle</h1>
 <div class="fragment"><div class="line">func (s *server) handle(proto <span class="keywordtype">string</span>, request []<span class="keywordtype">byte</span>) []<span class="keywordtype">byte</span></div>
 </div><!-- fragment --><p> Передаёт пакет резолверу и записывает результат в историю панели.</p>
@@ -186,7 +187,7 @@ handle</h1>
 <li><b>request</b> [in] — Пакет от клиента.</li>
 </ul>
 <p><b>Результат.</b> DNS-ответ для отправки.</p>
-<h1 class="doxsection"><a class="anchor" id="cmd_dnsserver_service_go_source"></a>
+<h1><a class="anchor" id="cmd_dnsserver_service_go_source"></a>
 Исходный текст</h1>
 <pre class="fragment">/** @file
  * @brief Приём DNS-запросов по UDP и TCP, ограничения и журнал.
@@ -557,18 +558,10 @@ func (s *server) handle(proto string, request []byte) []byte {
 </pre> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
-<div id="page-nav" class="page-nav-panel">
-<div id="page-nav-resize-handle"></div>
-<div id="page-nav-tree">
-<div id="page-nav-contents">
-</div><!-- page-nav-contents -->
-</div><!-- page-nav-tree -->
-</div><!-- page-nav -->
-</div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>

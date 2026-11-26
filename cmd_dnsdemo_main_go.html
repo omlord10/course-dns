@@ -3,22 +3,23 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Кэширующий DNS-сервер: cmd/dnsdemo/main.go</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
-<script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
 <script type="text/javascript" src="navtreedata.js"></script>
 <script type="text/javascript" src="navtree.js"></script>
-<script type="text/javascript" src="cookie.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
 <script type="text/javascript">
-  $(function() { init_search(); });
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
 </script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
@@ -36,13 +37,13 @@
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
         <span class="left">
-          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
           <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
                onfocus="searchBox.OnSearchFieldFocus(true)" 
                onblur="searchBox.OnSearchFieldFocus(false)" 
                onkeyup="searchBox.OnSearchFieldChange(event)"/>
           </span><span class="right">
-            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
           </span>
         </div>
 </td>
@@ -51,12 +52,11 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- Создано системой Doxygen 1.15.0 -->
+<!-- Создано системой Doxygen 1.9.8 -->
 <script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
 var searchBox = new SearchBox("searchBox", "search/",'.html');
-</script>
-<script type="text/javascript">
-$(function() { codefold.init(); });
+/* @license-end */
 </script>
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
@@ -70,9 +70,10 @@ $(function() { codefold.init(); });
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('cmd_dnsdemo_main_go.html','',''); });
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('cmd_dnsdemo_main_go.html',''); initResizable(); });
+/* @license-end */
 </script>
-<div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
@@ -96,11 +97,11 @@ $(function(){initNavTree('cmd_dnsdemo_main_go.html','',''); });
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">cmd/dnsdemo/main.go </div></div>
+  <div class="headertitle"><div class="title">cmd/dnsdemo/main.go</div></div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p>Учебная зона, локальный кэш и терминал для демонстрации TTL.</p>
-<h1 class="doxsection"><a class="anchor" id="cmd_dnsdemo_main_go_exchange"></a>
+<h1><a class="anchor" id="cmd_dnsdemo_main_go_exchange"></a>
 exchange</h1>
 <div class="fragment"><div class="line">func exchange(target <span class="keywordtype">string</span>, packet []<span class="keywordtype">byte</span>) ([]byte, error)</div>
 </div><!-- fragment --><p> Отправляет запрос демонстрационному серверу по UDP.</p>
@@ -109,7 +110,7 @@ exchange</h1>
 <li><b>packet</b> [in] — Готовый DNS-запрос.</li>
 </ul>
 <p><b>Результат.</b> Прочитанные байты и ошибка обмена, если она возникла.</p>
-<h1 class="doxsection"><a class="anchor" id="cmd_dnsdemo_main_go_listen"></a>
+<h1><a class="anchor" id="cmd_dnsdemo_main_go_listen"></a>
 listen</h1>
 <div class="fragment"><div class="line">func listen(handler func([]<span class="keywordtype">byte</span>) []<span class="keywordtype">byte</span>) (net.PacketConn, error)</div>
 </div><!-- fragment --><p> Запускает локальный UDP-узел демонстрационного стенда.</p>
@@ -117,7 +118,7 @@ listen</h1>
 <li><b>handler</b> [in] — Обработчик входящего пакета.</li>
 </ul>
 <p><b>Результат.</b> Открытый сокет или ошибка привязки.</p>
-<h1 class="doxsection"><a class="anchor" id="cmd_dnsdemo_main_go_reply"></a>
+<h1><a class="anchor" id="cmd_dnsdemo_main_go_reply"></a>
 reply</h1>
 <div class="fragment"><div class="line">func reply(packet []<span class="keywordtype">byte</span>, lookup func(d.Question) (entry, d.RCode)) []<span class="keywordtype">byte</span></div>
 </div><!-- fragment --><p> Строит DNS-ответ для учебной зоны.</p>
@@ -126,7 +127,7 @@ reply</h1>
 <li><b>lookup</b> [in] — Функция поиска A-записи.</li>
 </ul>
 <p><b>Результат.</b> Пакет ответа или nil для пропущенного сообщения.</p>
-<h1 class="doxsection"><a class="anchor" id="cmd_dnsdemo_main_go_query"></a>
+<h1><a class="anchor" id="cmd_dnsdemo_main_go_query"></a>
 query</h1>
 <div class="fragment"><div class="line">func query(name d.Name) ([]byte, error)</div>
 </div><!-- fragment --><p> Готовит A-запрос класса IN для демонстрационного стенда.</p>
@@ -134,7 +135,7 @@ query</h1>
 <li><b>name</b> [in] — Полное доменное имя.</li>
 </ul>
 <p><b>Результат.</b> Сериализованный запрос или ошибка упаковки.</p>
-<h1 class="doxsection"><a class="anchor" id="cmd_dnsdemo_main_go_lookup"></a>
+<h1><a class="anchor" id="cmd_dnsdemo_main_go_lookup"></a>
 lookup</h1>
 <div class="fragment"><div class="line">func (c *cache) lookup(target <span class="keywordtype">string</span>, q d.Question) (entry, d.RCode)</div>
 </div><!-- fragment --><p> Ищет A-запись в демонстрационном кэше и при промахе запрашивает источник.</p>
@@ -143,16 +144,16 @@ lookup</h1>
 <li><b>q</b> [in] — Вопрос клиента.</li>
 </ul>
 <p><b>Результат.</b> Запись и код DNS.</p>
-<h1 class="doxsection"><a class="anchor" id="cmd_dnsdemo_main_go_run"></a>
+<h1><a class="anchor" id="cmd_dnsdemo_main_go_run"></a>
 run</h1>
 <div class="fragment"><div class="line">func run() error</div>
 </div><!-- fragment --><p> Запускает учебную зону и интерактивный терминал.</p>
 <p><b>Результат.</b> Ошибка подготовки или работы программы.</p>
-<h1 class="doxsection"><a class="anchor" id="cmd_dnsdemo_main_go_main"></a>
+<h1><a class="anchor" id="cmd_dnsdemo_main_go_main"></a>
 main</h1>
 <div class="fragment"><div class="line">func main()</div>
 </div><!-- fragment --><p> Запускает программу и сообщает об ошибке через stderr.</p>
-<h1 class="doxsection"><a class="anchor" id="cmd_dnsdemo_main_go_source"></a>
+<h1><a class="anchor" id="cmd_dnsdemo_main_go_source"></a>
 Исходный текст</h1>
 <pre class="fragment">/** @file
  * @brief Учебная зона, локальный кэш и терминал для демонстрации TTL.
@@ -451,18 +452,10 @@ func main() {
 </pre> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
-<div id="page-nav" class="page-nav-panel">
-<div id="page-nav-resize-handle"></div>
-<div id="page-nav-tree">
-<div id="page-nav-contents">
-</div><!-- page-nav-contents -->
-</div><!-- page-nav-tree -->
-</div><!-- page-nav -->
-</div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>

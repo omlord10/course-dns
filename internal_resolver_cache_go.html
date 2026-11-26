@@ -3,22 +3,23 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Кэширующий DNS-сервер: internal/resolver/cache.go</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
-<script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
 <script type="text/javascript" src="navtreedata.js"></script>
 <script type="text/javascript" src="navtree.js"></script>
-<script type="text/javascript" src="cookie.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
 <script type="text/javascript">
-  $(function() { init_search(); });
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
 </script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
@@ -36,13 +37,13 @@
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
         <span class="left">
-          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
           <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
                onfocus="searchBox.OnSearchFieldFocus(true)" 
                onblur="searchBox.OnSearchFieldFocus(false)" 
                onkeyup="searchBox.OnSearchFieldChange(event)"/>
           </span><span class="right">
-            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
           </span>
         </div>
 </td>
@@ -51,12 +52,11 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- Создано системой Doxygen 1.15.0 -->
+<!-- Создано системой Doxygen 1.9.8 -->
 <script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
 var searchBox = new SearchBox("searchBox", "search/",'.html');
-</script>
-<script type="text/javascript">
-$(function() { codefold.init(); });
+/* @license-end */
 </script>
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
@@ -70,9 +70,10 @@ $(function() { codefold.init(); });
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('internal_resolver_cache_go.html','',''); });
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('internal_resolver_cache_go.html',''); initResizable(); });
+/* @license-end */
 </script>
-<div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
@@ -96,11 +97,11 @@ $(function(){initNavTree('internal_resolver_cache_go.html','',''); });
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">internal/resolver/cache.go </div></div>
+  <div class="headertitle"><div class="title">internal/resolver/cache.go</div></div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p>Хранение RRset, отрицательные ответы и обход CNAME.</p>
-<h1 class="doxsection"><a class="anchor" id="internal_resolver_cache_go_cached"></a>
+<h1><a class="anchor" id="internal_resolver_cache_go_cached"></a>
 cached</h1>
 <div class="fragment"><div class="line">func (r *Resolver) cached(k key) (d.Message, uint64, bool)</div>
 </div><!-- fragment --><p> Собирает ответ из действующих RRset. Для всей цепочки время проверяется один раз.</p>
@@ -108,7 +109,7 @@ cached</h1>
 <li><b>k</b> [in] — Ключ исходного вопроса.</li>
 </ul>
 <p><b>Результат.</b> Ответ, поколение кэша и признак попадания.</p>
-<h1 class="doxsection"><a class="anchor" id="internal_resolver_cache_go_readRecord"></a>
+<h1><a class="anchor" id="internal_resolver_cache_go_readRecord"></a>
 readRecord</h1>
 <div class="fragment"><div class="line">func (r *Resolver) readRecord(k key, now time.Time) (d.Message, bool)</div>
 </div><!-- fragment --><p> Читает запись и вычитает её возраст из TTL. Вызывается под блокировкой кэша.</p>
@@ -117,7 +118,7 @@ readRecord</h1>
 <li><b>now</b> [in] — Время проверки.</li>
 </ul>
 <p><b>Результат.</b> Сообщение и признак действующей записи.</p>
-<h1 class="doxsection"><a class="anchor" id="internal_resolver_cache_go_covers"></a>
+<h1><a class="anchor" id="internal_resolver_cache_go_covers"></a>
 covers</h1>
 <div class="fragment"><div class="line">func covers(zone, name <span class="keywordtype">string</span>) <span class="keywordtype">bool</span></div>
 </div><!-- fragment --><p> Проверяет, входит ли имя в зону SOA, с учётом границ меток.</p>
@@ -126,7 +127,7 @@ covers</h1>
 <li><b>name</b> [in] — Имя узла в нижнем ASCII-регистре.</li>
 </ul>
 <p><b>Результат.</b> true для самой зоны и её поддоменов.</p>
-<h1 class="doxsection"><a class="anchor" id="internal_resolver_cache_go_boundedTTL"></a>
+<h1><a class="anchor" id="internal_resolver_cache_go_boundedTTL"></a>
 boundedTTL</h1>
 <div class="fragment"><div class="line">func boundedTTL(ttl uint32) uint32</div>
 </div><!-- fragment --><p> Ограничивает срок хранения записи. Старший бит TTL означает нулевой срок.</p>
@@ -134,7 +135,7 @@ boundedTTL</h1>
 <li><b>ttl</b> [in] — TTL источника в секундах.</li>
 </ul>
 <p><b>Результат.</b> TTL для локального кэша.</p>
-<h1 class="doxsection"><a class="anchor" id="internal_resolver_cache_go_remember"></a>
+<h1><a class="anchor" id="internal_resolver_cache_go_remember"></a>
 remember</h1>
 <div class="fragment"><div class="line">func (r *Resolver) remember(k key, m *d.Message, epoch uint64)</div>
 </div><!-- fragment --><p> Сохраняет проверенную цепочку целиком. Каждый RRset истекает отдельно.</p>
@@ -143,7 +144,7 @@ remember</h1>
 <li><b>m</b> [in,out] — Ответ источника. TTL в нём также приводятся к локальным значениям.</li>
 <li><b>epoch</b> [in] — Поколение на момент поиска.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="internal_resolver_cache_go_store"></a>
+<h1><a class="anchor" id="internal_resolver_cache_go_store"></a>
 store</h1>
 <div class="fragment"><div class="line">func (r *Resolver) store(k key, m d.Message, ttl uint32, now time.Time)</div>
 </div><!-- fragment --><p> Убирает несовместимые записи и помещает новый RRset в начало списка LRU.</p>
@@ -153,7 +154,7 @@ store</h1>
 <li><b>ttl</b> [in] — Срок хранения в секундах. При нуле старые данные только вытесняются.</li>
 <li><b>now</b> [in] — Время вставки.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="internal_resolver_cache_go_source"></a>
+<h1><a class="anchor" id="internal_resolver_cache_go_source"></a>
 Исходный текст</h1>
 <pre class="fragment">/** @file
  * @brief Хранение RRset, отрицательные ответы и обход CNAME.
@@ -363,18 +364,10 @@ func (r *Resolver) store(k key, m d.Message, ttl uint32, now time.Time) {
 </pre> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
-<div id="page-nav" class="page-nav-panel">
-<div id="page-nav-resize-handle"></div>
-<div id="page-nav-tree">
-<div id="page-nav-contents">
-</div><!-- page-nav-contents -->
-</div><!-- page-nav-tree -->
-</div><!-- page-nav -->
-</div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>

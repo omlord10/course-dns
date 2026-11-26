@@ -3,22 +3,23 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Кэширующий DNS-сервер: cmd/dnsserver/gui.go</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
-<script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
 <script type="text/javascript" src="navtreedata.js"></script>
 <script type="text/javascript" src="navtree.js"></script>
-<script type="text/javascript" src="cookie.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
 <script type="text/javascript">
-  $(function() { init_search(); });
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
 </script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
@@ -36,13 +37,13 @@
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
         <span class="left">
-          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
           <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
                onfocus="searchBox.OnSearchFieldFocus(true)" 
                onblur="searchBox.OnSearchFieldFocus(false)" 
                onkeyup="searchBox.OnSearchFieldChange(event)"/>
           </span><span class="right">
-            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
           </span>
         </div>
 </td>
@@ -51,12 +52,11 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- Создано системой Doxygen 1.15.0 -->
+<!-- Создано системой Doxygen 1.9.8 -->
 <script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
 var searchBox = new SearchBox("searchBox", "search/",'.html');
-</script>
-<script type="text/javascript">
-$(function() { codefold.init(); });
+/* @license-end */
 </script>
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
@@ -70,9 +70,10 @@ $(function() { codefold.init(); });
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('cmd_dnsserver_gui_go.html','',''); });
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('cmd_dnsserver_gui_go.html',''); initResizable(); });
+/* @license-end */
 </script>
-<div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
@@ -96,11 +97,11 @@ $(function(){initNavTree('cmd_dnsserver_gui_go.html','',''); });
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">cmd/dnsserver/gui.go </div></div>
+  <div class="headertitle"><div class="title">cmd/dnsserver/gui.go</div></div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p>Локальная веб-панель и её HTTP API.</p>
-<h1 class="doxsection"><a class="anchor" id="cmd_dnsserver_gui_go_serveGUI"></a>
+<h1><a class="anchor" id="cmd_dnsserver_gui_go_serveGUI"></a>
 serveGUI</h1>
 <div class="fragment"><div class="line">func (s *server) serveGUI(ctx context.Context, cancel context.CancelFunc) error</div>
 </div><!-- fragment --><p> Открывает веб-панель на свободном порту loopback.</p>
@@ -109,7 +110,7 @@ serveGUI</h1>
 <li><b>cancel</b> [in] — Остановка службы при сбое панели.</li>
 </ul>
 <p><b>Результат.</b> Ошибка открытия порта или nil после запуска.</p>
-<h1 class="doxsection"><a class="anchor" id="cmd_dnsserver_gui_go_guiHandler"></a>
+<h1><a class="anchor" id="cmd_dnsserver_gui_go_guiHandler"></a>
 guiHandler</h1>
 <div class="fragment"><div class="line">func (s *server) guiHandler(host <span class="keywordtype">string</span>) http.Handler</div>
 </div><!-- fragment --><p> Связывает файлы панели и команды API с локальным HTTP-сервером.</p>
@@ -117,7 +118,7 @@ guiHandler</h1>
 <li><b>host</b> [in] — Адрес панели с портом для проверки Host и Origin.</li>
 </ul>
 <p><b>Результат.</b> Обработчик HTTP-запросов.</p>
-<h1 class="doxsection"><a class="anchor" id="cmd_dnsserver_gui_go_source"></a>
+<h1><a class="anchor" id="cmd_dnsserver_gui_go_source"></a>
 Исходный текст</h1>
 <pre class="fragment">/** @file
  * @brief Локальная веб-панель и её HTTP API.
@@ -230,18 +231,10 @@ func (s *server) guiHandler(host string) http.Handler {
 </pre> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
-<div id="page-nav" class="page-nav-panel">
-<div id="page-nav-resize-handle"></div>
-<div id="page-nav-tree">
-<div id="page-nav-contents">
-</div><!-- page-nav-contents -->
-</div><!-- page-nav-tree -->
-</div><!-- page-nav -->
-</div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>

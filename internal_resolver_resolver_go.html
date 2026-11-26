@@ -3,22 +3,23 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Кэширующий DNS-сервер: internal/resolver/resolver.go</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
-<script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
 <script type="text/javascript" src="navtreedata.js"></script>
 <script type="text/javascript" src="navtree.js"></script>
-<script type="text/javascript" src="cookie.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
 <script type="text/javascript">
-  $(function() { init_search(); });
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
 </script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
@@ -36,13 +37,13 @@
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
         <span class="left">
-          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
           <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
                onfocus="searchBox.OnSearchFieldFocus(true)" 
                onblur="searchBox.OnSearchFieldFocus(false)" 
                onkeyup="searchBox.OnSearchFieldChange(event)"/>
           </span><span class="right">
-            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
           </span>
         </div>
 </td>
@@ -51,12 +52,11 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- Создано системой Doxygen 1.15.0 -->
+<!-- Создано системой Doxygen 1.9.8 -->
 <script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
 var searchBox = new SearchBox("searchBox", "search/",'.html');
-</script>
-<script type="text/javascript">
-$(function() { codefold.init(); });
+/* @license-end */
 </script>
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
@@ -70,9 +70,10 @@ $(function() { codefold.init(); });
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('internal_resolver_resolver_go.html','',''); });
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('internal_resolver_resolver_go.html',''); initResizable(); });
+/* @license-end */
 </script>
-<div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
@@ -96,11 +97,11 @@ $(function(){initNavTree('internal_resolver_resolver_go.html','',''); });
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">internal/resolver/resolver.go </div></div>
+  <div class="headertitle"><div class="title">internal/resolver/resolver.go</div></div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p>Проверка DNS-сообщений и запросы к источнику по TLS.</p>
-<h1 class="doxsection"><a class="anchor" id="internal_resolver_resolver_go_New"></a>
+<h1><a class="anchor" id="internal_resolver_resolver_go_New"></a>
 New</h1>
 <div class="fragment"><div class="line">func New(upstreamAddr, tlsName, caFile <span class="keywordtype">string</span>) (*Resolver, error)</div>
 </div><!-- fragment --><p> Создаёт резолвер с проверкой сертификата источника.</p>
@@ -110,21 +111,21 @@ New</h1>
 <li><b>caFile</b> [in] — Путь к PEM. Пустая строка выбирает системные корни.</li>
 </ul>
 <p><b>Результат.</b> Резолвер или ошибка настройки TLS.</p>
-<h1 class="doxsection"><a class="anchor" id="internal_resolver_resolver_go_Clear"></a>
+<h1><a class="anchor" id="internal_resolver_resolver_go_Clear"></a>
 Clear</h1>
 <div class="fragment"><div class="line">func (r *Resolver) Clear()</div>
 </div><!-- fragment --><p> Очищает кэш и меняет его поколение. Запросы, начатые до очистки, уже не смогут заполнить кэш.</p>
-<h1 class="doxsection"><a class="anchor" id="internal_resolver_resolver_go_String"></a>
+<h1><a class="anchor" id="internal_resolver_resolver_go_String"></a>
 String</h1>
 <div class="fragment"><div class="line">func (s Statistics) String() string</div>
 </div><!-- fragment --><p> Форматирует счётчики резолвера для панели.</p>
 <p><b>Результат.</b> Строка для вывода.</p>
-<h1 class="doxsection"><a class="anchor" id="internal_resolver_resolver_go_Stats"></a>
+<h1><a class="anchor" id="internal_resolver_resolver_go_Stats"></a>
 Stats</h1>
 <div class="fragment"><div class="line">func (r *Resolver) Stats() Statistics</div>
 </div><!-- fragment --><p> Удаляет просроченные записи и снимает показания счётчиков.</p>
 <p><b>Результат.</b> Статистика и число действующих записей.</p>
-<h1 class="doxsection"><a class="anchor" id="internal_resolver_resolver_go_supported"></a>
+<h1><a class="anchor" id="internal_resolver_resolver_go_supported"></a>
 supported</h1>
 <div class="fragment"><div class="line">func supported(t d.Type) <span class="keywordtype">bool</span></div>
 </div><!-- fragment --><p> Проверяет тип записи по списку, который поддерживает сервер.</p>
@@ -132,7 +133,7 @@ supported</h1>
 <li><b>t</b> [in] — Тип из вопроса DNS.</li>
 </ul>
 <p><b>Результат.</b> true для поддерживаемого типа.</p>
-<h1 class="doxsection"><a class="anchor" id="internal_resolver_resolver_go_foldASCII"></a>
+<h1><a class="anchor" id="internal_resolver_resolver_go_foldASCII"></a>
 foldASCII</h1>
 <div class="fragment"><div class="line">func foldASCII(name <span class="keywordtype">string</span>) <span class="keywordtype">string</span></div>
 </div><!-- fragment --><p> Приводит буквы A–Z к нижнему регистру. Остальные байты имени сохраняются.</p>
@@ -140,7 +141,7 @@ foldASCII</h1>
 <li><b>name</b> [in] — Доменное имя.</li>
 </ul>
 <p><b>Результат.</b> Имя для сравнения и поиска.</p>
-<h1 class="doxsection"><a class="anchor" id="internal_resolver_resolver_go_keyFor"></a>
+<h1><a class="anchor" id="internal_resolver_resolver_go_keyFor"></a>
 keyFor</h1>
 <div class="fragment"><div class="line">func keyFor(q d.Question) key</div>
 </div><!-- fragment --><p> Составляет ключ кэша из имени и типа записи.</p>
@@ -148,7 +149,7 @@ keyFor</h1>
 <li><b>q</b> [in] — Вопрос клиента.</li>
 </ul>
 <p><b>Результат.</b> Ключ с нормализованным именем.</p>
-<h1 class="doxsection"><a class="anchor" id="internal_resolver_resolver_go_response"></a>
+<h1><a class="anchor" id="internal_resolver_resolver_go_response"></a>
 response</h1>
 <div class="fragment"><div class="line">func response(h d.Header, qs []d.Question, code d.RCode, opt ...d.Resource) []<span class="keywordtype">byte</span></div>
 </div><!-- fragment --><p> Собирает ответ с заданным кодом DNS.</p>
@@ -159,7 +160,7 @@ response</h1>
 <li><b>opt</b> [in] — Запись EDNS, если она нужна.</li>
 </ul>
 <p><b>Результат.</b> Ответ в сетевом формате.</p>
-<h1 class="doxsection"><a class="anchor" id="internal_resolver_resolver_go_Handle"></a>
+<h1><a class="anchor" id="internal_resolver_resolver_go_Handle"></a>
 Handle</h1>
 <div class="fragment"><div class="line">func (r *Resolver) Handle(packet []<span class="keywordtype">byte</span>) []<span class="keywordtype">byte</span></div>
 </div><!-- fragment --><p> Обрабатывает DNS-запрос. Ограничение размера UDP применяет транспорт.</p>
@@ -167,7 +168,7 @@ Handle</h1>
 <li><b>packet</b> [in] — DNS-сообщение без префикса длины.</li>
 </ul>
 <p><b>Результат.</b> Полный ответ или nil, если пакет нужно пропустить.</p>
-<h1 class="doxsection"><a class="anchor" id="internal_resolver_resolver_go_HandleWithSource"></a>
+<h1><a class="anchor" id="internal_resolver_resolver_go_HandleWithSource"></a>
 HandleWithSource</h1>
 <div class="fragment"><div class="line">func (r *Resolver) HandleWithSource(packet []<span class="keywordtype">byte</span>) ([]byte, string)</div>
 </div><!-- fragment --><p> Ищет ответ в кэше и при промахе обращается к источнику по TLS.</p>
@@ -175,7 +176,7 @@ HandleWithSource</h1>
 <li><b>packet</b> [in] — Исходное DNS-сообщение.</li>
 </ul>
 <p><b>Результат.</b> Ответ и метка для журнала (cache, upstream, policy или error).</p>
-<h1 class="doxsection"><a class="anchor" id="internal_resolver_resolver_go_fetch"></a>
+<h1><a class="anchor" id="internal_resolver_resolver_go_fetch"></a>
 fetch</h1>
 <div class="fragment"><div class="line">func (r *Resolver) fetch(q d.Question) (d.Message, error)</div>
 </div><!-- fragment --><p> Запрашивает одну запись по TLS и проверяет, что ответ соответствует вопросу.</p>
@@ -183,7 +184,7 @@ fetch</h1>
 <li><b>q</b> [in] — Вопрос для источника.</li>
 </ul>
 <p><b>Результат.</b> Проверенное сообщение или ошибка обмена.</p>
-<h1 class="doxsection"><a class="anchor" id="internal_resolver_resolver_go_relatedAnswers"></a>
+<h1><a class="anchor" id="internal_resolver_resolver_go_relatedAnswers"></a>
 relatedAnswers</h1>
 <div class="fragment"><div class="line">func relatedAnswers(q d.Question, answers []d.Resource) <span class="keywordtype">bool</span></div>
 </div><!-- fragment --><p> Проверяет, что записи образуют ответ на вопрос или одну цепочку CNAME без циклов.</p>
@@ -192,7 +193,7 @@ relatedAnswers</h1>
 <li><b>answers</b> [in] — Секция ответов источника.</li>
 </ul>
 <p><b>Результат.</b> true, если все записи относятся к вопросу.</p>
-<h1 class="doxsection"><a class="anchor" id="internal_resolver_resolver_go_source"></a>
+<h1><a class="anchor" id="internal_resolver_resolver_go_source"></a>
 Исходный текст</h1>
 <pre class="fragment">/** @file
  * @brief Проверка DNS-сообщений и запросы к источнику по TLS.
@@ -597,18 +598,10 @@ func relatedAnswers(q d.Question, answers []d.Resource) bool {
 </pre> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
-<div id="page-nav" class="page-nav-panel">
-<div id="page-nav-resize-handle"></div>
-<div id="page-nav-tree">
-<div id="page-nav-contents">
-</div><!-- page-nav-contents -->
-</div><!-- page-nav-tree -->
-</div><!-- page-nav -->
-</div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>

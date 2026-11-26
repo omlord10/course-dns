@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['keyfor_0',['keyFor',['../internal_resolver_resolver_go.html#internal_resolver_resolver_go_keyFor',1,'']]]
+  ['сервер_0',['Кэширующий DNS-сервер',['../index.html',1,'']]]
 ];

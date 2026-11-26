@@ -3,22 +3,23 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Кэширующий DNS-сервер: cmd/dnsserver/panel.go</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
-<script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
 <script type="text/javascript" src="navtreedata.js"></script>
 <script type="text/javascript" src="navtree.js"></script>
-<script type="text/javascript" src="cookie.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
 <script type="text/javascript">
-  $(function() { init_search(); });
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
 </script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
@@ -36,13 +37,13 @@
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
         <span class="left">
-          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
           <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
                onfocus="searchBox.OnSearchFieldFocus(true)" 
                onblur="searchBox.OnSearchFieldFocus(false)" 
                onkeyup="searchBox.OnSearchFieldChange(event)"/>
           </span><span class="right">
-            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
           </span>
         </div>
 </td>
@@ -51,12 +52,11 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- Создано системой Doxygen 1.15.0 -->
+<!-- Создано системой Doxygen 1.9.8 -->
 <script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
 var searchBox = new SearchBox("searchBox", "search/",'.html');
-</script>
-<script type="text/javascript">
-$(function() { codefold.init(); });
+/* @license-end */
 </script>
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
@@ -70,9 +70,10 @@ $(function() { codefold.init(); });
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('cmd_dnsserver_panel_go.html','',''); });
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('cmd_dnsserver_panel_go.html',''); initResizable(); });
+/* @license-end */
 </script>
-<div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
@@ -96,11 +97,11 @@ $(function(){initNavTree('cmd_dnsserver_panel_go.html','',''); });
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">cmd/dnsserver/panel.go </div></div>
+  <div class="headertitle"><div class="title">cmd/dnsserver/panel.go</div></div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p>Терминальная панель оператора.</p>
-<h1 class="doxsection"><a class="anchor" id="cmd_dnsserver_panel_go_dashboard"></a>
+<h1><a class="anchor" id="cmd_dnsserver_panel_go_dashboard"></a>
 dashboard</h1>
 <div class="fragment"><div class="line">func dashboard(ctx context.Context, s *server, in io.Reader, out io.Writer, quit context.CancelFunc)</div>
 </div><!-- fragment --><p> Показывает статистику и читает команды оператора.</p>
@@ -111,7 +112,7 @@ dashboard</h1>
 <li><b>out</b> [in] — Поток вывода панели.</li>
 <li><b>quit</b> [in] — Функция остановки при выходе.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="cmd_dnsserver_panel_go_queryPanel"></a>
+<h1><a class="anchor" id="cmd_dnsserver_panel_go_queryPanel"></a>
 queryPanel</h1>
 <div class="fragment"><div class="line">func queryPanel(addr *net.TCPAddr, input <span class="keywordtype">string</span>) <span class="keywordtype">string</span></div>
 </div><!-- fragment --><p> Посылает локальный A-запрос от имени панели.</p>
@@ -120,7 +121,7 @@ queryPanel</h1>
 <li><b>input</b> [in] — Имя, введённое оператором.</li>
 </ul>
 <p><b>Результат.</b> Ответ или сообщение об ошибке для панели.</p>
-<h1 class="doxsection"><a class="anchor" id="cmd_dnsserver_panel_go_ownerKey"></a>
+<h1><a class="anchor" id="cmd_dnsserver_panel_go_ownerKey"></a>
 ownerKey</h1>
 <div class="fragment"><div class="line">func ownerKey(name d.Name) <span class="keywordtype">string</span></div>
 </div><!-- fragment --><p> Приводит ASCII-буквы имени к одному регистру для поиска владельца записи.</p>
@@ -128,7 +129,7 @@ ownerKey</h1>
 <li><b>name</b> [in] — Имя владельца.</li>
 </ul>
 <p><b>Результат.</b> Ключ для сравнения.</p>
-<h1 class="doxsection"><a class="anchor" id="cmd_dnsserver_panel_go_formatAnswer"></a>
+<h1><a class="anchor" id="cmd_dnsserver_panel_go_formatAnswer"></a>
 formatAnswer</h1>
 <div class="fragment"><div class="line">func formatAnswer(name d.Name, reply d.Message) <span class="keywordtype">string</span></div>
 </div><!-- fragment --><p> Собирает текст ответа, проходя цепочку псевдонимов по именам владельцев.</p>
@@ -137,7 +138,7 @@ formatAnswer</h1>
 <li><b>reply</b> [in] — Разобранный DNS-ответ.</li>
 </ul>
 <p><b>Результат.</b> Текст для оператора.</p>
-<h1 class="doxsection"><a class="anchor" id="cmd_dnsserver_panel_go_source"></a>
+<h1><a class="anchor" id="cmd_dnsserver_panel_go_source"></a>
 Исходный текст</h1>
 <pre class="fragment">/** @file
  * @brief Терминальная панель оператора.
@@ -339,18 +340,10 @@ func formatAnswer(name d.Name, reply d.Message) string {
 </pre> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
-<div id="page-nav" class="page-nav-panel">
-<div id="page-nav-resize-handle"></div>
-<div id="page-nav-tree">
-<div id="page-nav-contents">
-</div><!-- page-nav-contents -->
-</div><!-- page-nav-tree -->
-</div><!-- page-nav -->
-</div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>
