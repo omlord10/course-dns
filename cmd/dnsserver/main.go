@@ -1,4 +1,6 @@
-// Command dnsserver runs the caching DNS forwarder.
+/** @file
+ * @brief Параметры запуска DNS-службы.
+ */
 package main
 
 import (
@@ -12,6 +14,10 @@ import (
 	"syscall"
 )
 
+/**
+ * @brief Читает флаги, проверяет настройки и запускает службу в выбранном режиме.
+ * @return Ошибка подготовки или работы программы.
+ */
 func run() error {
 	listen := flag.String("listen", "127.0.0.1:5300", "local UDP and TCP address (IP:port)")
 	upstream := flag.String("upstream", "", "upstream DoT endpoint (IP:port)")
@@ -69,6 +75,9 @@ func run() error {
 	return s.serve(ctx)
 }
 
+/**
+ * @brief Запускает программу и сообщает об ошибке через stderr.
+ */
 func main() {
 	if err := run(); err != nil {
 		fmt.Fprintln(os.Stderr, err)

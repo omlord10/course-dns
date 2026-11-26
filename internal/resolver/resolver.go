@@ -1,13 +1,15 @@
-// Package resolver implements a bounded caching forwarder for ordinary IN queries.
+/** @file
+ * @brief Проверка DNS-сообщений и запросы к источнику по TLS.
+ */
 package resolver
 
 import (
-	"container/list"
+	"container/list" // порядок вытеснения записей кэша
 	"context"
 	"crypto/rand"
 	"crypto/tls"
-	"crypto/x509"
-	"encoding/binary"
+	"crypto/x509"     // корневые сертификаты для DoT
+	"encoding/binary" // сетевой порядок байтов
 	"errors"
 	"fmt"
 	"io"
@@ -37,6 +39,8 @@ type record struct {
 	inserted, expires time.Time
 	positiveAlias     bool
 }
+
+// Resolver хранит общий кэш для UDP и TCP.
 type Resolver struct {
 	endpoint               string
 	config                 *tls.Config
@@ -49,7 +53,13 @@ type Resolver struct {
 	hits, misses, failures atomic.Uint64
 }
 
-// New trusts the system roots, or exclusively the supplied PEM roots.
+/**
+ * @brief Создаёт резолвер с проверкой сертификата источника.
+ * @param[in] upstreamAddr Адрес DoT в формате IP:порт.
+ * @param[in] tlsName Имя из сертификата сервера.
+ * @param[in] caFile Путь к PEM. Пустая строка выбирает системные корни.
+ * @return Резолвер или ошибка настройки TLS.
+ */
 func New(upstreamAddr, tlsName, caFile string) (*Resolver, error) {
 	ap, err := netip.ParseAddrPort(upstreamAddr)
 	if err != nil || ap.Port() == 0 || strings.TrimSpace(tlsName) == "" {
@@ -66,9 +76,18 @@ func New(upstreamAddr, tlsName, caFile string) (*Resolver, error) {
 			return nil, errors.New("CA file contains no certificates")
 		}
 	}
-	return &Resolver{endpoint: upstreamAddr, config: cfg, slots: make(chan struct{}, 32), records: make(map[key]*list.Element), now: time.Now}, nil
+	return &Resolver{
+		endpoint: upstreamAddr,
+		config:   cfg,
+		slots:    make(chan struct{}, 32),
+		records:  make(map[key]*list.Element),
+		now:      time.Now,
+	}, nil
 }
 
+/**
+ * @brief Очищает кэш и меняет его поколение. Запросы, начатые до очистки, уже не смогут заполнить кэш.
+ */
 func (r *Resolver) Clear() {
 	r.mu.Lock()
 	defer r.mu.Unlock()
@@ -77,15 +96,24 @@ func (r *Resolver) Clear() {
 	r.generation++
 }
 
+// Statistics содержит накопленные счётчики и текущий размер кэша.
 type Statistics struct {
 	Hits, Misses, Errors uint64
 	Entries              int
 }
 
+/**
+ * @brief Форматирует счётчики резолвера для панели.
+ * @return Строка для вывода.
+ */
 func (s Statistics) String() string {
 	return fmt.Sprintf("hits=%d misses=%d errors=%d entries=%d", s.Hits, s.Misses, s.Errors, s.Entries)
 }
 
+/**
+ * @brief Удаляет просроченные записи и снимает показания счётчиков.
+ * @return Статистика и число действующих записей.
+ */
 func (r *Resolver) Stats() Statistics {
 	r.mu.Lock()
 	defer r.mu.Unlock()
@@ -98,6 +126,12 @@ func (r *Resolver) Stats() Statistics {
 	}
 	return Statistics{Hits: r.hits.Load(), Misses: r.misses.Load(), Errors: r.failures.Load(), Entries: len(r.records)}
 }
+
+/**
+ * @brief Проверяет тип записи по списку, который поддерживает сервер.
+ * @param[in] t Тип из вопроса DNS.
+ * @return true для поддерживаемого типа.
+ */
 func supported(t d.Type) bool {
 	switch t {
 	case d.TypeA, d.TypeAAAA, d.TypeNS, d.TypePTR, d.TypeMX, d.TypeTXT, d.TypeSOA, d.TypeCNAME:
@@ -106,7 +140,11 @@ func supported(t d.Type) bool {
 	return false
 }
 
-// DNS case folding only maps ASCII A-Z, including when a label has arbitrary octets.
+/**
+ * @brief Приводит буквы A–Z к нижнему регистру. Остальные байты имени сохраняются.
+ * @param[in] name Доменное имя.
+ * @return Имя для сравнения и поиска.
+ */
 func foldASCII(name string) string {
 	b := []byte(name)
 	for i, c := range b {
@@ -116,20 +154,56 @@ func foldASCII(name string) string {
 	}
 	return string(b)
 }
-func keyFor(q d.Question) key { return key{foldASCII(q.Name.String()), q.Type} }
+
+/**
+ * @brief Составляет ключ кэша из имени и типа записи.
+ * @param[in] q Вопрос клиента.
+ * @return Ключ с нормализованным именем.
+ */
+func keyFor(q d.Question) key {
+	return key{name: foldASCII(q.Name.String()), typ: q.Type}
+}
+
+/**
+ * @brief Собирает ответ с заданным кодом DNS.
+ * @param[in] h Заголовок запроса.
+ * @param[in] qs Вопросы для ответа.
+ * @param[in] code Код результата.
+ * @param[in] opt Запись EDNS, если она нужна.
+ * @return Ответ в сетевом формате.
+ */
 func response(h d.Header, qs []d.Question, code d.RCode, opt ...d.Resource) []byte {
-	m := d.Message{Header: d.Header{ID: h.ID, Response: true, OpCode: h.OpCode, RecursionAvailable: true, RecursionDesired: h.RecursionDesired, RCode: code}, Questions: qs, Additionals: opt}
+	m := d.Message{
+		Header: d.Header{
+			ID:                 h.ID,
+			Response:           true,
+			OpCode:             h.OpCode,
+			RecursionAvailable: true,
+			RecursionDesired:   h.RecursionDesired,
+			RCode:              code,
+		},
+		Questions:   qs,
+		Additionals: opt,
+	}
 	b, _ := m.Pack()
 	return b
 }
 
-// Handle returns an unframed full response. The transport applies the client's UDP size limit.
+/**
+ * @brief Обрабатывает DNS-запрос. Ограничение размера UDP применяет транспорт.
+ * @param[in] packet DNS-сообщение без префикса длины.
+ * @return Полный ответ или nil, если пакет нужно пропустить.
+ */
 func (r *Resolver) Handle(packet []byte) []byte {
 	wire, _ := r.HandleWithSource(packet)
 	return wire
 }
 
-// HandleWithSource also reports the handling path for interactive diagnostics.
+/**
+ * @brief Ищет ответ в кэше и при промахе обращается к источнику по TLS.
+ * @param[in] packet Исходное DNS-сообщение.
+ * @return Ответ и метка для журнала (cache, upstream, policy или error).
+ */
 func (r *Resolver) HandleWithSource(packet []byte) ([]byte, string) {
 	if len(packet) < 12 || packet[2]&0x80 != 0 {
 		return nil, "error"
@@ -143,7 +217,7 @@ func (r *Resolver) HandleWithSource(packet []byte) ([]byte, string) {
 		return response(basic, nil, d.RCodeFormatError), "error"
 	}
 	h, qs := req.Header, req.Questions
-	// EDNS options are hop-by-hop. Advertise the receive size, without relaying client metadata.
+	// EDNS действует на одном участке. Источнику параметры клиента не передаём.
 	var opt []d.Resource
 	if len(req.Additionals) > 0 {
 		a := req.Additionals[0].Header
@@ -203,6 +277,11 @@ func (r *Resolver) HandleWithSource(packet []byte) ([]byte, string) {
 	return wire, source
 }
 
+/**
+ * @brief Запрашивает одну запись по TLS и проверяет, что ответ соответствует вопросу.
+ * @param[in] q Вопрос для источника.
+ * @return Проверенное сообщение или ошибка обмена.
+ */
 func (r *Resolver) fetch(q d.Question) (d.Message, error) {
 	var out d.Message
 	var id [2]byte
@@ -270,7 +349,12 @@ func (r *Resolver) fetch(q d.Question) (d.Message, error) {
 	return out, nil
 }
 
-// Every answer must belong to the requested RRset or a single acyclic alias chain.
+/**
+ * @brief Проверяет, что записи образуют ответ на вопрос или одну цепочку CNAME без циклов.
+ * @param[in] q Исходный вопрос.
+ * @param[in] answers Секция ответов источника.
+ * @return true, если все записи относятся к вопросу.
+ */
 func relatedAnswers(q d.Question, answers []d.Resource) bool {
 	if q.Type == d.TypeCNAME && len(answers) > 1 {
 		return false

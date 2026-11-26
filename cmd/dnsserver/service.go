@@ -1,9 +1,12 @@
+/** @file
+ * @brief Приём DNS-запросов по UDP и TCP, ограничения и журнал.
+ */
 package main
 
 import (
 	"context"
 	"coursework/dns/internal/resolver"
-	"encoding/binary"
+	"encoding/binary" // сетевой порядок байтов
 	"fmt"
 	d "golang.org/x/net/dns/dnsmessage"
 	"io"
@@ -14,14 +17,33 @@ import (
 	"time"
 )
 
+// backend объединяет операции, которыми пользуются сеть и обе панели.
 type backend interface {
 	HandleWithSource([]byte) ([]byte, string)
 	Stats() resolver.Statistics
 	Clear()
 }
 
-var privateRanges = []netip.Prefix{netip.MustParsePrefix("127.0.0.0/8"), netip.MustParsePrefix("::1/128"), netip.MustParsePrefix("10.0.0.0/8"), netip.MustParsePrefix("172.16.0.0/12"), netip.MustParsePrefix("192.168.0.0/16"), netip.MustParsePrefix("fc00::/7")}
+const (
+	requestsPerSecond   = 512
+	requestsPerClient   = 64
+	workersPerTransport = 32
+)
 
+var privateRanges = []netip.Prefix{
+	netip.MustParsePrefix("127.0.0.0/8"),
+	netip.MustParsePrefix("::1/128"),
+	netip.MustParsePrefix("10.0.0.0/8"),
+	netip.MustParsePrefix("172.16.0.0/12"),
+	netip.MustParsePrefix("192.168.0.0/16"),
+	netip.MustParsePrefix("fc00::/7"),
+}
+
+/**
+ * @brief Разбирает список разрешённых подсетей и проверяет границы каждого префикса.
+ * @param[in] raw CIDR через запятую.
+ * @return Подсети клиентов или ошибка конфигурации.
+ */
 func parseACL(raw string) ([]netip.Prefix, error) {
 	var acl []netip.Prefix
 	for _, item := range strings.Split(raw, ",") {
@@ -49,6 +71,10 @@ type historyEntry struct {
 	Time, Transport, Name, Type, Status, Source string
 }
 
+/**
+ * @brief Форматирует событие для терминальной истории.
+ * @return Строка для вывода.
+ */
 func (e historyEntry) String() string {
 	return fmt.Sprintf("%s  %s  %q  %s  %s", e.Time, e.Transport, strings.TrimSpace(e.Name+" "+e.Type), e.Status, e.Source)
 }
@@ -67,6 +93,13 @@ type server struct {
 	workers         sync.WaitGroup
 }
 
+/**
+ * @brief Открывает TCP и UDP на одном порту, в том числе при автоматическом выборе порта.
+ * @param[in] addr Локальный адрес.
+ * @param[in] acl Разрешённые сети.
+ * @param[in] b Обработчик DNS-запросов.
+ * @return Готовая служба или ошибка открытия сокета.
+ */
 func openServer(addr netip.AddrPort, acl []netip.Prefix, b backend) (*server, error) {
 	network := "4"
 	if addr.Addr().Is6() {
@@ -83,6 +116,12 @@ func openServer(addr netip.AddrPort, acl []netip.Prefix, b backend) (*server, er
 	}
 	return &server{backend: b, tcp: tcp, udp: udp, acl: acl, byIP: make(map[netip.Addr]int)}, nil
 }
+
+/**
+ * @brief Проверяет адрес клиента по ACL и учитывает отказы.
+ * @param[in] ip Адрес клиента.
+ * @return true, если адрес разрешён.
+ */
 func (s *server) allowed(ip netip.Addr) bool {
 	for _, p := range s.acl {
 		if p.Contains(ip.Unmap()) {
@@ -95,7 +134,11 @@ func (s *server) allowed(ip netip.Addr) bool {
 	return false
 }
 
-// A global budget bounds both incoming work and per-client accounting.
+/**
+ * @brief Учитывает запрос в секундном окне службы и клиента.
+ * @param[in] ip Адрес клиента.
+ * @return true, пока оба лимита допускают запрос.
+ */
 func (s *server) budget(ip netip.Addr) bool {
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -105,7 +148,7 @@ func (s *server) budget(ip netip.Addr) bool {
 		s.total = 0
 		clear(s.byIP)
 	}
-	if s.total >= 512 || s.byIP[ip] >= 64 {
+	if s.total >= requestsPerSecond || s.byIP[ip] >= requestsPerClient {
 		s.limited++
 		return false
 	}
@@ -113,6 +156,12 @@ func (s *server) budget(ip netip.Addr) bool {
 	s.byIP[ip]++
 	return true
 }
+
+/**
+ * @brief Пытается занять место для обработчика без ожидания.
+ * @param[in] slots Канал занятых мест.
+ * @return true, если место получено.
+ */
 func (s *server) enter(slots chan struct{}) bool {
 	select {
 	case slots <- struct{}{}:
@@ -124,6 +173,12 @@ func (s *server) enter(slots chan struct{}) bool {
 		return false
 	}
 }
+
+/**
+ * @brief Запускает UDP и TCP и дожидается обработчиков при остановке.
+ * @param[in] ctx Контекст службы.
+ * @return Ошибка слушателя или nil при отмене контекста.
+ */
 func (s *server) serve(ctx context.Context) error {
 	results := make(chan error, 2)
 	go func() { results <- s.readUDP() }()
@@ -143,8 +198,13 @@ func (s *server) serve(ctx context.Context) error {
 	s.workers.Wait()
 	return err
 }
+
+/**
+ * @brief Принимает UDP-пакеты и отправляет ответы разрешённым клиентам.
+ * @return Ошибка чтения из сокета.
+ */
 func (s *server) readUDP() error {
-	slots := make(chan struct{}, 32)
+	slots := make(chan struct{}, workersPerTransport)
 	buf := make([]byte, 65535)
 	for {
 		n, addr, err := s.udp.ReadFromUDPAddrPort(buf)
@@ -170,8 +230,12 @@ func (s *server) readUDP() error {
 	}
 }
 
-// Preserve the question when returning a truncated answer. The TCP listener
-// uses the same port so clients can retry the full query.
+/**
+ * @brief При превышении лимита оставляет вопрос и выставляет флаг TC для повтора по TCP.
+ * @param[in] request Запрос с параметрами EDNS.
+ * @param[in] reply Полный ответ.
+ * @return Подходящий по размеру пакет или nil при ошибке.
+ */
 func udpReply(request, reply []byte) []byte {
 	limit := 512
 	hasOPT := false
@@ -208,8 +272,14 @@ func udpReply(request, reply []byte) []byte {
 	}
 	return b
 }
+
+/**
+ * @brief Принимает соединения и читает DNS-сообщения с двухбайтовой длиной.
+ * @param[in] ctx Контекст остановки службы.
+ * @return Ошибка приёма соединения.
+ */
 func (s *server) readTCP(ctx context.Context) error {
-	slots := make(chan struct{}, 32)
+	slots := make(chan struct{}, workersPerTransport)
 	for {
 		conn, err := s.tcp.AcceptTCP()
 		if err != nil {
@@ -254,6 +324,13 @@ func (s *server) readTCP(ctx context.Context) error {
 		}()
 	}
 }
+
+/**
+ * @brief Передаёт пакет резолверу и записывает результат в историю панели.
+ * @param[in] proto Название транспорта.
+ * @param[in] request Пакет от клиента.
+ * @return DNS-ответ для отправки.
+ */
 func (s *server) handle(proto string, request []byte) []byte {
 	reply, source := s.backend.HandleWithSource(request)
 	var parser d.Parser
@@ -267,7 +344,7 @@ func (s *server) handle(proto string, request []byte) []byte {
 	if h, err := parser.Start(reply); err == nil {
 		status = h.RCode.String()
 	}
-	// Keep the event structured for both dashboards.
+	// Обе панели читают одну и ту же запись журнала.
 	switch source {
 	case "cache":
 		source = "кэш"

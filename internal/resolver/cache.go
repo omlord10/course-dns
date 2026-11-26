@@ -1,3 +1,6 @@
+/** @file
+ * @brief Хранение RRset, отрицательные ответы и обход CNAME.
+ */
 package resolver
 
 import (
@@ -9,8 +12,11 @@ import (
 
 const maxAliases = 16
 
-// cached assembles a fresh answer from still-live RRsets. All lookups share a
-// timestamp and lock, so expiry or a simultaneous replacement cannot split a chain.
+/**
+ * @brief Собирает ответ из действующих RRset. Для всей цепочки время проверяется один раз.
+ * @param[in] k Ключ исходного вопроса.
+ * @return Ответ, поколение кэша и признак попадания.
+ */
 func (r *Resolver) cached(k key) (d.Message, uint64, bool) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
@@ -42,7 +48,12 @@ func (r *Resolver) cached(k key) (d.Message, uint64, bool) {
 	return d.Message{}, r.generation, false
 }
 
-// Called under r.mu. Each entry contains a single RRset or a negative SOA.
+/**
+ * @brief Читает запись и вычитает её возраст из TTL. Вызывается под блокировкой кэша.
+ * @param[in] k Ключ записи.
+ * @param[in] now Время проверки.
+ * @return Сообщение и признак действующей записи.
+ */
 func (r *Resolver) readRecord(k key, now time.Time) (d.Message, bool) {
 	var m d.Message
 	e := r.records[k]
@@ -65,11 +76,22 @@ func (r *Resolver) readRecord(k key, now time.Time) (d.Message, bool) {
 	return m, true
 }
 
+/**
+ * @brief Проверяет, входит ли имя в зону SOA, с учётом границ меток.
+ * @param[in] zone Нормализованное при сравнении имя зоны.
+ * @param[in] name Имя узла в нижнем ASCII-регистре.
+ * @return true для самой зоны и её поддоменов.
+ */
 func covers(zone, name string) bool {
 	z := foldASCII(zone)
 	return z == "." || z == name || strings.HasSuffix(name, "."+z)
 }
 
+/**
+ * @brief Ограничивает срок хранения записи. Старший бит TTL означает нулевой срок.
+ * @param[in] ttl TTL источника в секундах.
+ * @return TTL для локального кэша.
+ */
 func boundedTTL(ttl uint32) uint32 {
 	if ttl >= 1<<31 {
 		return 0
@@ -77,8 +99,12 @@ func boundedTTL(ttl uint32) uint32 {
 	return min(ttl, maxTTL)
 }
 
-// remember is called after validating the upstream response and its alias chain.
-// Commit the related RRsets together under the lock, but expire each independently.
+/**
+ * @brief Сохраняет проверенную цепочку целиком. Каждый RRset истекает отдельно.
+ * @param[in] k Ключ вопроса.
+ * @param[in,out] m Ответ источника. TTL в нём также приводятся к локальным значениям.
+ * @param[in] epoch Поколение на момент поиска.
+ */
 func (r *Resolver) remember(k key, m *d.Message, epoch uint64) {
 	if m.RCode != d.RCodeSuccess && m.RCode != d.RCodeNameError {
 		return
@@ -105,7 +131,7 @@ func (r *Resolver) remember(k key, m *d.Message, epoch uint64) {
 		return
 	}
 	now := r.now()
-	// Update the client copy too, so the first reply observes the same RRset TTL policy.
+	// Первый ответ клиенту получает тот же TTL, что и запись в кэше.
 	ttls := make(map[key]uint32, len(groups))
 	for owner, set := range groups {
 		ttl := uint32(maxTTL)
@@ -128,7 +154,7 @@ func (r *Resolver) remember(k key, m *d.Message, epoch uint64) {
 	if m.RCode == d.RCodeNameError {
 		terminal.typ = 0
 	}
-	// Even an uncacheable negative answer supersedes conflicting terminal data.
+	// Отрицательный ответ отменяет старые данные даже при нулевом TTL.
 	var ttl uint32
 	if len(m.Authorities) == 1 {
 		rr := &m.Authorities[0]
@@ -141,8 +167,13 @@ func (r *Resolver) remember(k key, m *d.Message, epoch uint64) {
 	r.store(terminal, cached, ttl, now)
 }
 
-// A CNAME excludes positive data of other types at its owner. Removing all
-// entries there also invalidates negatives that had been proved before the change.
+/**
+ * @brief Убирает несовместимые записи и помещает новый RRset в начало списка LRU.
+ * @param[in] k Ключ записи.
+ * @param[in] m Сообщение с одним RRset или отрицательным ответом.
+ * @param[in] ttl Срок хранения в секундах. При нуле старые данные только вытесняются.
+ * @param[in] now Время вставки.
+ */
 func (r *Resolver) store(k key, m d.Message, ttl uint32, now time.Time) {
 	positiveAlias := k.typ == d.TypeCNAME && len(m.Answers) > 0
 	for existing, e := range r.records {
@@ -151,7 +182,7 @@ func (r *Resolver) store(k key, m d.Message, ttl uint32, now time.Time) {
 			r.lru.Remove(e)
 		}
 	}
-	// TTL zero and oversize RRsets still supersede stale conflicting cache entries.
+	// При нулевом TTL достаточно убрать прежнюю запись.
 	if ttl == 0 {
 		return
 	}
@@ -164,6 +195,11 @@ func (r *Resolver) store(k key, m d.Message, ttl uint32, now time.Time) {
 		delete(r.records, e.Value.(record).key)
 		r.lru.Remove(e)
 	}
-	v := record{key: k, wire: wire, inserted: now, expires: now.Add(time.Duration(ttl) * time.Second), positiveAlias: positiveAlias}
+	v := record{
+		key: k, wire: wire,
+		inserted:      now,
+		expires:       now.Add(time.Duration(ttl) * time.Second),
+		positiveAlias: positiveAlias,
+	}
 	r.records[k] = r.lru.PushFront(v)
 }

@@ -1,4 +1,6 @@
-// dnsdemo runs a loopback-only DNS cache and its terminal dashboard.
+/** @file
+ * @brief Учебная зона, локальный кэш и терминал для демонстрации TTL.
+ */
 package main
 
 import (
@@ -29,6 +31,12 @@ type cache struct {
 	hits, misses, upstream int
 }
 
+/**
+ * @brief Отправляет запрос демонстрационному серверу по UDP.
+ * @param[in] target Адрес получателя.
+ * @param[in] packet Готовый DNS-запрос.
+ * @return Прочитанные байты и ошибка обмена, если она возникла.
+ */
 func exchange(target string, packet []byte) ([]byte, error) {
 	c, e := net.DialTimeout("udp4", target, time.Second)
 	if e != nil {
@@ -43,6 +51,12 @@ func exchange(target string, packet []byte) ([]byte, error) {
 	n, e := c.Read(b)
 	return b[:n], e
 }
+
+/**
+ * @brief Запускает локальный UDP-узел демонстрационного стенда.
+ * @param[in] handler Обработчик входящего пакета.
+ * @return Открытый сокет или ошибка привязки.
+ */
 func listen(handler func([]byte) []byte) (net.PacketConn, error) {
 	c, e := net.ListenPacket("udp4", "127.0.0.1:0")
 	if e != nil {
@@ -62,6 +76,13 @@ func listen(handler func([]byte) []byte) (net.PacketConn, error) {
 	}()
 	return c, nil
 }
+
+/**
+ * @brief Строит DNS-ответ для учебной зоны.
+ * @param[in] packet Запрос клиента.
+ * @param[in] lookup Функция поиска A-записи.
+ * @return Пакет ответа или nil для пропущенного сообщения.
+ */
 func reply(packet []byte, lookup func(d.Question) (entry, d.RCode)) []byte {
 	var m d.Message
 	if m.Unpack(packet) != nil || m.Response {
@@ -87,16 +108,34 @@ func reply(packet []byte, lookup func(d.Question) (entry, d.RCode)) []byte {
 			if left < 0 {
 				left = 0
 			}
-			r.Answers = []d.Resource{{Header: d.ResourceHeader{Name: q.Name, Type: q.Type, Class: q.Class, TTL: uint32((left + time.Second - 1) / time.Second)}, Body: &d.AResource{A: v.address}}}
+			// Округляем вверх, пока у записи остаётся хотя бы доля секунды.
+			remainingTTL := uint32((left + time.Second - 1) / time.Second)
+			r.Answers = []d.Resource{{
+				Header: d.ResourceHeader{Name: q.Name, Type: q.Type, Class: q.Class, TTL: remainingTTL},
+				Body:   &d.AResource{A: v.address},
+			}}
 		}
 	}
 	b, _ := r.Pack()
 	return b
 }
+
+/**
+ * @brief Готовит A-запрос класса IN для демонстрационного стенда.
+ * @param[in] name Полное доменное имя.
+ * @return Сериализованный запрос или ошибка упаковки.
+ */
 func query(name d.Name) ([]byte, error) {
 	m := d.Message{Header: d.Header{ID: 1, RecursionDesired: true}, Questions: []d.Question{{Name: name, Type: d.TypeA, Class: d.ClassINET}}}
 	return m.Pack()
 }
+
+/**
+ * @brief Ищет A-запись в демонстрационном кэше и при промахе запрашивает источник.
+ * @param[in] target UDP-адрес источника.
+ * @param[in] q Вопрос клиента.
+ * @return Запись и код DNS.
+ */
 func (c *cache) lookup(target string, q d.Question) (entry, d.RCode) {
 	k := strings.ToLower(q.Name.String())
 	c.Lock()
@@ -134,6 +173,11 @@ func (c *cache) lookup(target string, q d.Question) (entry, d.RCode) {
 	}
 	return v, d.RCodeSuccess
 }
+
+/**
+ * @brief Запускает учебную зону и интерактивный терминал.
+ * @return Ошибка подготовки или работы программы.
+ */
 func run() error {
 	upstream, e := listen(func(b []byte) []byte {
 		return reply(b, func(q d.Question) (entry, d.RCode) {
@@ -238,6 +282,10 @@ func run() error {
 		}
 	}
 }
+
+/**
+ * @brief Запускает программу и сообщает об ошибке через stderr.
+ */
 func main() {
 	if e := run(); e != nil {
 		fmt.Fprintln(os.Stderr, e)

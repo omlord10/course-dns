@@ -1,8 +1,11 @@
+/** @file
+ * @brief Локальная веб-панель и её HTTP API.
+ */
 package main
 
 import (
 	"context"
-	"embed"
+	"embed" // файлы панели входят в бинарник
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -18,6 +21,12 @@ import (
 //go:embed web/*
 var dashboardFiles embed.FS
 
+/**
+ * @brief Открывает веб-панель на свободном порту loopback.
+ * @param[in] ctx Контекст, управляющий HTTP-сервером.
+ * @param[in] cancel Остановка службы при сбое панели.
+ * @return Ошибка открытия порта или nil после запуска.
+ */
 func (s *server) serveGUI(ctx context.Context, cancel context.CancelFunc) error {
 	listener, err := net.Listen("tcp4", "127.0.0.1:0")
 	if err != nil {
@@ -25,8 +34,11 @@ func (s *server) serveGUI(ctx context.Context, cancel context.CancelFunc) error 
 	}
 	host := listener.Addr().String()
 	web := &http.Server{
-		Handler: s.guiHandler(host), ReadTimeout: 5 * time.Second,
-		WriteTimeout: 10 * time.Second, IdleTimeout: 30 * time.Second, MaxHeaderBytes: 8192,
+		Handler:        s.guiHandler(host),
+		ReadTimeout:    5 * time.Second,
+		WriteTimeout:   10 * time.Second,
+		IdleTimeout:    30 * time.Second,
+		MaxHeaderBytes: 8192,
 	}
 	fmt.Printf("Панель DNS: http://%s/\n", host)
 	go func() {
@@ -40,6 +52,11 @@ func (s *server) serveGUI(ctx context.Context, cancel context.CancelFunc) error 
 	return nil
 }
 
+/**
+ * @brief Связывает файлы панели и команды API с локальным HTTP-сервером.
+ * @param[in] host Адрес панели с портом для проверки Host и Origin.
+ * @return Обработчик HTTP-запросов.
+ */
 func (s *server) guiHandler(host string) http.Handler {
 	mux := http.NewServeMux()
 	files, _ := fs.Sub(dashboardFiles, "web")

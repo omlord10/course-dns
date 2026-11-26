@@ -1,10 +1,13 @@
+/** @file
+ * @brief Терминальная панель оператора.
+ */
 package main
 
 import (
 	"bufio"
 	"context"
 	"crypto/rand"
-	"encoding/binary"
+	"encoding/binary" // сетевой порядок байтов
 	"fmt"
 	d "golang.org/x/net/dns/dnsmessage"
 	"io"
@@ -14,6 +17,14 @@ import (
 	"time"
 )
 
+/**
+ * @brief Показывает статистику и читает команды оператора.
+ * @param[in] ctx Контекст службы.
+ * @param[in] s Работающий сервер.
+ * @param[in] in Поток команд.
+ * @param[in] out Поток вывода панели.
+ * @param[in] quit Функция остановки при выходе.
+ */
 func dashboard(ctx context.Context, s *server, in io.Reader, out io.Writer, quit context.CancelFunc) {
 	defer quit()
 	clearScreen := false
@@ -58,6 +69,12 @@ func dashboard(ctx context.Context, s *server, in io.Reader, out io.Writer, quit
 	}
 }
 
+/**
+ * @brief Посылает локальный A-запрос от имени панели.
+ * @param[in] addr Адрес службы.
+ * @param[in] input Имя, введённое оператором.
+ * @return Ответ или сообщение об ошибке для панели.
+ */
 func queryPanel(addr *net.TCPAddr, input string) string {
 	name, err := d.NewName(strings.TrimSuffix(input, ".") + ".")
 	if err != nil {
@@ -65,7 +82,10 @@ func queryPanel(addr *net.TCPAddr, input string) string {
 	}
 	var id [2]byte
 	rand.Read(id[:])
-	msg := d.Message{Header: d.Header{ID: binary.BigEndian.Uint16(id[:]), RecursionDesired: true}, Questions: []d.Question{{Name: name, Class: d.ClassINET, Type: d.TypeA}}}
+	msg := d.Message{
+		Header:    d.Header{ID: binary.BigEndian.Uint16(id[:]), RecursionDesired: true},
+		Questions: []d.Question{{Name: name, Class: d.ClassINET, Type: d.TypeA}},
+	}
 	b, err := msg.Pack()
 	if err != nil {
 		return "Недопустимое имя"
@@ -98,7 +118,11 @@ func queryPanel(addr *net.TCPAddr, input string) string {
 	return formatAnswer(name, reply)
 }
 
-// DNS names are case-insensitive only for ASCII letters.
+/**
+ * @brief Приводит ASCII-буквы имени к одному регистру для поиска владельца записи.
+ * @param[in] name Имя владельца.
+ * @return Ключ для сравнения.
+ */
 func ownerKey(name d.Name) string {
 	key := []byte(name.String())
 	for i, c := range key {
@@ -109,7 +133,12 @@ func ownerKey(name d.Name) string {
 	return string(key)
 }
 
-// Follow aliases by owner name: DNS answer order is not significant.
+/**
+ * @brief Собирает текст ответа, проходя цепочку псевдонимов по именам владельцев.
+ * @param[in] name Имя из вопроса.
+ * @param[in] reply Разобранный DNS-ответ.
+ * @return Текст для оператора.
+ */
 func formatAnswer(name d.Name, reply d.Message) string {
 	result := fmt.Sprintf("%q    %s", name.String(), reply.RCode)
 	if reply.Truncated {
