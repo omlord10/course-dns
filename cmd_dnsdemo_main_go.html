@@ -1,0 +1,469 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Кэширующий DNS-сервер: cmd/dnsdemo/main.go</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+  $(function() { init_search(); });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Кэширующий DNS-сервер
+   </div>
+   <div id="projectbrief">DNS по UDP и TCP, кэш RRset и DNS over TLS</div>
+  </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('cmd_dnsdemo_main_go.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">cmd/dnsdemo/main.go </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p>Учебная зона, локальный кэш и терминал для демонстрации TTL.</p>
+<h1 class="doxsection"><a class="anchor" id="cmd_dnsdemo_main_go_exchange"></a>
+exchange</h1>
+<div class="fragment"><div class="line">func exchange(target <span class="keywordtype">string</span>, packet []<span class="keywordtype">byte</span>) ([]byte, error)</div>
+</div><!-- fragment --><p> Отправляет запрос демонстрационному серверу по UDP.</p>
+<ul>
+<li><b>target</b> [in] — Адрес получателя.</li>
+<li><b>packet</b> [in] — Готовый DNS-запрос.</li>
+</ul>
+<p><b>Результат.</b> Прочитанные байты и ошибка обмена, если она возникла.</p>
+<h1 class="doxsection"><a class="anchor" id="cmd_dnsdemo_main_go_listen"></a>
+listen</h1>
+<div class="fragment"><div class="line">func listen(handler func([]<span class="keywordtype">byte</span>) []<span class="keywordtype">byte</span>) (net.PacketConn, error)</div>
+</div><!-- fragment --><p> Запускает локальный UDP-узел демонстрационного стенда.</p>
+<ul>
+<li><b>handler</b> [in] — Обработчик входящего пакета.</li>
+</ul>
+<p><b>Результат.</b> Открытый сокет или ошибка привязки.</p>
+<h1 class="doxsection"><a class="anchor" id="cmd_dnsdemo_main_go_reply"></a>
+reply</h1>
+<div class="fragment"><div class="line">func reply(packet []<span class="keywordtype">byte</span>, lookup func(d.Question) (entry, d.RCode)) []<span class="keywordtype">byte</span></div>
+</div><!-- fragment --><p> Строит DNS-ответ для учебной зоны.</p>
+<ul>
+<li><b>packet</b> [in] — Запрос клиента.</li>
+<li><b>lookup</b> [in] — Функция поиска A-записи.</li>
+</ul>
+<p><b>Результат.</b> Пакет ответа или nil для пропущенного сообщения.</p>
+<h1 class="doxsection"><a class="anchor" id="cmd_dnsdemo_main_go_query"></a>
+query</h1>
+<div class="fragment"><div class="line">func query(name d.Name) ([]byte, error)</div>
+</div><!-- fragment --><p> Готовит A-запрос класса IN для демонстрационного стенда.</p>
+<ul>
+<li><b>name</b> [in] — Полное доменное имя.</li>
+</ul>
+<p><b>Результат.</b> Сериализованный запрос или ошибка упаковки.</p>
+<h1 class="doxsection"><a class="anchor" id="cmd_dnsdemo_main_go_lookup"></a>
+lookup</h1>
+<div class="fragment"><div class="line">func (c *cache) lookup(target <span class="keywordtype">string</span>, q d.Question) (entry, d.RCode)</div>
+</div><!-- fragment --><p> Ищет A-запись в демонстрационном кэше и при промахе запрашивает источник.</p>
+<ul>
+<li><b>target</b> [in] — UDP-адрес источника.</li>
+<li><b>q</b> [in] — Вопрос клиента.</li>
+</ul>
+<p><b>Результат.</b> Запись и код DNS.</p>
+<h1 class="doxsection"><a class="anchor" id="cmd_dnsdemo_main_go_run"></a>
+run</h1>
+<div class="fragment"><div class="line">func run() error</div>
+</div><!-- fragment --><p> Запускает учебную зону и интерактивный терминал.</p>
+<p><b>Результат.</b> Ошибка подготовки или работы программы.</p>
+<h1 class="doxsection"><a class="anchor" id="cmd_dnsdemo_main_go_main"></a>
+main</h1>
+<div class="fragment"><div class="line">func main()</div>
+</div><!-- fragment --><p> Запускает программу и сообщает об ошибке через stderr.</p>
+<h1 class="doxsection"><a class="anchor" id="cmd_dnsdemo_main_go_source"></a>
+Исходный текст</h1>
+<pre class="fragment">/** @file
+ * @brief Учебная зона, локальный кэш и терминал для демонстрации TTL.
+ */
+package main
+
+import (
+	"bufio"
+	"context"
+	"fmt"
+	"net"
+	"os"
+	"os/signal"
+	"strings"
+	"sync"
+	"time"
+	"unicode"
+
+	d "golang.org/x/net/dns/dnsmessage"
+)
+
+const zone = "www.example.test."
+const ttl = 10 * time.Second
+
+type entry struct {
+	address [4]byte
+	expires time.Time
+}
+type cache struct {
+	sync.Mutex
+	rows                   map[string]entry
+	hits, misses, upstream int
+}
+
+/**
+ * @brief Отправляет запрос демонстрационному серверу по UDP.
+ * @param[in] target Адрес получателя.
+ * @param[in] packet Готовый DNS-запрос.
+ * @return Прочитанные байты и ошибка обмена, если она возникла.
+ */
+func exchange(target string, packet []byte) ([]byte, error) {
+	c, e := net.DialTimeout("udp4", target, time.Second)
+	if e != nil {
+		return nil, e
+	}
+	defer c.Close()
+	c.SetDeadline(time.Now().Add(time.Second))
+	if _, e = c.Write(packet); e != nil {
+		return nil, e
+	}
+	b := make([]byte, 512)
+	n, e := c.Read(b)
+	return b[:n], e
+}
+
+/**
+ * @brief Запускает локальный UDP-узел демонстрационного стенда.
+ * @param[in] handler Обработчик входящего пакета.
+ * @return Открытый сокет или ошибка привязки.
+ */
+func listen(handler func([]byte) []byte) (net.PacketConn, error) {
+	c, e := net.ListenPacket("udp4", "127.0.0.1:0")
+	if e != nil {
+		return nil, e
+	}
+	go func() {
+		b := make([]byte, 65535)
+		for {
+			n, a, e := c.ReadFrom(b)
+			if e != nil {
+				return
+			}
+			if r := handler(b[:n]); len(r) &gt; 0 {
+				c.WriteTo(r, a)
+			}
+		}
+	}()
+	return c, nil
+}
+
+/**
+ * @brief Строит DNS-ответ для учебной зоны.
+ * @param[in] packet Запрос клиента.
+ * @param[in] lookup Функция поиска A-записи.
+ * @return Пакет ответа или nil для пропущенного сообщения.
+ */
+func reply(packet []byte, lookup func(d.Question) (entry, d.RCode)) []byte {
+	var m d.Message
+	if m.Unpack(packet) != nil || m.Response {
+		return nil
+	}
+	r := d.Message{Header: d.Header{ID: m.ID, Response: true, RecursionDesired: m.RecursionDesired, RecursionAvailable: true}}
+	switch {
+	case m.OpCode != 0:
+		r.RCode = d.RCodeNotImplemented
+	case len(m.Questions) != 1:
+		r.RCode = d.RCodeFormatError
+	default:
+		q := m.Questions[0]
+		r.Questions = m.Questions
+		if q.Type != d.TypeA || q.Class != d.ClassINET {
+			r.RCode = d.RCodeNotImplemented
+			break
+		}
+		v, code := lookup(q)
+		r.RCode = code
+		if code == d.RCodeSuccess {
+			left := time.Until(v.expires)
+			if left &lt; 0 {
+				left = 0
+			}
+			// Округляем вверх, пока у записи остаётся хотя бы доля секунды.
+			remainingTTL := uint32((left + time.Second - 1) / time.Second)
+			r.Answers = []d.Resource{{
+				Header: d.ResourceHeader{Name: q.Name, Type: q.Type, Class: q.Class, TTL: remainingTTL},
+				Body:   &amp;d.AResource{A: v.address},
+			}}
+		}
+	}
+	b, _ := r.Pack()
+	return b
+}
+
+/**
+ * @brief Готовит A-запрос класса IN для демонстрационного стенда.
+ * @param[in] name Полное доменное имя.
+ * @return Сериализованный запрос или ошибка упаковки.
+ */
+func query(name d.Name) ([]byte, error) {
+	m := d.Message{Header: d.Header{ID: 1, RecursionDesired: true}, Questions: []d.Question{{Name: name, Type: d.TypeA, Class: d.ClassINET}}}
+	return m.Pack()
+}
+
+/**
+ * @brief Ищет A-запись в демонстрационном кэше и при промахе запрашивает источник.
+ * @param[in] target UDP-адрес источника.
+ * @param[in] q Вопрос клиента.
+ * @return Запись и код DNS.
+ */
+func (c *cache) lookup(target string, q d.Question) (entry, d.RCode) {
+	k := strings.ToLower(q.Name.String())
+	c.Lock()
+	defer c.Unlock()
+	if v, ok := c.rows[k]; ok &amp;&amp; time.Now().Before(v.expires) {
+		c.hits++
+		return v, d.RCodeSuccess
+	}
+	delete(c.rows, k)
+	c.misses++
+	b, e := query(q.Name)
+	if e != nil {
+		return entry{}, d.RCodeServerFailure
+	}
+	c.upstream++
+	b, e = exchange(target, b)
+	var m d.Message
+	if e != nil || m.Unpack(b) != nil || !m.Response || m.ID != 1 || len(m.Questions) != 1 || m.Questions[0] != q {
+		return entry{}, d.RCodeServerFailure
+	}
+	if m.RCode != d.RCodeSuccess {
+		return entry{}, m.RCode
+	}
+	if len(m.Answers) != 1 {
+		return entry{}, d.RCodeServerFailure
+	}
+	rr := m.Answers[0]
+	a, ok := rr.Body.(*d.AResource)
+	if !ok || rr.Header.Name != q.Name || rr.Header.Class != q.Class {
+		return entry{}, d.RCodeServerFailure
+	}
+	v := entry{a.A, time.Now().Add(time.Duration(rr.Header.TTL) * time.Second)}
+	if rr.Header.TTL &gt; 0 {
+		c.rows[k] = v
+	}
+	return v, d.RCodeSuccess
+}
+
+/**
+ * @brief Запускает учебную зону и интерактивный терминал.
+ * @return Ошибка подготовки или работы программы.
+ */
+func run() error {
+	upstream, e := listen(func(b []byte) []byte {
+		return reply(b, func(q d.Question) (entry, d.RCode) {
+			if !strings.EqualFold(q.Name.String(), zone) {
+				return entry{}, d.RCodeNameError
+			}
+			return entry{[4]byte{192, 0, 2, 10}, time.Now().Add(ttl)}, d.RCodeSuccess
+		})
+	})
+	if e != nil {
+		return e
+	}
+	defer upstream.Close()
+	c := cache{rows: make(map[string]entry)}
+	server, e := listen(func(b []byte) []byte {
+		return reply(b, func(q d.Question) (entry, d.RCode) { return c.lookup(upstream.LocalAddr().String(), q) })
+	})
+	if e != nil {
+		return e
+	}
+	defer server.Close()
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
+	defer stop()
+	lines := make(chan string)
+	go func() {
+		defer close(lines)
+		s := bufio.NewScanner(os.Stdin)
+		for s.Scan() {
+			select {
+			case lines &lt;- s.Text():
+			case &lt;-ctx.Done():
+				return
+			}
+		}
+	}()
+	info, _ := os.Stdout.Stat()
+	interactive := info != nil &amp;&amp; info.Mode()&amp;os.ModeCharDevice != 0 &amp;&amp; os.Getenv("TERM") != "dumb"
+	status := "Готов к запросу"
+	for {
+		if interactive {
+			fmt.Print("\033[2J\033[H")
+		}
+		fmt.Printf("DNS  /  Локальный стенд\n\nКлиент → %s → %s (UDP)\n", server.LocalAddr(), upstream.LocalAddr())
+		c.Lock()
+		fmt.Printf("Попадания %d   Промахи %d   Запросы к источнику %d\n", c.hits, c.misses, c.upstream)
+		if v := c.rows[zone]; time.Now().Before(v.expires) {
+			fmt.Printf("Кэш   %s   %s   TTL %d с\n", zone, net.IP(v.address[:]), (time.Until(v.expires)+time.Second-1)/time.Second)
+		} else {
+			fmt.Println("Кэш пуст")
+		}
+		c.Unlock()
+		fmt.Printf("\n%s\n\nEnter — запрос %s   r — обновить   c — очистить   q — выход\nИмя для A-запроса или команда &gt; ", status, zone)
+		var line string
+		select {
+		case &lt;-ctx.Done():
+			return nil
+		case s, ok := &lt;-lines:
+			if !ok {
+				return nil
+			}
+			line = strings.TrimSpace(s)
+		}
+		switch line {
+		case "q":
+			return nil
+		case "r":
+			continue
+		case "c":
+			c.Lock()
+			clear(c.rows)
+			c.Unlock()
+			status = "Кэш очищен"
+			continue
+		case "":
+			line = zone
+		}
+		if strings.IndexFunc(line, unicode.IsControl) &gt;= 0 {
+			status = "Недопустимое имя"
+			continue
+		}
+		name, e := d.NewName(strings.TrimSuffix(line, ".") + ".")
+		if e != nil {
+			status = "Недопустимое имя"
+			continue
+		}
+		b, e := query(name)
+		if e != nil {
+			status = "Недопустимое имя"
+			continue
+		}
+		b, e = exchange(server.LocalAddr().String(), b)
+		var m d.Message
+		if e != nil || m.Unpack(b) != nil {
+			status = "Ошибка получения ответа"
+			continue
+		}
+		status = fmt.Sprintf("%s   %s", name.String(), m.RCode)
+		if len(m.Answers) == 1 {
+			if a, ok := m.Answers[0].Body.(*d.AResource); ok {
+				status += fmt.Sprintf("   %s   TTL %d с", net.IP(a.A[:]), m.Answers[0].Header.TTL)
+			}
+		}
+	}
+}
+
+/**
+ * @brief Запускает программу и сообщает об ошибке через stderr.
+ */
+func main() {
+	if e := run(); e != nil {
+		fmt.Fprintln(os.Stderr, e)
+		os.Exit(1)
+	}
+}
+</pre> </div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

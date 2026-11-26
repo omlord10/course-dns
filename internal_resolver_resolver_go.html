@@ -1,0 +1,615 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Кэширующий DNS-сервер: internal/resolver/resolver.go</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+  $(function() { init_search(); });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Кэширующий DNS-сервер
+   </div>
+   <div id="projectbrief">DNS по UDP и TCP, кэш RRset и DNS over TLS</div>
+  </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('internal_resolver_resolver_go.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">internal/resolver/resolver.go </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p>Проверка DNS-сообщений и запросы к источнику по TLS.</p>
+<h1 class="doxsection"><a class="anchor" id="internal_resolver_resolver_go_New"></a>
+New</h1>
+<div class="fragment"><div class="line">func New(upstreamAddr, tlsName, caFile <span class="keywordtype">string</span>) (*Resolver, error)</div>
+</div><!-- fragment --><p> Создаёт резолвер с проверкой сертификата источника.</p>
+<ul>
+<li><b>upstreamAddr</b> [in] — Адрес DoT в формате IP:порт.</li>
+<li><b>tlsName</b> [in] — Имя из сертификата сервера.</li>
+<li><b>caFile</b> [in] — Путь к PEM. Пустая строка выбирает системные корни.</li>
+</ul>
+<p><b>Результат.</b> Резолвер или ошибка настройки TLS.</p>
+<h1 class="doxsection"><a class="anchor" id="internal_resolver_resolver_go_Clear"></a>
+Clear</h1>
+<div class="fragment"><div class="line">func (r *Resolver) Clear()</div>
+</div><!-- fragment --><p> Очищает кэш и меняет его поколение. Запросы, начатые до очистки, уже не смогут заполнить кэш.</p>
+<h1 class="doxsection"><a class="anchor" id="internal_resolver_resolver_go_String"></a>
+String</h1>
+<div class="fragment"><div class="line">func (s Statistics) String() string</div>
+</div><!-- fragment --><p> Форматирует счётчики резолвера для панели.</p>
+<p><b>Результат.</b> Строка для вывода.</p>
+<h1 class="doxsection"><a class="anchor" id="internal_resolver_resolver_go_Stats"></a>
+Stats</h1>
+<div class="fragment"><div class="line">func (r *Resolver) Stats() Statistics</div>
+</div><!-- fragment --><p> Удаляет просроченные записи и снимает показания счётчиков.</p>
+<p><b>Результат.</b> Статистика и число действующих записей.</p>
+<h1 class="doxsection"><a class="anchor" id="internal_resolver_resolver_go_supported"></a>
+supported</h1>
+<div class="fragment"><div class="line">func supported(t d.Type) <span class="keywordtype">bool</span></div>
+</div><!-- fragment --><p> Проверяет тип записи по списку, который поддерживает сервер.</p>
+<ul>
+<li><b>t</b> [in] — Тип из вопроса DNS.</li>
+</ul>
+<p><b>Результат.</b> true для поддерживаемого типа.</p>
+<h1 class="doxsection"><a class="anchor" id="internal_resolver_resolver_go_foldASCII"></a>
+foldASCII</h1>
+<div class="fragment"><div class="line">func foldASCII(name <span class="keywordtype">string</span>) <span class="keywordtype">string</span></div>
+</div><!-- fragment --><p> Приводит буквы A–Z к нижнему регистру. Остальные байты имени сохраняются.</p>
+<ul>
+<li><b>name</b> [in] — Доменное имя.</li>
+</ul>
+<p><b>Результат.</b> Имя для сравнения и поиска.</p>
+<h1 class="doxsection"><a class="anchor" id="internal_resolver_resolver_go_keyFor"></a>
+keyFor</h1>
+<div class="fragment"><div class="line">func keyFor(q d.Question) key</div>
+</div><!-- fragment --><p> Составляет ключ кэша из имени и типа записи.</p>
+<ul>
+<li><b>q</b> [in] — Вопрос клиента.</li>
+</ul>
+<p><b>Результат.</b> Ключ с нормализованным именем.</p>
+<h1 class="doxsection"><a class="anchor" id="internal_resolver_resolver_go_response"></a>
+response</h1>
+<div class="fragment"><div class="line">func response(h d.Header, qs []d.Question, code d.RCode, opt ...d.Resource) []<span class="keywordtype">byte</span></div>
+</div><!-- fragment --><p> Собирает ответ с заданным кодом DNS.</p>
+<ul>
+<li><b>h</b> [in] — Заголовок запроса.</li>
+<li><b>qs</b> [in] — Вопросы для ответа.</li>
+<li><b>code</b> [in] — Код результата.</li>
+<li><b>opt</b> [in] — Запись EDNS, если она нужна.</li>
+</ul>
+<p><b>Результат.</b> Ответ в сетевом формате.</p>
+<h1 class="doxsection"><a class="anchor" id="internal_resolver_resolver_go_Handle"></a>
+Handle</h1>
+<div class="fragment"><div class="line">func (r *Resolver) Handle(packet []<span class="keywordtype">byte</span>) []<span class="keywordtype">byte</span></div>
+</div><!-- fragment --><p> Обрабатывает DNS-запрос. Ограничение размера UDP применяет транспорт.</p>
+<ul>
+<li><b>packet</b> [in] — DNS-сообщение без префикса длины.</li>
+</ul>
+<p><b>Результат.</b> Полный ответ или nil, если пакет нужно пропустить.</p>
+<h1 class="doxsection"><a class="anchor" id="internal_resolver_resolver_go_HandleWithSource"></a>
+HandleWithSource</h1>
+<div class="fragment"><div class="line">func (r *Resolver) HandleWithSource(packet []<span class="keywordtype">byte</span>) ([]byte, string)</div>
+</div><!-- fragment --><p> Ищет ответ в кэше и при промахе обращается к источнику по TLS.</p>
+<ul>
+<li><b>packet</b> [in] — Исходное DNS-сообщение.</li>
+</ul>
+<p><b>Результат.</b> Ответ и метка для журнала (cache, upstream, policy или error).</p>
+<h1 class="doxsection"><a class="anchor" id="internal_resolver_resolver_go_fetch"></a>
+fetch</h1>
+<div class="fragment"><div class="line">func (r *Resolver) fetch(q d.Question) (d.Message, error)</div>
+</div><!-- fragment --><p> Запрашивает одну запись по TLS и проверяет, что ответ соответствует вопросу.</p>
+<ul>
+<li><b>q</b> [in] — Вопрос для источника.</li>
+</ul>
+<p><b>Результат.</b> Проверенное сообщение или ошибка обмена.</p>
+<h1 class="doxsection"><a class="anchor" id="internal_resolver_resolver_go_relatedAnswers"></a>
+relatedAnswers</h1>
+<div class="fragment"><div class="line">func relatedAnswers(q d.Question, answers []d.Resource) <span class="keywordtype">bool</span></div>
+</div><!-- fragment --><p> Проверяет, что записи образуют ответ на вопрос или одну цепочку CNAME без циклов.</p>
+<ul>
+<li><b>q</b> [in] — Исходный вопрос.</li>
+<li><b>answers</b> [in] — Секция ответов источника.</li>
+</ul>
+<p><b>Результат.</b> true, если все записи относятся к вопросу.</p>
+<h1 class="doxsection"><a class="anchor" id="internal_resolver_resolver_go_source"></a>
+Исходный текст</h1>
+<pre class="fragment">/** @file
+ * @brief Проверка DNS-сообщений и запросы к источнику по TLS.
+ */
+package resolver
+
+import (
+	"container/list" // порядок вытеснения записей кэша
+	"context"
+	"crypto/rand"
+	"crypto/tls"
+	"crypto/x509"     // корневые сертификаты для DoT
+	"encoding/binary" // сетевой порядок байтов
+	"errors"
+	"fmt"
+	"io"
+	"net/netip"
+	"os"
+	"strings"
+	"sync"
+	"sync/atomic"
+	"time"
+
+	d "golang.org/x/net/dns/dnsmessage"
+)
+
+const (
+	maxEntries     = 256
+	maxRecordBytes = 8192
+	maxTTL         = 3600
+)
+
+type key struct {
+	name string
+	typ  d.Type
+}
+type record struct {
+	key               key
+	wire              []byte
+	inserted, expires time.Time
+	positiveAlias     bool
+}
+
+// Resolver хранит общий кэш для UDP и TCP.
+type Resolver struct {
+	endpoint               string
+	config                 *tls.Config
+	slots                  chan struct{}
+	mu                     sync.Mutex
+	records                map[key]*list.Element
+	lru                    list.List
+	generation             uint64
+	now                    func() time.Time
+	hits, misses, failures atomic.Uint64
+}
+
+/**
+ * @brief Создаёт резолвер с проверкой сертификата источника.
+ * @param[in] upstreamAddr Адрес DoT в формате IP:порт.
+ * @param[in] tlsName Имя из сертификата сервера.
+ * @param[in] caFile Путь к PEM. Пустая строка выбирает системные корни.
+ * @return Резолвер или ошибка настройки TLS.
+ */
+func New(upstreamAddr, tlsName, caFile string) (*Resolver, error) {
+	ap, err := netip.ParseAddrPort(upstreamAddr)
+	if err != nil || ap.Port() == 0 || strings.TrimSpace(tlsName) == "" {
+		return nil, errors.New("upstream requires an IP:port and TLS server name")
+	}
+	cfg := &amp;tls.Config{MinVersion: tls.VersionTLS12, ServerName: tlsName}
+	if caFile != "" {
+		pem, err := os.ReadFile(caFile)
+		if err != nil {
+			return nil, err
+		}
+		cfg.RootCAs = x509.NewCertPool()
+		if !cfg.RootCAs.AppendCertsFromPEM(pem) {
+			return nil, errors.New("CA file contains no certificates")
+		}
+	}
+	return &amp;Resolver{
+		endpoint: upstreamAddr,
+		config:   cfg,
+		slots:    make(chan struct{}, 32),
+		records:  make(map[key]*list.Element),
+		now:      time.Now,
+	}, nil
+}
+
+/**
+ * @brief Очищает кэш и меняет его поколение. Запросы, начатые до очистки, уже не смогут заполнить кэш.
+ */
+func (r *Resolver) Clear() {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	clear(r.records)
+	r.lru.Init()
+	r.generation++
+}
+
+// Statistics содержит накопленные счётчики и текущий размер кэша.
+type Statistics struct {
+	Hits, Misses, Errors uint64
+	Entries              int
+}
+
+/**
+ * @brief Форматирует счётчики резолвера для панели.
+ * @return Строка для вывода.
+ */
+func (s Statistics) String() string {
+	return fmt.Sprintf("hits=%d misses=%d errors=%d entries=%d", s.Hits, s.Misses, s.Errors, s.Entries)
+}
+
+/**
+ * @brief Удаляет просроченные записи и снимает показания счётчиков.
+ * @return Статистика и число действующих записей.
+ */
+func (r *Resolver) Stats() Statistics {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	now := r.now()
+	for k, e := range r.records {
+		if !now.Before(e.Value.(record).expires) {
+			delete(r.records, k)
+			r.lru.Remove(e)
+		}
+	}
+	return Statistics{Hits: r.hits.Load(), Misses: r.misses.Load(), Errors: r.failures.Load(), Entries: len(r.records)}
+}
+
+/**
+ * @brief Проверяет тип записи по списку, который поддерживает сервер.
+ * @param[in] t Тип из вопроса DNS.
+ * @return true для поддерживаемого типа.
+ */
+func supported(t d.Type) bool {
+	switch t {
+	case d.TypeA, d.TypeAAAA, d.TypeNS, d.TypePTR, d.TypeMX, d.TypeTXT, d.TypeSOA, d.TypeCNAME:
+		return true
+	}
+	return false
+}
+
+/**
+ * @brief Приводит буквы A–Z к нижнему регистру. Остальные байты имени сохраняются.
+ * @param[in] name Доменное имя.
+ * @return Имя для сравнения и поиска.
+ */
+func foldASCII(name string) string {
+	b := []byte(name)
+	for i, c := range b {
+		if 'A' &lt;= c &amp;&amp; c &lt;= 'Z' {
+			b[i] = c + ('a' - 'A')
+		}
+	}
+	return string(b)
+}
+
+/**
+ * @brief Составляет ключ кэша из имени и типа записи.
+ * @param[in] q Вопрос клиента.
+ * @return Ключ с нормализованным именем.
+ */
+func keyFor(q d.Question) key {
+	return key{name: foldASCII(q.Name.String()), typ: q.Type}
+}
+
+/**
+ * @brief Собирает ответ с заданным кодом DNS.
+ * @param[in] h Заголовок запроса.
+ * @param[in] qs Вопросы для ответа.
+ * @param[in] code Код результата.
+ * @param[in] opt Запись EDNS, если она нужна.
+ * @return Ответ в сетевом формате.
+ */
+func response(h d.Header, qs []d.Question, code d.RCode, opt ...d.Resource) []byte {
+	m := d.Message{
+		Header: d.Header{
+			ID:                 h.ID,
+			Response:           true,
+			OpCode:             h.OpCode,
+			RecursionAvailable: true,
+			RecursionDesired:   h.RecursionDesired,
+			RCode:              code,
+		},
+		Questions:   qs,
+		Additionals: opt,
+	}
+	b, _ := m.Pack()
+	return b
+}
+
+/**
+ * @brief Обрабатывает DNS-запрос. Ограничение размера UDP применяет транспорт.
+ * @param[in] packet DNS-сообщение без префикса длины.
+ * @return Полный ответ или nil, если пакет нужно пропустить.
+ */
+func (r *Resolver) Handle(packet []byte) []byte {
+	wire, _ := r.HandleWithSource(packet)
+	return wire
+}
+
+/**
+ * @brief Ищет ответ в кэше и при промахе обращается к источнику по TLS.
+ * @param[in] packet Исходное DNS-сообщение.
+ * @return Ответ и метка для журнала (cache, upstream, policy или error).
+ */
+func (r *Resolver) HandleWithSource(packet []byte) ([]byte, string) {
+	if len(packet) &lt; 12 || packet[2]&amp;0x80 != 0 {
+		return nil, "error"
+	}
+	basic := d.Header{ID: binary.BigEndian.Uint16(packet), RecursionDesired: packet[2]&amp;1 != 0}
+	if len(packet) &gt; 4096 || binary.BigEndian.Uint16(packet[4:]) != 1 || binary.BigEndian.Uint32(packet[6:]) != 0 || binary.BigEndian.Uint16(packet[10:]) &gt; 1 {
+		return response(basic, nil, d.RCodeFormatError), "error"
+	}
+	var req d.Message
+	if req.Unpack(packet) != nil {
+		return response(basic, nil, d.RCodeFormatError), "error"
+	}
+	h, qs := req.Header, req.Questions
+	// EDNS действует на одном участке. Источнику параметры клиента не передаём.
+	var opt []d.Resource
+	if len(req.Additionals) &gt; 0 {
+		a := req.Additionals[0].Header
+		if a.Type != d.TypeOPT || a.Name.String() != "." {
+			return response(h, qs, d.RCodeFormatError), "policy"
+		}
+		opt = []d.Resource{{Header: d.ResourceHeader{Name: d.MustNewName("."), Type: d.TypeOPT, Class: 1232}, Body: &amp;d.OPTResource{}}}
+		if (a.TTL&gt;&gt;16)&amp;255 != 0 {
+			opt[0].Header.TTL = 1 &lt;&lt; 24
+			return response(h, qs, d.RCodeSuccess, opt...), "policy"
+		} // BADVERS
+		if a.TTL != 0 {
+			return response(h, qs, d.RCodeNotImplemented, opt...), "policy"
+		}
+	}
+	if h.OpCode != 0 || h.CheckingDisabled {
+		return response(h, qs, d.RCodeNotImplemented, opt...), "policy"
+	}
+	if !h.RecursionDesired {
+		return response(h, qs, d.RCodeRefused, opt...), "policy"
+	}
+	q := qs[0]
+	if q.Class != d.ClassINET || !supported(q.Type) {
+		return response(h, qs, d.RCodeNotImplemented, opt...), "policy"
+	}
+	k := keyFor(q)
+	source := "upstream"
+	m, epoch, ok := r.cached(k)
+	if ok {
+		source = "cache"
+		r.hits.Add(1)
+	} else {
+		r.misses.Add(1)
+		select {
+		case r.slots &lt;- struct{}{}:
+			defer func() { &lt;-r.slots }()
+		default:
+			r.failures.Add(1)
+			return response(h, qs, d.RCodeServerFailure, opt...), "error"
+		}
+		var err error
+		m, err = r.fetch(q)
+		if err != nil {
+			r.failures.Add(1)
+			return response(h, qs, d.RCodeServerFailure, opt...), "error"
+		}
+		r.remember(k, &amp;m, epoch)
+	}
+	m.ID = h.ID
+	m.Questions = qs
+	m.Additionals = opt
+	m.RecursionDesired = h.RecursionDesired
+	wire, err := m.Pack()
+	if err != nil {
+		return response(h, qs, d.RCodeServerFailure, opt...), "error"
+	}
+	return wire, source
+}
+
+/**
+ * @brief Запрашивает одну запись по TLS и проверяет, что ответ соответствует вопросу.
+ * @param[in] q Вопрос для источника.
+ * @return Проверенное сообщение или ошибка обмена.
+ */
+func (r *Resolver) fetch(q d.Question) (d.Message, error) {
+	var out d.Message
+	var id [2]byte
+	if _, err := rand.Read(id[:]); err != nil {
+		return out, err
+	}
+	msg := d.Message{Header: d.Header{ID: binary.BigEndian.Uint16(id[:]), RecursionDesired: true}, Questions: []d.Question{q}}
+	b, err := msg.Pack()
+	if err != nil {
+		return out, err
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+	defer cancel()
+	dialer := tls.Dialer{Config: r.config}
+	c, err := dialer.DialContext(ctx, "tcp", r.endpoint)
+	if err != nil {
+		return out, err
+	}
+	defer c.Close()
+	deadline, _ := ctx.Deadline()
+	if err = c.SetDeadline(deadline); err != nil {
+		return out, err
+	}
+	frame := binary.BigEndian.AppendUint16(nil, uint16(len(b)))
+	frame = append(frame, b...)
+	if _, err = c.Write(frame); err != nil {
+		return out, err
+	}
+	var size [2]byte
+	if _, err = io.ReadFull(c, size[:]); err != nil {
+		return out, err
+	}
+	payload := make([]byte, binary.BigEndian.Uint16(size[:]))
+	if _, err = io.ReadFull(c, payload); err != nil {
+		return out, err
+	}
+	if len(payload) &lt; 12 || binary.BigEndian.Uint16(payload[4:]) != 1 {
+		return out, errors.New("invalid question count")
+	}
+	if err = out.Unpack(payload); err != nil {
+		return out, err
+	}
+	if !out.Response || out.Truncated || out.ID != msg.ID || out.OpCode != 0 || out.Questions[0].Class != q.Class || keyFor(out.Questions[0]) != keyFor(q) {
+		return out, errors.New("invalid upstream response")
+	}
+	if out.RCode == d.RCodeNameError {
+		for _, rr := range out.Answers {
+			if rr.Header.Type == q.Type {
+				return out, errors.New("NXDOMAIN response contains the requested RRset")
+			}
+		}
+	}
+	if !relatedAnswers(q, out.Answers) {
+		return out, errors.New("unexpected answer owner, type or CNAME chain")
+	}
+	auth := out.Authorities[:0]
+	for _, rr := range out.Authorities {
+		if rr.Header.Type == d.TypeSOA &amp;&amp; rr.Header.Class == d.ClassINET {
+			auth = append(auth, rr)
+		}
+	}
+	out.Header = d.Header{Response: true, RecursionAvailable: true, RCode: out.RCode}
+	out.Authorities = auth
+	out.Additionals = nil
+	return out, nil
+}
+
+/**
+ * @brief Проверяет, что записи образуют ответ на вопрос или одну цепочку CNAME без циклов.
+ * @param[in] q Исходный вопрос.
+ * @param[in] answers Секция ответов источника.
+ * @return true, если все записи относятся к вопросу.
+ */
+func relatedAnswers(q d.Question, answers []d.Resource) bool {
+	if q.Type == d.TypeCNAME &amp;&amp; len(answers) &gt; 1 {
+		return false
+	}
+	aliases := make(map[string]string)
+	owner := foldASCII(q.Name.String())
+	for _, rr := range answers {
+		if rr.Header.Class != q.Class {
+			return false
+		}
+		if alias, ok := rr.Body.(*d.CNAMEResource); ok &amp;&amp; foldASCII(alias.CNAME.String()) == foldASCII(rr.Header.Name.String()) {
+			return false
+		}
+		if alias, ok := rr.Body.(*d.CNAMEResource); ok &amp;&amp; q.Type != d.TypeCNAME {
+			name := foldASCII(rr.Header.Name.String())
+			if _, dup := aliases[name]; dup {
+				return false
+			}
+			aliases[name] = foldASCII(alias.CNAME.String())
+		} else if rr.Header.Type != q.Type {
+			return false
+		}
+	}
+	if len(aliases) &gt; maxAliases {
+		return false
+	}
+	for steps := 0; steps &lt; len(aliases); steps++ {
+		target, ok := aliases[owner]
+		if !ok {
+			return false
+		}
+		owner = target
+	}
+	if _, cycle := aliases[owner]; cycle {
+		return false
+	}
+	for _, rr := range answers {
+		if rr.Header.Type == q.Type &amp;&amp; foldASCII(rr.Header.Name.String()) != owner {
+			return false
+		}
+	}
+	return true
+}
+</pre> </div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

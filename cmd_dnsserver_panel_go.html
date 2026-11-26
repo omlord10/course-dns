@@ -1,0 +1,357 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Кэширующий DNS-сервер: cmd/dnsserver/panel.go</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+  $(function() { init_search(); });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Кэширующий DNS-сервер
+   </div>
+   <div id="projectbrief">DNS по UDP и TCP, кэш RRset и DNS over TLS</div>
+  </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('cmd_dnsserver_panel_go.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">cmd/dnsserver/panel.go </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p>Терминальная панель оператора.</p>
+<h1 class="doxsection"><a class="anchor" id="cmd_dnsserver_panel_go_dashboard"></a>
+dashboard</h1>
+<div class="fragment"><div class="line">func dashboard(ctx context.Context, s *server, in io.Reader, out io.Writer, quit context.CancelFunc)</div>
+</div><!-- fragment --><p> Показывает статистику и читает команды оператора.</p>
+<ul>
+<li><b>ctx</b> [in] — Контекст службы.</li>
+<li><b>s</b> [in] — Работающий сервер.</li>
+<li><b>in</b> [in] — Поток команд.</li>
+<li><b>out</b> [in] — Поток вывода панели.</li>
+<li><b>quit</b> [in] — Функция остановки при выходе.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="cmd_dnsserver_panel_go_queryPanel"></a>
+queryPanel</h1>
+<div class="fragment"><div class="line">func queryPanel(addr *net.TCPAddr, input <span class="keywordtype">string</span>) <span class="keywordtype">string</span></div>
+</div><!-- fragment --><p> Посылает локальный A-запрос от имени панели.</p>
+<ul>
+<li><b>addr</b> [in] — Адрес службы.</li>
+<li><b>input</b> [in] — Имя, введённое оператором.</li>
+</ul>
+<p><b>Результат.</b> Ответ или сообщение об ошибке для панели.</p>
+<h1 class="doxsection"><a class="anchor" id="cmd_dnsserver_panel_go_ownerKey"></a>
+ownerKey</h1>
+<div class="fragment"><div class="line">func ownerKey(name d.Name) <span class="keywordtype">string</span></div>
+</div><!-- fragment --><p> Приводит ASCII-буквы имени к одному регистру для поиска владельца записи.</p>
+<ul>
+<li><b>name</b> [in] — Имя владельца.</li>
+</ul>
+<p><b>Результат.</b> Ключ для сравнения.</p>
+<h1 class="doxsection"><a class="anchor" id="cmd_dnsserver_panel_go_formatAnswer"></a>
+formatAnswer</h1>
+<div class="fragment"><div class="line">func formatAnswer(name d.Name, reply d.Message) <span class="keywordtype">string</span></div>
+</div><!-- fragment --><p> Собирает текст ответа, проходя цепочку псевдонимов по именам владельцев.</p>
+<ul>
+<li><b>name</b> [in] — Имя из вопроса.</li>
+<li><b>reply</b> [in] — Разобранный DNS-ответ.</li>
+</ul>
+<p><b>Результат.</b> Текст для оператора.</p>
+<h1 class="doxsection"><a class="anchor" id="cmd_dnsserver_panel_go_source"></a>
+Исходный текст</h1>
+<pre class="fragment">/** @file
+ * @brief Терминальная панель оператора.
+ */
+package main
+
+import (
+	"bufio"
+	"context"
+	"crypto/rand"
+	"encoding/binary" // сетевой порядок байтов
+	"fmt"
+	d "golang.org/x/net/dns/dnsmessage"
+	"io"
+	"net"
+	"os"
+	"strings"
+	"time"
+)
+
+/**
+ * @brief Показывает статистику и читает команды оператора.
+ * @param[in] ctx Контекст службы.
+ * @param[in] s Работающий сервер.
+ * @param[in] in Поток команд.
+ * @param[in] out Поток вывода панели.
+ * @param[in] quit Функция остановки при выходе.
+ */
+func dashboard(ctx context.Context, s *server, in io.Reader, out io.Writer, quit context.CancelFunc) {
+	defer quit()
+	clearScreen := false
+	if f, ok := out.(*os.File); ok {
+		if st, e := f.Stat(); e == nil {
+			clearScreen = st.Mode()&amp;os.ModeCharDevice != 0 &amp;&amp; os.Getenv("TERM") != "dumb"
+		}
+	}
+	scanner := bufio.NewScanner(in)
+	status := "Введите имя или нажмите Enter для запроса www.example.test."
+	for ctx.Err() == nil {
+		if clearScreen {
+			fmt.Fprint(out, "\x1b[2J\x1b[H")
+		}
+		fmt.Fprintf(out, "DNS  /  Терминал оператора\n\nUDP и TCP  %s\n%s\n", s.tcp.Addr(), s.backend.Stats())
+		s.mu.Lock()
+		denied, limited := s.denied, s.limited
+		recent := append([]historyEntry(nil), s.recent...)
+		s.mu.Unlock()
+		fmt.Fprintf(out, "Отклонено ACL  %d     Превышен лимит  %d\n\nПоследние запросы\n", denied, limited)
+		for _, r := range recent {
+			fmt.Fprintln(out, r)
+		}
+		fmt.Fprintf(out, "\n%s\n\n:r обновить   :c очистить кэш   :q выход\nA-запрос &gt; ", status)
+		if !scanner.Scan() {
+			return
+		}
+		input := strings.TrimSpace(scanner.Text())
+		switch input {
+		case ":q":
+			return
+		case ":r":
+			continue
+		case ":c":
+			s.backend.Clear()
+			status = "Кэш очищен"
+			continue
+		case "":
+			input = "www.example.test."
+		}
+		status = queryPanel(s.tcp.Addr().(*net.TCPAddr), input)
+	}
+}
+
+/**
+ * @brief Посылает локальный A-запрос от имени панели.
+ * @param[in] addr Адрес службы.
+ * @param[in] input Имя, введённое оператором.
+ * @return Ответ или сообщение об ошибке для панели.
+ */
+func queryPanel(addr *net.TCPAddr, input string) string {
+	name, err := d.NewName(strings.TrimSuffix(input, ".") + ".")
+	if err != nil {
+		return "Недопустимое имя"
+	}
+	var id [2]byte
+	rand.Read(id[:])
+	msg := d.Message{
+		Header:    d.Header{ID: binary.BigEndian.Uint16(id[:]), RecursionDesired: true},
+		Questions: []d.Question{{Name: name, Class: d.ClassINET, Type: d.TypeA}},
+	}
+	b, err := msg.Pack()
+	if err != nil {
+		return "Недопустимое имя"
+	}
+	target := &amp;net.UDPAddr{IP: addr.IP, Port: addr.Port, Zone: addr.Zone}
+	if addr.IP.IsUnspecified() {
+		target.IP = net.IPv6loopback
+		if addr.IP.To4() != nil {
+			target.IP = net.IPv4(127, 0, 0, 1)
+		}
+	}
+	conn, err := net.DialUDP("udp", nil, target)
+	if err != nil {
+		return "Сбой подключения к UDP"
+	}
+	defer conn.Close()
+	conn.SetDeadline(time.Now().Add(6 * time.Second))
+	if _, err := conn.Write(b); err != nil {
+		return "Сбой записи запроса"
+	}
+	buf := make([]byte, 512)
+	n, err := conn.Read(buf)
+	if err != nil {
+		return "Сервер не ответил"
+	}
+	var reply d.Message
+	if reply.Unpack(buf[:n]) != nil || reply.ID != msg.ID || !reply.Response {
+		return "Некорректный ответ"
+	}
+	return formatAnswer(name, reply)
+}
+
+/**
+ * @brief Приводит ASCII-буквы имени к одному регистру для поиска владельца записи.
+ * @param[in] name Имя владельца.
+ * @return Ключ для сравнения.
+ */
+func ownerKey(name d.Name) string {
+	key := []byte(name.String())
+	for i, c := range key {
+		if c &gt;= 'A' &amp;&amp; c &lt;= 'Z' {
+			key[i] = c + ('a' - 'A')
+		}
+	}
+	return string(key)
+}
+
+/**
+ * @brief Собирает текст ответа, проходя цепочку псевдонимов по именам владельцев.
+ * @param[in] name Имя из вопроса.
+ * @param[in] reply Разобранный DNS-ответ.
+ * @return Текст для оператора.
+ */
+func formatAnswer(name d.Name, reply d.Message) string {
+	result := fmt.Sprintf("%q    %s", name.String(), reply.RCode)
+	if reply.Truncated {
+		return result + "    Усечённый ответ (повторите по TCP)"
+	}
+	aliases := make(map[string]d.Resource)
+	var addresses []d.Resource
+	for _, rr := range reply.Answers {
+		switch rr.Body.(type) {
+		case *d.CNAMEResource:
+			aliases[ownerKey(rr.Header.Name)] = rr
+		case *d.AResource:
+			addresses = append(addresses, rr)
+		}
+	}
+	owner := name
+	var lines []string
+	for {
+		k := ownerKey(owner)
+		rr, ok := aliases[k]
+		if !ok {
+			break
+		}
+		delete(aliases, k)
+		next := rr.Body.(*d.CNAMEResource).CNAME
+		lines = append(lines, fmt.Sprintf("  %q   CNAME   %q   TTL %d с", owner.String(), next.String(), rr.Header.TTL))
+		owner = next
+	}
+	hasAlias := len(lines) &gt; 0
+	found := false
+	for _, rr := range addresses {
+		if ownerKey(rr.Header.Name) != ownerKey(owner) {
+			continue
+		}
+		ip := net.IP(rr.Body.(*d.AResource).A[:])
+		if !hasAlias &amp;&amp; len(addresses) == 1 {
+			return fmt.Sprintf("%s    %s    TTL %d с", result, ip, rr.Header.TTL)
+		}
+		lines = append(lines, fmt.Sprintf("  %q   A   %s   TTL %d с", owner.String(), ip, rr.Header.TTL))
+		found = true
+	}
+	if hasAlias &amp;&amp; !found {
+		reason := reply.RCode.String()
+		switch reply.RCode {
+		case d.RCodeNameError:
+			reason = "NXDOMAIN"
+		case d.RCodeSuccess:
+			reason = "NODATA (A)"
+		}
+		lines = append(lines, fmt.Sprintf("  %q   %s", owner.String(), reason))
+	}
+	if len(lines) == 0 {
+		return result
+	}
+	return result + "\n" + strings.Join(lines, "\n")
+}
+</pre> </div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

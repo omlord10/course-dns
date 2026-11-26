@@ -1,0 +1,248 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Кэширующий DNS-сервер: cmd/dnsserver/gui.go</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+  $(function() { init_search(); });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Кэширующий DNS-сервер
+   </div>
+   <div id="projectbrief">DNS по UDP и TCP, кэш RRset и DNS over TLS</div>
+  </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('cmd_dnsserver_gui_go.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">cmd/dnsserver/gui.go </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p>Локальная веб-панель и её HTTP API.</p>
+<h1 class="doxsection"><a class="anchor" id="cmd_dnsserver_gui_go_serveGUI"></a>
+serveGUI</h1>
+<div class="fragment"><div class="line">func (s *server) serveGUI(ctx context.Context, cancel context.CancelFunc) error</div>
+</div><!-- fragment --><p> Открывает веб-панель на свободном порту loopback.</p>
+<ul>
+<li><b>ctx</b> [in] — Контекст, управляющий HTTP-сервером.</li>
+<li><b>cancel</b> [in] — Остановка службы при сбое панели.</li>
+</ul>
+<p><b>Результат.</b> Ошибка открытия порта или nil после запуска.</p>
+<h1 class="doxsection"><a class="anchor" id="cmd_dnsserver_gui_go_guiHandler"></a>
+guiHandler</h1>
+<div class="fragment"><div class="line">func (s *server) guiHandler(host <span class="keywordtype">string</span>) http.Handler</div>
+</div><!-- fragment --><p> Связывает файлы панели и команды API с локальным HTTP-сервером.</p>
+<ul>
+<li><b>host</b> [in] — Адрес панели с портом для проверки Host и Origin.</li>
+</ul>
+<p><b>Результат.</b> Обработчик HTTP-запросов.</p>
+<h1 class="doxsection"><a class="anchor" id="cmd_dnsserver_gui_go_source"></a>
+Исходный текст</h1>
+<pre class="fragment">/** @file
+ * @brief Локальная веб-панель и её HTTP API.
+ */
+package main
+
+import (
+	"context"
+	"embed" // файлы панели входят в бинарник
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"io/fs"
+	"net"
+	"net/http"
+	"os"
+	"strings"
+	"time"
+)
+
+//go:embed web/*
+var dashboardFiles embed.FS
+
+/**
+ * @brief Открывает веб-панель на свободном порту loopback.
+ * @param[in] ctx Контекст, управляющий HTTP-сервером.
+ * @param[in] cancel Остановка службы при сбое панели.
+ * @return Ошибка открытия порта или nil после запуска.
+ */
+func (s *server) serveGUI(ctx context.Context, cancel context.CancelFunc) error {
+	listener, err := net.Listen("tcp4", "127.0.0.1:0")
+	if err != nil {
+		return err
+	}
+	host := listener.Addr().String()
+	web := &amp;http.Server{
+		Handler:        s.guiHandler(host),
+		ReadTimeout:    5 * time.Second,
+		WriteTimeout:   10 * time.Second,
+		IdleTimeout:    30 * time.Second,
+		MaxHeaderBytes: 8192,
+	}
+	fmt.Printf("Панель DNS: http://%s/\n", host)
+	go func() {
+		stop := context.AfterFunc(ctx, func() { web.Close() })
+		defer stop()
+		if err := web.Serve(listener); err != nil &amp;&amp; !errors.Is(err, http.ErrServerClosed) {
+			fmt.Fprintln(os.Stderr, err)
+			cancel()
+		}
+	}()
+	return nil
+}
+
+/**
+ * @brief Связывает файлы панели и команды API с локальным HTTP-сервером.
+ * @param[in] host Адрес панели с портом для проверки Host и Origin.
+ * @return Обработчик HTTP-запросов.
+ */
+func (s *server) guiHandler(host string) http.Handler {
+	mux := http.NewServeMux()
+	files, _ := fs.Sub(dashboardFiles, "web")
+	mux.Handle("GET /", http.FileServerFS(files))
+	mux.HandleFunc("GET /api/state", func(w http.ResponseWriter, r *http.Request) {
+		stats := s.backend.Stats()
+		s.mu.Lock()
+		recent := append([]historyEntry{}, s.recent...)
+		denied, limited := s.denied, s.limited
+		s.mu.Unlock()
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(map[string]any{
+			"address": s.tcp.Addr().String(), "stats": stats, "recent": recent,
+			"denied": denied, "limited": limited,
+		})
+	})
+	slots := make(chan struct{}, 4)
+	mux.HandleFunc("POST /api/query", func(w http.ResponseWriter, r *http.Request) {
+		data, err := io.ReadAll(http.MaxBytesReader(w, r.Body, 256))
+		name := strings.TrimSpace(string(data))
+		if err != nil || name == "" {
+			http.Error(w, "Введите DNS-имя длиной до 253 символов.", http.StatusBadRequest)
+			return
+		}
+		select {
+		case slots &lt;- struct{}{}:
+			defer func() { &lt;-slots }()
+		default:
+			http.Error(w, "Панель занята. Повторите запрос.", http.StatusTooManyRequests)
+			return
+		}
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+		fmt.Fprint(w, queryPanel(s.tcp.Addr().(*net.TCPAddr), name))
+	})
+	mux.HandleFunc("POST /api/clear", func(w http.ResponseWriter, r *http.Request) {
+		s.backend.Clear()
+		w.WriteHeader(http.StatusNoContent)
+	})
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "no-store")
+		w.Header().Set("X-Content-Type-Options", "nosniff")
+		w.Header().Set("Content-Security-Policy", "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'")
+		if r.Host != host || (r.Method == http.MethodPost &amp;&amp; r.Header.Get("Origin") != "http://"+host) {
+			http.Error(w, "Доступ запрещён", http.StatusForbidden)
+			return
+		}
+		mux.ServeHTTP(w, r)
+	})
+}
+</pre> </div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>
